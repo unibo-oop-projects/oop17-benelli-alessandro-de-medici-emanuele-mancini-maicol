@@ -37,6 +37,7 @@ public class StartMenu extends Application {
         settingsBtn.setId("settingsBtn");
         quitBtn.setId("quitBtn");
         
+        //Set Window
         primaryStage.setTitle("Watch Your Way");
         primaryStage.setWidth(W);
         primaryStage.setHeight(H);
@@ -44,15 +45,18 @@ public class StartMenu extends Application {
         primaryStage.setResizable(true);  
         primaryStage.setScene(menuScene);                
         primaryStage.show();
-                      
+        
+        //Set background               
         backgroundStartMenu.fitWidthProperty().bind(root.widthProperty()); 
         backgroundStartMenu.fitHeightProperty().bind(root.heightProperty());
         root.getChildren().add(backgroundStartMenu);
-
+        
+        //Set button
         buttonContainer.setSpacing(H/50);
-        buttonContainer.getChildren().add(startBtn);
-        buttonContainer.getChildren().add(settingsBtn);
-        buttonContainer.getChildren().add(quitBtn);
+        buttonContainer.getChildren().addAll(startBtn, settingsBtn, quitBtn);
+        root.getChildren().add(buttonContainer);
+
+        //Set button dimensions
         startBtn.setPrefWidth(W/2);
         startBtn.setPrefHeight(H/6);
         settingsBtn.setPrefWidth(W/4);
@@ -60,12 +64,10 @@ public class StartMenu extends Application {
         quitBtn.setPrefWidth(W/4);
         quitBtn.setPrefHeight(H/12);
         
-        root.getChildren().add(buttonContainer);
-        
+        //Set button container position
         buttonContainer.setAlignment(Pos.BOTTOM_CENTER);
         buttonContainer.setPadding(new Insets(0, 0, H/5, 0)); 
     }
-    
     
     public static void main(String[] args) {
         launch(args);

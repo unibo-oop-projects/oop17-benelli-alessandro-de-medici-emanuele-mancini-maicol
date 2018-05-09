@@ -1,7 +1,19 @@
-#startBtn {
-    -fx-background-color: transparent  ;
+#startBtn, #settingsBtn, #quitBtn {
+    -fx-background-radius: 20;
+    -fx-background-color: #fea056;
+    -fx-font-size: 20pt;
+    -fx-effect: dropshadow( gaussian , rgba(255,255,255,0.3) , 30,0,0,1 ); 
 }
 
-#settingsBtn {
+#startBtn:hover, #settingsBtn:hover, #quitBtn:hover {
+    -fx-background-radius: 20;
+    -fx-background-color:  #ef823e;
+    -fx-font-size: 20pt;
 
+}
+
+#startBtn:pressed, #settingsBtn:pressed, #quitBtn:pressed {
+    -fx-background-radius: 20;
+    -fx-background-color: #903b12;
+    -fx-font-size: 20pt;
 }
