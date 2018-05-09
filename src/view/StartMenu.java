@@ -69,8 +69,6 @@ public class StartMenu extends Application {
         buttonContainer.setPadding(new Insets(0, 0, H/5, 0)); 
     }
     
-    public static void main(String[] args) {
-        launch(args);
-    }
+
 
 }

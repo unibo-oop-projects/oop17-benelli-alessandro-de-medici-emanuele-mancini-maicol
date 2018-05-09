@@ -1,19 +1,11 @@
 package view;
 
-import javafx.application.Application;
-import javafx.stage.Stage;
+import com.sun.javafx.application.LauncherImpl;
 
-public class Main extends Application {
+public class Main {
     
-    @Override
-    public void start(Stage arg0) throws Exception {
-        // TODO Auto-generated method stub
-        
+    public static void main(final String[] args){
+        LauncherImpl.launchApplication(StartMenu.class, args);
     }
-    
-    public static void main(String[] args) {
-        launch(args);
-    }
-
 
 }
