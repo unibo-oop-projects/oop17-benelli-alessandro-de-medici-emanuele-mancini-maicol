@@ -1,20 +1,12 @@
 package view;
 
 import java.awt.Toolkit;
-import javafx.scene.input.KeyEvent;
-import javafx.event.EventHandler;
 import javafx.geometry.Pos;
-import javafx.geometry.VPos;
-import javafx.animation.AnimationTimer;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.AnchorPane;
-import javafx.scene.layout.ColumnConstraints;
-import javafx.scene.layout.GridPane;
-import javafx.scene.layout.RowConstraints;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
@@ -35,11 +27,10 @@ public class StartMenu extends Application {
         Button settingsBtn = new Button("Settings");
         Button quitBtn = new Button("Quit");
         VBox buttonContainer = new VBox();
+        ImageView backgroundStartMenu = new ImageView(new Image("file:res/backgroundStartMenu.png"));
         
         //Set CSS
-        menuScene.getStylesheets().add(
-                getClass().getResource("styleStartMenu.css").toExternalForm()
-        );
+        menuScene.getStylesheets().add(getClass().getResource("styleStartMenu.css").toExternalForm());
         startBtn.setId("startBtn");
         settingsBtn.setId("settingsBtn");
         quitBtn.setId("quitBtn");
@@ -48,16 +39,27 @@ public class StartMenu extends Application {
         primaryStage.setWidth(W);
         primaryStage.setHeight(H);
         primaryStage.centerOnScreen();
-        primaryStage.setResizable(false);  
+        primaryStage.setResizable(true);  
         primaryStage.setScene(menuScene);                
         primaryStage.show();
-              
-        buttonContainer.setSpacing(10);
+                      
+        backgroundStartMenu.fitWidthProperty().bind(root.widthProperty()); 
+        backgroundStartMenu.fitHeightProperty().bind(root.heightProperty());
+        root.getChildren().add(backgroundStartMenu);
+
+        buttonContainer.setSpacing(H/50);
         buttonContainer.getChildren().add(startBtn);
         buttonContainer.getChildren().add(settingsBtn);
         buttonContainer.getChildren().add(quitBtn);
+        startBtn.setPrefWidth(W/2);
+        startBtn.setPrefHeight(H/6);
+        settingsBtn.setPrefWidth(W/4);
+        settingsBtn.setPrefHeight(H/12);
+        quitBtn.setPrefWidth(W/4);
+        quitBtn.setPrefHeight(H/12);
         root.getChildren().add(buttonContainer);
-        buttonContainer.setAlignment(Pos.CENTER);
+        
+        buttonContainer.setAlignment(Pos.BOTTOM_CENTER);
     }
     
     
