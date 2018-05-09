@@ -1,6 +1,8 @@
 package view;
 
 import java.awt.Toolkit;
+
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.application.Application;
 import javafx.scene.Scene;
@@ -57,9 +59,11 @@ public class StartMenu extends Application {
         settingsBtn.setPrefHeight(H/12);
         quitBtn.setPrefWidth(W/4);
         quitBtn.setPrefHeight(H/12);
+        
         root.getChildren().add(buttonContainer);
         
         buttonContainer.setAlignment(Pos.BOTTOM_CENTER);
+        buttonContainer.setPadding(new Insets(0, 0, H/5, 0)); 
     }
     
     
