@@ -3,9 +3,12 @@ package view;
 import java.awt.Toolkit;
 import java.util.concurrent.ThreadLocalRandom;
 
+import controller.ControllerImpl;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.application.Application;
+import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
@@ -21,6 +24,8 @@ import javafx.animation.FadeTransition;
 public class StartMenu extends Application {
     
     //Magic Numbers
+    public static StackPane root = new StackPane();
+    public static Scene menuScene = new Scene(root);
     public static final double SCALE_FACTOR = 0.8;
     double W = Toolkit.getDefaultToolkit().getScreenSize().getHeight() * SCALE_FACTOR;;
     double H = Toolkit.getDefaultToolkit().getScreenSize().getHeight() * SCALE_FACTOR;;   
@@ -32,8 +37,6 @@ public class StartMenu extends Application {
         // TODO Auto-generated method stub
         
         //Declarations
-        StackPane root = new StackPane();
-        Scene menuScene = new Scene(root);
         Button startBtn = new Button("Play!");
         Button settingsBtn = new Button("Settings");
         Button quitBtn = new Button("Quit");
@@ -180,5 +183,16 @@ public class StartMenu extends Application {
         root.getChildren().add(charImage);
         root.getChildren().add(buttonContainer);
 
+        // startBtn event
+        startBtn.setOnAction(new EventHandler<ActionEvent>() {
+            @Override public void handle(ActionEvent e) {
+                try {
+                    ControllerImpl.play();
+                } catch (Exception e1) {
+                    // TODO Auto-generated catch block
+                    e1.printStackTrace();
+                }
+            }
+        });
     }
 }
