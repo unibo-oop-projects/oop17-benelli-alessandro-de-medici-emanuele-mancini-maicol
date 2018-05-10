@@ -7,17 +7,21 @@ import javafx.scene.layout.RowConstraints;
 
 public class Map {
     
-    public void makeGrid(GridPane grid, int numRow, int numCol) {
-        for (int i = 0; i < numCol; i++) { 
-            ColumnConstraints column = new ColumnConstraints();
-            column.setPercentWidth(100/numCol);
-            grid.getColumnConstraints().add(column);
-        }
+    public Map() {
         
+    }
+    
+    public void makeGrid(GridPane myGrid, int numRow, int numCol) {        
         for (int i = 0; i < numRow; i++) {
             RowConstraints row = new RowConstraints();
             row.setPercentHeight(100/numRow);
-            grid.getRowConstraints().add(row);
+            myGrid.getRowConstraints().add(row);
+        }
+        
+        for (int i = 0; i < numCol; i++) { 
+            ColumnConstraints column = new ColumnConstraints();
+            column.setPercentWidth(100/numCol);
+            myGrid.getColumnConstraints().add(column);
         }
     }
     
@@ -27,6 +31,19 @@ public class Map {
     
     public int getColumnIndex(Node child) {
         return GridPane.getColumnIndex(child);
+    }
+    
+    public void setGridVisible(GridPane myGrid, boolean bool) {
+        myGrid.setGridLinesVisible(bool);
+    }
+    
+    /*public void setObstacles(GridPane myGrid, int row, int col) {
+        
+    }*/
+    
+    public void setStart(GridPane myGrid, Node start, int numCol) {
+        int startTile = numCol/2 + numCol%2;
+        GridPane.setColumnIndex(start, startTile);        
     }
 }
 
