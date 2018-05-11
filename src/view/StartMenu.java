@@ -2,11 +2,9 @@ package view;
 
 import java.awt.Toolkit;
 import java.util.concurrent.ThreadLocalRandom;
-
 import controller.ControllerImpl;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.application.Application;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.scene.Scene;
@@ -21,21 +19,22 @@ import javafx.animation.Animation;
 import javafx.animation.AnimationTimer;
 import javafx.animation.FadeTransition;
 
-public class StartMenu extends Application {
+public class StartMenu {
     
     //Magic Numbers
+    public static ControllerImpl controller;
     public static StackPane root = new StackPane();
-    public static Scene menuScene = new Scene(root);
+    public Scene menuScene = new Scene(root);
     public static final double SCALE_FACTOR = 0.8;
-    double W = Toolkit.getDefaultToolkit().getScreenSize().getHeight() * SCALE_FACTOR;;
-    double H = Toolkit.getDefaultToolkit().getScreenSize().getHeight() * SCALE_FACTOR;;   
+    double W = Toolkit.getDefaultToolkit().getScreenSize().getHeight() * SCALE_FACTOR;
+    double H = Toolkit.getDefaultToolkit().getScreenSize().getHeight() * SCALE_FACTOR;   
     public int FISHX = (int) -W/4;
     public int FISHY = (int) -H/6;
     public int DIRECTION = 0;
-    @Override
-    public void start(Stage primaryStage) throws Exception {
+    
+    public StartMenu(Stage stage) {
         // TODO Auto-generated method stub
-        
+
         //Declarations
         Button startBtn = new Button("Play!");
         Button settingsBtn = new Button("Settings");
@@ -52,13 +51,7 @@ public class StartMenu extends Application {
         quitBtn.setId("quitBtn");
         
         //Set Window
-        primaryStage.setTitle("Watch Your Way");
-        primaryStage.setWidth(W);
-        primaryStage.setHeight(H);
-        primaryStage.centerOnScreen();
-        primaryStage.setResizable(false);  
-        primaryStage.setScene(menuScene);;                
-        primaryStage.show();
+        stage.setScene(menuScene);
         
         //Set background               
         backgroundStartMenu.fitWidthProperty().bind(root.widthProperty()); 
@@ -187,7 +180,7 @@ public class StartMenu extends Application {
         startBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override public void handle(ActionEvent e) {
                 try {
-                    ControllerImpl.play();
+                    ControllerImpl.sceneSetter(stage, new Game(stage).gameScene);
                 } catch (Exception e1) {
                     // TODO Auto-generated catch block
                     e1.printStackTrace();

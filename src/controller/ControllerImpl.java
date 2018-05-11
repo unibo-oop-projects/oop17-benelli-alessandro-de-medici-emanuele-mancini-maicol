@@ -1,14 +1,34 @@
 package controller;
 
-import view.Game;
-import view.StartMenu;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
 
 public class ControllerImpl {
-    
-    static Game game = new Game();
 
-    public static void play() throws Exception {
-        StartMenu.root.getChildren().clear();
-        game.start();
+    public static Stage localStage;
+    public static Scene localScene;
+    
+    public ControllerImpl(Stage stage, Scene scene) {
+        ControllerImpl.localStage = stage;
+        ControllerImpl.localScene = scene;
+    }
+    
+    public static void sceneSetter(Stage stage, Scene scene) {
+        localStage = stage;
+        localScene = scene;
+        
+        localStage.setScene(localScene);
+    }
+    
+    public Stage getLocalStage() {
+        return localStage;
+    }
+        
+    public void setLocalScene(Scene scene) {
+        ControllerImpl.localScene = scene;
+    }
+    
+    public Scene getLocalScene() {        
+        return localScene;
     }
 }
