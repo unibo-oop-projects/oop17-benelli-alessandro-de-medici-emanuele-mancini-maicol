@@ -9,8 +9,8 @@ public class ControllerImpl {
     public static Scene localScene;
     
     public ControllerImpl(Stage stage, Scene scene) {
-        ControllerImpl.localStage = stage;
-        ControllerImpl.localScene = scene;
+        localStage = stage;
+        localScene = scene;
     }
     
     public static void sceneSetter(Stage stage, Scene scene) {
@@ -25,7 +25,7 @@ public class ControllerImpl {
     }
         
     public void setLocalScene(Scene scene) {
-        ControllerImpl.localScene = scene;
+        localScene = scene;
     }
     
     public Scene getLocalScene() {        

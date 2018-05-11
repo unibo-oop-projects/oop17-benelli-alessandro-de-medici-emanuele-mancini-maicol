@@ -1,6 +1,5 @@
 package view;
 
-import java.awt.Toolkit;
 import java.util.concurrent.ThreadLocalRandom;
 import controller.ControllerImpl;
 import javafx.geometry.Insets;
@@ -18,22 +17,22 @@ import javafx.util.Duration;
 import javafx.animation.Animation;
 import javafx.animation.AnimationTimer;
 import javafx.animation.FadeTransition;
+import utilities.Utilities;
 
 public class StartMenu {
     
     //Magic Numbers
     public static ControllerImpl controller;
-    public static StackPane root = new StackPane();
+    public final static StackPane root = new StackPane();
     public Scene menuScene = new Scene(root);
-    public static final double SCALE_FACTOR = 0.8;
-    double W = Toolkit.getDefaultToolkit().getScreenSize().getHeight() * SCALE_FACTOR;
-    double H = Toolkit.getDefaultToolkit().getScreenSize().getHeight() * SCALE_FACTOR;  
-    public int FISHX = (int) -W/3;
-    public int FISHY = (int) -H/6;
-    public int LEAFY = (int) H/3;
-    public int LEAFX = (int) (- W/2 + (W/(42) * 4));
-    public int DIRECTION = 0;
-    public int DIRECTIONLEAF = 0;
+    
+      
+    public int fishX = (int) -Utilities.W/3;
+    public int fishY = (int) -Utilities.H/6;
+    public int leafY = (int) Utilities.H/3;
+    public int leafX = (int) (- Utilities.W/2 + (Utilities.W/(42) * 4));
+    public int directionChar = 0;
+    public int directionLeaf = 0;
     private long lastUpdate = 0 ;
     
     public StartMenu(Stage stage) {
@@ -62,23 +61,23 @@ public class StartMenu {
         backgroundStartMenu.fitHeightProperty().bind(root.heightProperty());
         
         //Set button dimensions
-        startBtn.setPrefWidth(W/2);
-        startBtn.setPrefHeight(H/6);
-        startBtn.setStyle(String.format("-fx-font-size: %dpx;", (int)(H/12)));
-        settingsBtn.setPrefWidth(W/4);
-        settingsBtn.setPrefHeight(H/12);
-        settingsBtn.setStyle(String.format("-fx-font-size: %dpx;", (int)(H/24)));
-        quitBtn.setPrefWidth(W/4);
-        quitBtn.setPrefHeight(H/12);
-        quitBtn.setStyle(String.format("-fx-font-size: %dpx;", (int)(H/24)));
+        startBtn.setPrefWidth(Utilities.W/2);
+        startBtn.setPrefHeight(Utilities.H/6);
+        startBtn.setStyle(String.format("-fx-font-size: %dpx;", (int)(Utilities.H/12)));
+        settingsBtn.setPrefWidth(Utilities.W/4);
+        settingsBtn.setPrefHeight(Utilities.H/12);
+        settingsBtn.setStyle(String.format("-fx-font-size: %dpx;", (int)(Utilities.H/24)));
+        quitBtn.setPrefWidth(Utilities.W/4);
+        quitBtn.setPrefHeight(Utilities.H/12);
+        quitBtn.setStyle(String.format("-fx-font-size: %dpx;", (int)(Utilities.H/24)));
         
         //Insert button
         buttonContainer.getChildren().addAll(startBtn, settingsBtn, quitBtn);
         
         //Set buttons container settings
         buttonContainer.setAlignment(Pos.BOTTOM_CENTER);
-        buttonContainer.setPadding(new Insets(0, 0, H/5, 0)); 
-        buttonContainer.setSpacing(H/50);
+        buttonContainer.setPadding(new Insets(0, 0, Utilities.H/5, 0)); 
+        buttonContainer.setSpacing(Utilities.H/50);
         
         //Set button container fade
         FadeTransition buttonContainerFadeIn = new FadeTransition(Duration.millis(1500), buttonContainer);
@@ -87,10 +86,10 @@ public class StartMenu {
         buttonContainerFadeIn.play();  
         
         //Set waterlily
-        waterlilyImage.setTranslateX(LEAFX);
-        waterlilyImage.setTranslateY(LEAFY);
-        waterlilyImage.setFitWidth(W/84);
-        waterlilyImage.setFitHeight(H/84);
+        waterlilyImage.setTranslateX(leafX);
+        waterlilyImage.setTranslateY(leafY);
+        waterlilyImage.setFitWidth(Utilities.W/84);
+        waterlilyImage.setFitHeight(Utilities.H/84);
         //Set waterlily animation
         waterlilyImage.setRotate(215);
         AnimationTimer leaf = new AnimationTimer() {
@@ -98,22 +97,22 @@ public class StartMenu {
             public void handle(long now) {
                 if (now - lastUpdate >= 1000000000) {
                     
-                    if (DIRECTIONLEAF == 0) {
-                        LEAFX++;
-                        waterlilyImage.setTranslateX(LEAFX);
-                        waterlilyImage.setTranslateY(LEAFY);
+                    if (directionLeaf == 0) {
+                        leafX++;
+                        waterlilyImage.setTranslateX(leafX);
+                        waterlilyImage.setTranslateY(leafY);
                         lastUpdate = now ;
-                        if (LEAFX >= (int) (- W/2 + (W/(42) * 4)+5)) {
-                            DIRECTIONLEAF = 1;
+                        if (leafX >= (int) (- Utilities.W/2 + (Utilities.W/(42) * 4)+5)) {
+                            directionLeaf = 1;
                         }
                         
-                    } else if (DIRECTIONLEAF == 1) {
-                        LEAFX--;
-                        waterlilyImage.setTranslateX(LEAFX);
-                        waterlilyImage.setTranslateY(LEAFY);
+                    } else if (directionLeaf == 1) {
+                        leafX--;
+                        waterlilyImage.setTranslateX(leafX);
+                        waterlilyImage.setTranslateY(leafY);
                         lastUpdate = now ;
-                        if (LEAFX <= (int) (- W/2 + (W/(42) * 4)-5)) {
-                            DIRECTIONLEAF = 0;
+                        if (leafX <= (int) (- Utilities.W/2 + (Utilities.W/(42) * 4)-5)) {
+                            directionLeaf = 0;
                         }
                     }
                 
@@ -132,8 +131,8 @@ public class StartMenu {
                 26, 26);
         fishStaticAnimation.setCycleCount(Animation.INDEFINITE);
         fishStaticAnimation.play(); 
-        fishStaticImage.setTranslateX(W/4 + ((W/42)*6));
-        fishStaticImage.setTranslateY(H/9);
+        fishStaticImage.setTranslateX(Utilities.W/4 + ((Utilities.W/42)*6));
+        fishStaticImage.setTranslateY(Utilities.H/9);
         fishStaticImage.setRotate(270);
         FadeTransition fishStaticFadeIn = new FadeTransition(Duration.millis(3000), fishStaticImage);
         fishStaticFadeIn.setFromValue(0.0);
@@ -142,8 +141,8 @@ public class StartMenu {
         fishStaticFadeIn.setAutoReverse(true);
         fishStaticFadeIn.play();
         //Set static fish dimension
-        fishStaticImage.setFitWidth(W/42);
-        fishStaticImage.setFitHeight(H/42);
+        fishStaticImage.setFitWidth(Utilities.W/42);
+        fishStaticImage.setFitHeight(Utilities.H/42);
         
         
         //Set fish animation
@@ -159,38 +158,38 @@ public class StartMenu {
         @Override
             public void handle(long now) {
             
-                    if (DIRECTION == 0) {
-                        FISHY++;
-                        fishImage.setTranslateY(FISHY);
-                        fishImage.setTranslateX(FISHX);
+                    if (directionChar == 0) {
+                        fishY++;
+                        fishImage.setTranslateY(fishY);
+                        fishImage.setTranslateX(fishX);
                         fishImage.setRotate(0);
-                        if (FISHY >= (int) H/4) {
-                            DIRECTION = ThreadLocalRandom.current().nextInt(0, 4);
+                        if (fishY >= (int) Utilities.H/4) {
+                            directionChar = ThreadLocalRandom.current().nextInt(0, 4);
                         }
                         
-                    } else if (DIRECTION == 1) {
-                        FISHY--;
-                        fishImage.setTranslateY(FISHY);
-                        fishImage.setTranslateX(FISHX);
+                    } else if (directionChar == 1) {
+                        fishY--;
+                        fishImage.setTranslateY(fishY);
+                        fishImage.setTranslateX(fishX);
                         fishImage.setRotate(180);
-                        if (FISHY <= (int) -H/6) {
-                            DIRECTION = ThreadLocalRandom.current().nextInt(0, 4);
+                        if (fishY <= (int) -Utilities.H/6) {
+                            directionChar = ThreadLocalRandom.current().nextInt(0, 4);
                         }
-                    } else if (DIRECTION == 2) {
-                        FISHX++;
-                        fishImage.setTranslateY(FISHY);
-                        fishImage.setTranslateX(FISHX);
+                    } else if (directionChar == 2) {
+                        fishX++;
+                        fishImage.setTranslateY(fishY);
+                        fishImage.setTranslateX(fishX);
                         fishImage.setRotate(270);
-                        if (FISHX >= (int) W/3) {
-                            DIRECTION = ThreadLocalRandom.current().nextInt(0, 4);
+                        if (fishX >= (int) Utilities.W/3) {
+                            directionChar = ThreadLocalRandom.current().nextInt(0, 4);
                         }
-                    } else if (DIRECTION == 3) {
-                        FISHX--;
-                        fishImage.setTranslateY(FISHY);
-                        fishImage.setTranslateX(FISHX);
+                    } else if (directionChar == 3) {
+                        fishX--;
+                        fishImage.setTranslateY(fishY);
+                        fishImage.setTranslateX(fishX);
                         fishImage.setRotate(90);
-                        if (FISHX <= (int) -W/3) {
-                            DIRECTION = ThreadLocalRandom.current().nextInt(0, 4);
+                        if (fishX <= (int) -Utilities.W/3) {
+                            directionChar = ThreadLocalRandom.current().nextInt(0, 4);
                         }
                     }
             }
@@ -207,8 +206,8 @@ public class StartMenu {
         fishFadeIn.setDelay(Duration.millis(150));
         fishFadeIn.play();
         //Set fish dimension
-        fishImage.setFitWidth(W/42);
-        fishImage.setFitHeight(H/42);
+        fishImage.setFitWidth(Utilities.W/42);
+        fishImage.setFitHeight(Utilities.H/42);
         
         //Set char animation
         final Animation charAnimation = new SpriteAnimation(
@@ -230,11 +229,11 @@ public class StartMenu {
         charFadeIn.setDelay(Duration.millis(2500));
         charFadeIn.play();               
         //Set char position
-        charImage.setTranslateX(W/2 - W/(42));
-        charImage.setTranslateY(H/10);
+        charImage.setTranslateX(Utilities.W/2 - Utilities.W/(42));
+        charImage.setTranslateY(Utilities.H/10);
         //Set char dimension
-        charImage.setFitWidth(W/(42*0.8));
-        charImage.setFitHeight(H/(21*0.8));
+        charImage.setFitWidth(Utilities.W/(42*Utilities.SCALE_FACTOR));
+        charImage.setFitHeight(Utilities.H/(21*Utilities.SCALE_FACTOR));
         
         //Add elements in stackpane
         root.getChildren().add(backgroundStartMenu);
