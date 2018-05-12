@@ -5,6 +5,6 @@ import com.sun.javafx.application.LauncherImpl;
 public class Launcher {
     
     public static void main(final String[] args) {
-        LauncherImpl.launchApplication(MainWindow.class, args);
+        LauncherImpl.launchApplication(MainWindow.class, args);  
     }
 }
