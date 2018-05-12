@@ -17,6 +17,7 @@ import javafx.util.Duration;
 import javafx.animation.Animation;
 import javafx.animation.AnimationTimer;
 import javafx.animation.FadeTransition;
+import javafx.application.Platform;
 import utilities.Utilities;
 
 public class StartMenu {
@@ -249,6 +250,13 @@ public class StartMenu {
                 } catch (Exception e1) {
                     e1.printStackTrace();
                 }
+            }
+        });
+        
+        // quitBtn event
+        quitBtn.setOnAction(new EventHandler<ActionEvent>() {
+            @Override public void handle(ActionEvent e) {
+                System.exit(0);
             }
         });
     }
