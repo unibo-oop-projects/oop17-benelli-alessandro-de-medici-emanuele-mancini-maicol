@@ -11,16 +11,16 @@ public class LevelGrid {
         
     }
     
-    public void makeGrid(GridPane myGrid, int numRow, int numCol, double width, double height) {        
+    public void makeGrid(GridPane myGrid, int numRow, int numCol) {        
         for (int i = 0; i < numRow; i++) {
             RowConstraints row = new RowConstraints();
-            row.setPrefHeight(height/numRow);
+            row.setPercentHeight((double) 100/numRow);
             myGrid.getRowConstraints().add(row);
         }
         
         for (int i = 0; i < numCol; i++) { 
             ColumnConstraints column = new ColumnConstraints();
-            column.setPrefWidth(width/numCol);
+            column.setPercentWidth((double) 100/numCol);
             myGrid.getColumnConstraints().add(column);
         }
     }
