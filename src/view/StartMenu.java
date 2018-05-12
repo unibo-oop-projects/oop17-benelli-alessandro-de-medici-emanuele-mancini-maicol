@@ -23,9 +23,8 @@ public class StartMenu {
     
     //Magic Numbers
     public static ControllerImpl controller;
-    public final static StackPane root = new StackPane();
+    public StackPane root = new StackPane();
     public Scene menuScene = new Scene(root);
-    
       
     public int fishX = (int) -Utilities.W/3;
     public int fishY = (int) -Utilities.H/6;
@@ -143,7 +142,6 @@ public class StartMenu {
         //Set static fish dimension
         fishStaticImage.setFitWidth(Utilities.W/42);
         fishStaticImage.setFitHeight(Utilities.H/42);
-        
         
         //Set fish animation
         final Animation fishAnimation = new SpriteAnimation(
