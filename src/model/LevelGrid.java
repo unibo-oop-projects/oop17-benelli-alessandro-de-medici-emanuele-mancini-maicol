@@ -5,22 +5,22 @@ import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.RowConstraints;
 
-public class Map {
+public class LevelGrid {
     
-    public Map() {
+    public LevelGrid() {
         
     }
     
-    public void makeGrid(GridPane myGrid, int numRow, int numCol) {        
+    public void makeGrid(GridPane myGrid, int numRow, int numCol, double width, double height) {        
         for (int i = 0; i < numRow; i++) {
             RowConstraints row = new RowConstraints();
-            row.setPercentHeight(100/numRow);
+            row.setPrefHeight(height/numRow);
             myGrid.getRowConstraints().add(row);
         }
         
         for (int i = 0; i < numCol; i++) { 
             ColumnConstraints column = new ColumnConstraints();
-            column.setPercentWidth(100/numCol);
+            column.setPrefWidth(width/numCol);
             myGrid.getColumnConstraints().add(column);
         }
     }

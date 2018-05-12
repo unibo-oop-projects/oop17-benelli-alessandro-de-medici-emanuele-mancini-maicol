@@ -1,7 +1,5 @@
 package view;
 
-import java.awt.Toolkit;
-
 import javafx.application.Application;
 import javafx.stage.Stage;
 import utilities.Utilities;
