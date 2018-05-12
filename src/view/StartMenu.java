@@ -17,7 +17,6 @@ import javafx.util.Duration;
 import javafx.animation.Animation;
 import javafx.animation.AnimationTimer;
 import javafx.animation.FadeTransition;
-import javafx.application.Platform;
 import utilities.Utilities;
 
 public class StartMenu {
@@ -245,11 +244,7 @@ public class StartMenu {
         // startBtn event
         startBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override public void handle(ActionEvent e) {
-                try {
-                    ControllerImpl.sceneSetter(stage, new Game(stage).gameScene);
-                } catch (Exception e1) {
-                    e1.printStackTrace();
-                }
+                ControllerImpl.sceneSetter(stage, new Game(stage).gameScene);
             }
         });
         
