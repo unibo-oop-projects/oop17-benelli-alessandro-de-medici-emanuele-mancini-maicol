@@ -51,10 +51,6 @@ public class StartMenu {
 
         //Set song
         menuMusic.startMusic("res/songs/menuMusic.mp3");
-        //Fix song
-        stage.setOnCloseRequest(windowEvent -> {
-           SoundManager.mediaPlayer.stop();
-        });
                
         //Set CSS
         menuScene.getStylesheets().add(getClass().getResource("styleStartMenu.css").toExternalForm());
@@ -261,7 +257,6 @@ public class StartMenu {
         
         settingsBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override public void handle(ActionEvent e) {
-                menuMusic.stopMusic();
                 SceneManager.sceneSetter(stage, new SettingsMenu(stage).settingsScene);
             }
         });
