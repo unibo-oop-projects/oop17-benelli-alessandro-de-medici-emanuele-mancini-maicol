@@ -26,17 +26,16 @@ import utilities.Utilities;
 public class StartMenu {
     
     //Magic Numbers
-    public static ControllerImpl controller;
-    public StackPane root = new StackPane();
+    private StackPane root = new StackPane();
+    private SoundManager menuMusic = new SoundManager();
     public Scene menuScene = new Scene(root);
-    public SoundManager menuMusic = new SoundManager();
 
-    public int fishX = (int) -Utilities.W/3;
-    public int fishY = (int) -Utilities.H/6;
-    public int leafY = (int) Utilities.H/3;
-    public int leafX = (int) (- Utilities.W/2 + (Utilities.W/(42) * 4));
-    public int directionChar = 0;
-    public int directionLeaf = 0;
+    private double fishX = (int) -Utilities.W/3;
+    private double fishY = (int) -Utilities.H/6;
+    private double leafY = (int) Utilities.H/3;
+    private double leafX = (int) (- Utilities.W/2 + (Utilities.W/(42) * 4));
+    private int directionFish = 0;
+    private int directionLeaf = 0;
     private long lastUpdate = 0 ;
     
     public StartMenu(Stage stage){
@@ -54,6 +53,10 @@ public class StartMenu {
 
         //Set song
         menuMusic.startMusic("res/songs/menuMusic.mp3");
+        //Fix song
+        stage.setOnCloseRequest(windowEvent -> {
+           SoundManager.mediaPlayer.stop();
+        });
                
         //Set CSS
         menuScene.getStylesheets().add(getClass().getResource("styleStartMenu.css").toExternalForm());
@@ -103,10 +106,10 @@ public class StartMenu {
         AnimationTimer leaf = new AnimationTimer() {
         @Override
             public void handle(long now) {
-                if (now - lastUpdate >= 1000000000) {
+                if (now - lastUpdate >= 50000000) {
                     
                     if (directionLeaf == 0) {
-                        leafX++;
+                        leafX += 0.1;
                         waterlilyImage.setTranslateX(leafX);
                         waterlilyImage.setTranslateY(leafY);
                         lastUpdate = now ;
@@ -115,7 +118,7 @@ public class StartMenu {
                         }
                         
                     } else if (directionLeaf == 1) {
-                        leafX--;
+                        leafX -= 0.1;
                         waterlilyImage.setTranslateX(leafX);
                         waterlilyImage.setTranslateY(leafY);
                         lastUpdate = now ;
@@ -165,38 +168,38 @@ public class StartMenu {
         @Override
             public void handle(long now) {
             
-                    if (directionChar == 0) {
-                        fishY++;
+                    if (directionFish == 0) {
+                        fishY += 0.7;
                         fishImage.setTranslateY(fishY);
                         fishImage.setTranslateX(fishX);
                         fishImage.setRotate(0);
                         if (fishY >= (int) Utilities.H/4) {
-                            directionChar = ThreadLocalRandom.current().nextInt(0, 4);
+                            directionFish = ThreadLocalRandom.current().nextInt(0, 4);
                         }
                         
-                    } else if (directionChar == 1) {
-                        fishY--;
+                    } else if (directionFish == 1) {
+                        fishY -= 0.7;
                         fishImage.setTranslateY(fishY);
                         fishImage.setTranslateX(fishX);
                         fishImage.setRotate(180);
                         if (fishY <= (int) -Utilities.H/6) {
-                            directionChar = ThreadLocalRandom.current().nextInt(0, 4);
+                            directionFish = ThreadLocalRandom.current().nextInt(0, 4);
                         }
-                    } else if (directionChar == 2) {
-                        fishX++;
+                    } else if (directionFish == 2) {
+                        fishX += 0.7;
                         fishImage.setTranslateY(fishY);
                         fishImage.setTranslateX(fishX);
                         fishImage.setRotate(270);
                         if (fishX >= (int) Utilities.W/3) {
-                            directionChar = ThreadLocalRandom.current().nextInt(0, 4);
+                            directionFish = ThreadLocalRandom.current().nextInt(0, 4);
                         }
-                    } else if (directionChar == 3) {
-                        fishX--;
+                    } else if (directionFish == 3) {
+                        fishX -= 0.7;
                         fishImage.setTranslateY(fishY);
                         fishImage.setTranslateX(fishX);
                         fishImage.setRotate(90);
                         if (fishX <= (int) -Utilities.W/3) {
-                            directionChar = ThreadLocalRandom.current().nextInt(0, 4);
+                            directionFish = ThreadLocalRandom.current().nextInt(0, 4);
                         }
                     }
             }
@@ -239,8 +242,8 @@ public class StartMenu {
         charImage.setTranslateX(Utilities.W/2 - Utilities.W/(42));
         charImage.setTranslateY(Utilities.H/10);
         //Set char dimension
-        charImage.setFitWidth(Utilities.W/(42*Utilities.SCALE_FACTOR));
-        charImage.setFitHeight(Utilities.H/(21*Utilities.SCALE_FACTOR));
+        charImage.setFitWidth((double)Utilities.W/(42));
+        charImage.setFitHeight((double)Utilities.H/(21));
         
         //Add elements in stackpane
         root.getChildren().add(backgroundStartMenu);
