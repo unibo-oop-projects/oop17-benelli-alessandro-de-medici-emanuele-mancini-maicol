@@ -1,8 +1,6 @@
 package view;
 
 import java.util.concurrent.ThreadLocalRandom;
-
-import controller.ControllerImpl;
 import controller.SoundManager;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -26,7 +24,6 @@ import utilities.Utilities;
 public class StartMenu {
     
     //Magic Numbers
-    public static ControllerImpl controller;
     public StackPane root = new StackPane();
     public Scene menuScene = new Scene(root);
     public SoundManager menuMusic = new SoundManager();
@@ -252,11 +249,16 @@ public class StartMenu {
 
         // startBtn event
         startBtn.setOnAction(new EventHandler<ActionEvent>() {
-
-            @SuppressWarnings("deprecation")
             @Override public void handle(ActionEvent e) {
                 menuMusic.stopMusic();
                 SceneManager.sceneSetter(stage, new Game(stage).gameScene);
+            }
+        });
+        
+        settingsBtn.setOnAction(new EventHandler<ActionEvent>() {
+            @Override public void handle(ActionEvent e) {
+                menuMusic.stopMusic();
+                SceneManager.sceneSetter(stage, new SettingsMenu(stage).settingsScene);
             }
         });
         

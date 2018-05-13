@@ -17,7 +17,7 @@ public class Game {
     LevelGrid levelGrid = new LevelGrid();
     ImageView backgroundLevel1 = new ImageView(new Image("file:res/level1/Livello1.png"));
     SoundManager levelOneMusic = new SoundManager();
-      
+    
     public Game(Stage stage) {
         
         levelOneMusic.startMusic("res/songs/levelOneMusic.mp3");
