@@ -7,7 +7,7 @@ import javafx.scene.media.MediaPlayer;
 
 public class SoundManager {
     
-    MediaPlayer mediaPlayer;
+    public static MediaPlayer mediaPlayer;
     
     public void startMusic (String string){  
         String bip = string;
