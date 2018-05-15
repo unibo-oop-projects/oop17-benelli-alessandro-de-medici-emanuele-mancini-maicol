@@ -7,6 +7,8 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
@@ -15,13 +17,21 @@ import utilities.Utilities;
 
 public class SettingsMenu {
     
-    public StackPane root = new StackPane();
-    public Scene settingsScene = new Scene(root);
-    Button returnBtn = new Button("Torna al Menu");
-    VBox buttonContainer = new VBox();
-    
+    private StackPane root = new StackPane();
+    Scene settingsScene = new Scene(root);
+    private Button returnBtn = new Button("Torna al Menu");
+    private VBox buttonContainer = new VBox();
+    private ImageView backgroundSettingsMenu = new ImageView(new Image("file:res/images/backgroundStartMenu.png"));
     public SettingsMenu(Stage stage) {
-        returnBtn.setId("settingsBtn");
+        //Set CSS
+        settingsScene.getStylesheets().add(getClass().getResource("styleSettings.css").toExternalForm());
+        returnBtn.setId("returnBtn");
+        
+        //Set background
+        backgroundSettingsMenu.fitWidthProperty().bind(root.widthProperty()); 
+        backgroundSettingsMenu.fitHeightProperty().bind(root.heightProperty());
+        
+        //Set button
         returnBtn.setPrefWidth(Utilities.W/3);
         returnBtn.setPrefHeight(Utilities.H/12);
         returnBtn.setStyle(String.format("-fx-font-size: %dpx;", (int)(Utilities.H/24)));
@@ -38,6 +48,7 @@ public class SettingsMenu {
         buttonContainerFadeIn.setToValue(1.0);
         buttonContainerFadeIn.play();
         
+        root.getChildren().add(backgroundSettingsMenu);
         root.getChildren().add(buttonContainer); 
         
         // returnBtn event
