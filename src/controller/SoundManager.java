@@ -17,6 +17,7 @@ public class SoundManager {
             Media hit = new Media(Paths.get(bip).toUri().toString());
             mediaPlayer = new MediaPlayer(hit);
             mediaPlayer.setCycleCount(MediaPlayer.INDEFINITE);
+            mediaPlayer.setVolume(0.03);
             mediaPlayer.play();
         }
     }

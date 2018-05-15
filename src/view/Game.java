@@ -17,7 +17,7 @@ public class Game {
     private GridPane myGrid = new GridPane();
     private LevelGrid levelGrid = new LevelGrid();
     public Scene gameScene = new Scene(root);    
-    private ImageView backgroundLevel1 = new ImageView(new Image("file:res/level1/Livello1.png"));
+    private ImageView backgroundLevel1 = new ImageView(new Image("file:res/levelOne/levelOne.png"));
     private ImageView shipImage = new ImageView(new Image("file:res/images/ship.png"));
     private double shipX = 0;
     private double shipY = (-Utilities.H/4);
