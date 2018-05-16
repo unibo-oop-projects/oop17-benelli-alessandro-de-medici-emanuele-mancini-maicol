@@ -13,13 +13,12 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import javafx.util.Duration;
-import javafx.animation.Animation;
 import javafx.animation.FadeTransition;
 import javafx.application.Platform;
 import utilities.Utilities;
 import view.animations.CharAnimation;
 import view.animations.FishAnimation;
-import view.animations.LeafAnimation;
+import view.animations.OneDirectionAnimation;
 
 
 public class StartMenu {
@@ -37,7 +36,7 @@ public class StartMenu {
         ImageView backgroundStartMenu = new ImageView(new Image("file:res/images/backgroundStartMenu.png"));
         FishAnimation movingFish = new FishAnimation();
         FishAnimation noMovingFish = new FishAnimation();
-        LeafAnimation movingLeaf = new LeafAnimation("file:res/images/leaf.png");
+        OneDirectionAnimation movingLeaf = new OneDirectionAnimation("file:res/images/leaf.png");
         CharAnimation noMovingChar = new CharAnimation();
 
         //Set song
@@ -81,8 +80,8 @@ public class StartMenu {
         buttonContainerFadeIn.setToValue(1.0);
         buttonContainerFadeIn.play();  
         
-        movingLeaf.setLeafImageDimension(84, 84);
-        movingLeaf.setLeafAnimation (- Utilities.W/2 + (Utilities.W/(42) * 4), Utilities.H/3);
+        movingLeaf.setOneDirectionImageDimension(84, 84);
+        movingLeaf.setOneDirectionAnimation (- Utilities.W/2 + (Utilities.W/(42) * 4), Utilities.H/3, 215, 40000000);
         
         noMovingFish.setFishImageDimension(42, 42);
         noMovingFish.setFishAnimationNoMove(Utilities.W/4 + ((Utilities.W/42)*6), Utilities.H/9);
@@ -98,7 +97,7 @@ public class StartMenu {
         noMovingFish.addFishImageToPane(root);
         movingFish.addFishImageToPane(root);
         noMovingChar.addCharImageToPane(root);
-        movingLeaf.addLeafImageToPane(root);
+        movingLeaf.addOneDirectionImageToPane(root);
         root.getChildren().add(buttonContainer); 
 
         // startBtn event
