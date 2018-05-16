@@ -11,4 +11,6 @@ public class Utilities {
     public static final double H = Toolkit.getDefaultToolkit().getScreenSize().getHeight() * SCALE_FACTOR;
     
     public static final double MUSIC_VOLUME = 0.05;
+    
+    public static final int PLAYER_MOVEMENT_DELTA = 1;
 }

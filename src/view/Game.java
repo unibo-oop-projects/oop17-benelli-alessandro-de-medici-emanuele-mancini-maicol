@@ -1,26 +1,31 @@
 package view;
 
+import controller.PlayerInput;
 import controller.SoundManager;
-import javafx.geometry.Pos;
-import javafx.scene.Scene;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
-import javafx.scene.layout.AnchorPane;
-import javafx.scene.layout.GridPane;
-import javafx.stage.Stage;
 import model.LevelGrid;
 import utilities.Utilities;
 import view.animations.OneDirectionAnimation;
 
+import javafx.event.EventHandler;
+import javafx.geometry.VPos;
+import javafx.scene.Scene;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.input.KeyEvent;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.GridPane;
+import javafx.stage.Stage;
+
 public class Game {
 
     private AnchorPane root = new AnchorPane();
-    private GridPane myGrid = new GridPane();
+    public static GridPane myGrid = new GridPane();
     private LevelGrid levelGrid = new LevelGrid();
     public Scene gameScene = new Scene(root);    
     private ImageView backgroundLevel1 = new ImageView(new Image("file:res/levelOne/levelOne.png"));
     private SoundManager levelOneMusic = new SoundManager();
     OneDirectionAnimation movingShip = new OneDirectionAnimation("file:res/images/ship.png");
+    public static ImageView character = new ImageView(new Image("file:res/images/charTest.png"));
       
     public Game(Stage stage) {
         
@@ -34,6 +39,12 @@ public class Game {
         backgroundLevel1.fitHeightProperty().bind(root.heightProperty());
         backgroundLevel1.preserveRatioProperty();        
         
+
+        character.setFitWidth((double)Utilities.W/22);
+        character.setFitHeight((double)Utilities.H/11);
+        myGrid.add(character, 5, 5);
+        GridPane.setValignment(character, VPos.BOTTOM);
+                
         ImageView obstacle1 = new ImageView(new Image("file:res/images/TileTest.png"));            
         
         obstacle1.setFitWidth((double)Utilities.W/21);
@@ -51,5 +62,19 @@ public class Game {
         root.getChildren().add(backgroundLevel1);
         movingShip.addOneDirectionImageToPane(root);
         root.getChildren().add(myGrid);
+        
+        gameScene.setOnKeyPressed(new EventHandler<KeyEvent>() {
+            @Override
+            public void handle(KeyEvent event) {
+                PlayerInput.keyPressed(event);
+            }
+        });
+        
+        gameScene.setOnKeyReleased(new EventHandler<KeyEvent>() {
+            @Override
+            public void handle(KeyEvent event) {
+                PlayerInput.keyReleased(event);
+            }
+        });
     }
 }
