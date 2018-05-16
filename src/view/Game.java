@@ -5,15 +5,15 @@ import javafx.animation.AnimationTimer;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
-import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import model.LevelGrid;
 import utilities.Utilities;
 
 public class Game {
 
-    private StackPane root = new StackPane();
+    private AnchorPane root = new AnchorPane();
     private GridPane myGrid = new GridPane();
     private LevelGrid levelGrid = new LevelGrid();
     public Scene gameScene = new Scene(root);    
@@ -43,7 +43,7 @@ public class Game {
         
         shipImage.setTranslateY(shipY);
         
-        AnimationTimer leaf = new AnimationTimer() {
+        AnimationTimer ship = new AnimationTimer() {
             @Override
             public void handle(long now) {
                 if (now - lastUpdate >= 20000000) {
@@ -71,10 +71,24 @@ public class Game {
                   
             }
         };
-        leaf.start();
+        ship.start();
+        
+        ImageView obstacle1 = new ImageView(new Image("file:res/images/TileTest.png"));        
+        
+        obstacle1.setFitWidth((double)Utilities.W/21);
+        obstacle1.setFitHeight((double)Utilities.W/21);
+        
+        myGrid.add(obstacle1, 10, 10);  
+        AnchorPane.setLeftAnchor(myGrid, 0.0);
+        AnchorPane.setRightAnchor(myGrid, 0.0);
+        AnchorPane.setTopAnchor(myGrid, 0.0);
+        AnchorPane.setBottomAnchor(myGrid, 0.0);
+        
+       
         
         root.getChildren().add(backgroundLevel1);
         root.getChildren().add(shipImage);
+        root.getChildren().add(myGrid);   
 
-}
+    }
 }
