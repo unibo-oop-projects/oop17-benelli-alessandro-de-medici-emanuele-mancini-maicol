@@ -1,6 +1,5 @@
 package view;
 
-import java.util.concurrent.ThreadLocalRandom;
 import controller.SoundManager;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -14,40 +13,31 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import javafx.util.Duration;
-import javafx.animation.Animation;
-import javafx.animation.AnimationTimer;
 import javafx.animation.FadeTransition;
 import javafx.application.Platform;
 import utilities.Utilities;
+import view.animations.CharAnimation;
+import view.animations.FishAnimation;
+import view.animations.OneDirectionAnimation;
 
 
 public class StartMenu {
-    
     //Magic Numbers
     private StackPane root = new StackPane();
     private SoundManager menuMusic = new SoundManager();
     public Scene menuScene = new Scene(root);
 
-    private double fishX = (int) -Utilities.W/3;
-    private double fishY = (int) -Utilities.H/6;
-    private double leafY = (int) Utilities.H/3;
-    private double leafX = (int) (- Utilities.W/2 + (Utilities.W/(42) * 4));
-    private int directionFish = 0;
-    private int directionLeaf = 0;
-    private long lastUpdate = 0 ;
-    
-    public StartMenu(Stage stage){
-
+    public StartMenu(Stage stage) {
         //Declarations
         Button startBtn = new Button("Play!");
         Button settingsBtn = new Button("Settings");
         Button quitBtn = new Button("Quit");
         VBox buttonContainer = new VBox();
         ImageView backgroundStartMenu = new ImageView(new Image("file:res/images/backgroundStartMenu.png"));
-        ImageView fishImage = new ImageView(new Image("file:res/fish animation frame/fish_tiny.png"));
-        ImageView fishStaticImage = new ImageView(new Image("file:res/fish animation frame/fish_tiny.png"));
-        ImageView charImage = new ImageView(new Image("file:res/char animation frame/char.png"));
-        ImageView waterlilyImage = new ImageView(new Image("file:res/images/waterlily.png"));
+        FishAnimation movingFish = new FishAnimation();
+        FishAnimation noMovingFish = new FishAnimation();
+        OneDirectionAnimation movingLeaf = new OneDirectionAnimation("file:res/images/leaf.png");
+        CharAnimation noMovingChar = new CharAnimation();
 
         //Set song
         menuMusic.startMusic("res/songs/menuMusic.mp3");
@@ -62,7 +52,7 @@ public class StartMenu {
         stage.setScene(menuScene);
         
         //Set background dimensions           
-        backgroundStartMenu.fitWidthProperty().bind(root.widthProperty()); 
+        backgroundStartMenu.fitWidthProperty().bind(root.widthProperty());
         backgroundStartMenu.fitHeightProperty().bind(root.heightProperty());
         
         //Set button dimensions
@@ -90,171 +80,35 @@ public class StartMenu {
         buttonContainerFadeIn.setToValue(1.0);
         buttonContainerFadeIn.play();  
         
-        //Set waterlily
-        waterlilyImage.setTranslateX(leafX);
-        waterlilyImage.setTranslateY(leafY);
-        waterlilyImage.setFitWidth(Utilities.W/84);
-        waterlilyImage.setFitHeight(Utilities.H/84);
-        //Set waterlily animation
-        waterlilyImage.setRotate(215);
-        AnimationTimer leaf = new AnimationTimer() {
-        @Override
-            public void handle(long now) {
-                if (now - lastUpdate >= 50000000) {
-                    
-                    if (directionLeaf == 0) {
-                        leafX += 0.1;
-                        waterlilyImage.setTranslateX(leafX);
-                        waterlilyImage.setTranslateY(leafY);
-                        lastUpdate = now ;
-                        if (leafX >= (int) (- Utilities.W/2 + (Utilities.W/(42) * 4)+5)) {
-                            directionLeaf = 1;
-                        }
-                        
-                    } else if (directionLeaf == 1) {
-                        leafX -= 0.1;
-                        waterlilyImage.setTranslateX(leafX);
-                        waterlilyImage.setTranslateY(leafY);
-                        lastUpdate = now ;
-                        if (leafX <= (int) (- Utilities.W/2 + (Utilities.W/(42) * 4)-5)) {
-                            directionLeaf = 0;
-                        }
-                    }
-                
-                }
-                  
-            }
-        };
-        leaf.start();
+        movingLeaf.setOneDirectionImageDimension(84, 84);
+        movingLeaf.setOneDirectionAnimation (- Utilities.W/2 + (Utilities.W/(42) * 4), Utilities.H/3, 215, 40000000);
         
-        //Set static fish animation
-        final Animation fishStaticAnimation = new SpriteAnimation(
-                fishStaticImage,
-                Duration.millis(1500),
-                8, 8,
-                0, 0,
-                26, 26);
-        fishStaticAnimation.setCycleCount(Animation.INDEFINITE);
-        fishStaticAnimation.play(); 
-        fishStaticImage.setTranslateX(Utilities.W/4 + ((Utilities.W/42)*6));
-        fishStaticImage.setTranslateY(Utilities.H/9);
-        fishStaticImage.setRotate(270);
-        FadeTransition fishStaticFadeIn = new FadeTransition(Duration.millis(3000), fishStaticImage);
-        fishStaticFadeIn.setFromValue(0.0);
-        fishStaticFadeIn.setToValue(1.0);
-        fishStaticFadeIn.setCycleCount(Animation.INDEFINITE);
-        fishStaticFadeIn.setAutoReverse(true);
-        fishStaticFadeIn.play();
-        //Set static fish dimension
-        fishStaticImage.setFitWidth(Utilities.W/42);
-        fishStaticImage.setFitHeight(Utilities.H/42);
+        noMovingFish.setFishImageDimension(42, 42);
+        noMovingFish.setFishAnimationNoMove(Utilities.W/4 + ((Utilities.W/42)*6), Utilities.H/9);
+
+        movingFish.setFishImageDimension(42, 42);
+        movingFish.setFishAnimationFourDirection(Utilities.H/4, -Utilities.H/6, Utilities.W/3, -Utilities.W/3);
         
-        //Set fish animation
-        final Animation fishAnimation = new SpriteAnimation(
-                fishImage,
-                Duration.millis(1500),
-                8, 8,
-                0, 0,
-                26, 28);
-        fishAnimation.setCycleCount(Animation.INDEFINITE);
-        fishAnimation.play();         
-        AnimationTimer fish = new AnimationTimer() {
-        @Override
-            public void handle(long now) {
-            
-                    if (directionFish == 0) {
-                        fishY += 0.7;
-                        fishImage.setTranslateY(fishY);
-                        fishImage.setTranslateX(fishX);
-                        fishImage.setRotate(0);
-                        if (fishY >= (int) Utilities.H/4) {
-                            directionFish = ThreadLocalRandom.current().nextInt(0, 4);
-                        }
-                        
-                    } else if (directionFish == 1) {
-                        fishY -= 0.7;
-                        fishImage.setTranslateY(fishY);
-                        fishImage.setTranslateX(fishX);
-                        fishImage.setRotate(180);
-                        if (fishY <= (int) -Utilities.H/6) {
-                            directionFish = ThreadLocalRandom.current().nextInt(0, 4);
-                        }
-                    } else if (directionFish == 2) {
-                        fishX += 0.7;
-                        fishImage.setTranslateY(fishY);
-                        fishImage.setTranslateX(fishX);
-                        fishImage.setRotate(270);
-                        if (fishX >= (int) Utilities.W/3) {
-                            directionFish = ThreadLocalRandom.current().nextInt(0, 4);
-                        }
-                    } else if (directionFish == 3) {
-                        fishX -= 0.7;
-                        fishImage.setTranslateY(fishY);
-                        fishImage.setTranslateX(fishX);
-                        fishImage.setRotate(90);
-                        if (fishX <= (int) -Utilities.W/3) {
-                            directionFish = ThreadLocalRandom.current().nextInt(0, 4);
-                        }
-                    }
-            }
-        };
-        fish.start();
-        //Fix fish animation
-        FadeTransition fishFix = new FadeTransition(Duration.millis(150), fishImage);
-        fishFix.setFromValue(0.0);
-        fishFix.setToValue(0.0);
-        fishFix.play();
-        FadeTransition fishFadeIn = new FadeTransition(Duration.millis(1000), fishImage);
-        fishFadeIn.setFromValue(0.0);
-        fishFadeIn.setToValue(1.0);
-        fishFadeIn.setDelay(Duration.millis(150));
-        fishFadeIn.play();
-        //Set fish dimension
-        fishImage.setFitWidth(Utilities.W/42);
-        fishImage.setFitHeight(Utilities.H/42);
-        
-        //Set char animation
-        final Animation charAnimation = new SpriteAnimation(
-                charImage,
-                Duration.millis(10000),
-                4, 1,
-                0, 0,
-                28, 48);
-        charAnimation.setCycleCount(Animation.INDEFINITE);
-        charAnimation.play();
-        //Fix char animation
-        FadeTransition charFix = new FadeTransition(Duration.millis(2500), charImage);
-        charFix.setFromValue(0.0);
-        charFix.setToValue(0.0);
-        charFix.play();
-        FadeTransition charFadeIn = new FadeTransition(Duration.millis(1000), charImage);
-        charFadeIn.setFromValue(0.0);
-        charFadeIn.setToValue(1.0);
-        charFadeIn.setDelay(Duration.millis(2500));
-        charFadeIn.play();               
-        //Set char position
-        charImage.setTranslateX(Utilities.W/2 - Utilities.W/(42));
-        charImage.setTranslateY(Utilities.H/10);
-        //Set char dimension
-        charImage.setFitWidth((double)Utilities.W/(42));
-        charImage.setFitHeight((double)Utilities.H/(21));
+        noMovingChar.setCharImageDimension(42, 21);
+        noMovingChar.setCharAnimationNoMove(Utilities.W/2 - Utilities.W/(42), Utilities.H/10);
         
         //Add elements in stackpane
         root.getChildren().add(backgroundStartMenu);
-        root.getChildren().add(fishImage);
-        root.getChildren().add(fishStaticImage);
-        root.getChildren().add(charImage);
-        root.getChildren().add(waterlilyImage);
+        noMovingFish.addFishImageToPane(root);
+        movingFish.addFishImageToPane(root);
+        noMovingChar.addCharImageToPane(root);
+        movingLeaf.addOneDirectionImageToPane(root);
         root.getChildren().add(buttonContainer); 
 
         // startBtn event
         startBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override public void handle(ActionEvent e) {
                 menuMusic.stopMusic();
-                SceneManager.sceneSetter(stage, new Game(stage).gameScene);
+                SceneManager.sceneSetter(stage, new Tutorial(stage).tutorialScene);
             }
         });
         
+        // settingsBtn event
         settingsBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override public void handle(ActionEvent e) {
                 SceneManager.sceneSetter(stage, new SettingsMenu(stage).settingsScene);

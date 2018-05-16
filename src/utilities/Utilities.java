@@ -9,4 +9,6 @@ public class Utilities {
     public static final double W = Toolkit.getDefaultToolkit().getScreenSize().getHeight() * SCALE_FACTOR;
     
     public static final double H = Toolkit.getDefaultToolkit().getScreenSize().getHeight() * SCALE_FACTOR;
+    
+    public static final double MUSIC_VOLUME = 0.05;
 }
