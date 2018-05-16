@@ -40,5 +40,5 @@ public class Game {
         movingShip.addOneDirectionImageToPane(root);
         root.getChildren().add(myGrid);
 
-}
+    }
 }

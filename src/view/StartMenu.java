@@ -27,7 +27,7 @@ public class StartMenu {
     private SoundManager menuMusic = new SoundManager();
     public Scene menuScene = new Scene(root);
 
-    public StartMenu(Stage stage){
+    public StartMenu(Stage stage) {
         //Declarations
         Button startBtn = new Button("Play!");
         Button settingsBtn = new Button("Settings");
@@ -52,7 +52,7 @@ public class StartMenu {
         stage.setScene(menuScene);
         
         //Set background dimensions           
-        backgroundStartMenu.fitWidthProperty().bind(root.widthProperty()); 
+        backgroundStartMenu.fitWidthProperty().bind(root.widthProperty());
         backgroundStartMenu.fitHeightProperty().bind(root.heightProperty());
         
         //Set button dimensions
@@ -104,10 +104,11 @@ public class StartMenu {
         startBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override public void handle(ActionEvent e) {
                 menuMusic.stopMusic();
-                SceneManager.sceneSetter(stage, new Game(stage).gameScene);
+                SceneManager.sceneSetter(stage, new Tutorial(stage).tutorialScene);
             }
         });
         
+        // settingsBtn event
         settingsBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override public void handle(ActionEvent e) {
                 SceneManager.sceneSetter(stage, new SettingsMenu(stage).settingsScene);
