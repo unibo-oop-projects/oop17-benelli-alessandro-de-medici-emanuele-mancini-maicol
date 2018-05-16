@@ -1,12 +1,16 @@
 package view;
 
+import controller.SoundManager;
 import javafx.animation.FadeTransition;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.Slider;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
@@ -22,6 +26,8 @@ public class SettingsMenu {
     private Button returnBtn = new Button("Torna al Menu");
     private VBox buttonContainer = new VBox();
     private ImageView backgroundSettingsMenu = new ImageView(new Image("file:res/images/backgroundStartMenu.png"));
+    Slider volumeSlider = new Slider();
+    
     public SettingsMenu(Stage stage) {
         //Set CSS
         settingsScene.getStylesheets().add(getClass().getResource("styleSettings.css").toExternalForm());
@@ -48,8 +54,21 @@ public class SettingsMenu {
         buttonContainerFadeIn.setToValue(1.0);
         buttonContainerFadeIn.play();
         
+        // Music volume slider
+        volumeSlider.setMin(0);
+        volumeSlider.setMax(1);
+        volumeSlider.setValue(SoundManager.musicVolume);
+        
+        volumeSlider.valueProperty().addListener(new ChangeListener<Number>() {
+            public void changed(ObservableValue<? extends Number> ov, Number old_val, Number new_val) {
+                SoundManager.musicVolume = (double) new_val;
+                SoundManager.setVolume();
+            }
+        });
+        
         root.getChildren().add(backgroundSettingsMenu);
-        root.getChildren().add(buttonContainer); 
+        root.getChildren().add(buttonContainer);
+        root.getChildren().add(volumeSlider);
         
         // returnBtn event
         returnBtn.setOnAction(new EventHandler<ActionEvent>() {
