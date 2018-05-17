@@ -63,6 +63,8 @@ public class Game {
         movingShip.addOneDirectionImageToPane(root);
         root.getChildren().add(myGrid);
         
+        
+        // Input
         gameScene.setOnKeyPressed(new EventHandler<KeyEvent>() {
             @Override
             public void handle(KeyEvent event) {

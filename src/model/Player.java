@@ -12,6 +12,7 @@ public class Player {
         case "UP":
             Game.myGrid.getChildren().remove(Game.character);
             Game.myGrid.add(Game.character, (GridPane.getColumnIndex(Game.character)), (GridPane.getRowIndex(Game.character) - Utilities.PLAYER_MOVEMENT_DELTA));
+            System.out.println(getPlayerPosition());
             break;
         case "DOWN":
             Game.myGrid.getChildren().remove(Game.character);
@@ -31,7 +32,12 @@ public class Player {
         }
     }
     
-    public void getPlayerPosition() {
-        return;
+    public static String getPlayerPosition() {
+        return "X: " + GridPane.getColumnIndex(Game.character) + "; Y: " + GridPane.getRowIndex(Game.character);
+    }
+    
+    public void setPlayerPosition(int x, int y) {
+        Game.myGrid.getChildren().remove(Game.character);
+        Game.myGrid.add(Game.character, (GridPane.getColumnIndex(Game.character) + x), (GridPane.getRowIndex(Game.character) + y));
     }
 }

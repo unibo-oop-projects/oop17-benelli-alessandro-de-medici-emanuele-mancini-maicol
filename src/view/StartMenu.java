@@ -98,8 +98,9 @@ public class StartMenu {
         movingFish.addFishImageToPane(root);
         noMovingChar.addCharImageToPane(root);
         movingLeaf.addOneDirectionImageToPane(root);
-        root.getChildren().add(buttonContainer); 
+        root.getChildren().add(buttonContainer);
 
+        // Button events
         // startBtn event
         startBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override public void handle(ActionEvent e) {
