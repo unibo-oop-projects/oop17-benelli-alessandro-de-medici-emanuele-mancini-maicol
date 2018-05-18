@@ -6,7 +6,6 @@ import model.LevelGrid;
 import utilities.Utilities;
 import view.animations.FishAnimation;
 import view.animations.OneDirectionAnimation;
-
 import javafx.event.EventHandler;
 import javafx.geometry.VPos;
 import javafx.scene.Scene;
@@ -44,22 +43,7 @@ public class Game {
         backgroundLevel1.fitHeightProperty().bind(root.heightProperty());
         backgroundLevel1.preserveRatioProperty();
 
-        characterUp.setFitWidth((double)Utilities.W/22);
-        characterUp.setFitHeight((double)Utilities.H/11);
-        GridPane.setValignment(characterUp, VPos.BOTTOM);
-        
-        characterDown.setFitWidth((double)Utilities.W/22);
-        characterDown.setFitHeight((double)Utilities.H/11);
-        myGrid.add(characterDown, 10, 16);
-        GridPane.setValignment(characterDown, VPos.BOTTOM);
-        
-        characterLeft.setFitWidth((double)Utilities.W/22);
-        characterLeft.setFitHeight((double)Utilities.H/11);
-        GridPane.setValignment(characterLeft, VPos.BOTTOM);
-        
-        characterRight.setFitWidth((double)Utilities.W/22);
-        characterRight.setFitHeight((double)Utilities.H/11);
-        GridPane.setValignment(characterRight, VPos.BOTTOM);
+        PlayerGraphic.playerSetup();
                        
         obstacle1.setFitWidth((double)Utilities.W/21);
         obstacle1.setFitHeight((double)Utilities.W/14.61);
