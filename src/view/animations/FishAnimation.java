@@ -7,7 +7,7 @@ import javafx.animation.AnimationTimer;
 import javafx.animation.FadeTransition;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.StackPane;
+import javafx.scene.layout.Pane;
 import javafx.util.Duration;
 import utilities.Utilities;
 
@@ -110,7 +110,7 @@ public class FishAnimation {
         fishStaticFadeIn.play();
     }
     
-    public void addFishImageToPane (StackPane root) {
+    public void addFishImageToPane (Pane root) {
         root.getChildren().add(fishImage);
     }
 

@@ -3,9 +3,7 @@ package view.animations;
 import javafx.animation.AnimationTimer;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.Pane;
-import javafx.scene.layout.StackPane;
 import utilities.Utilities;
 
 public class OneDirectionAnimation {

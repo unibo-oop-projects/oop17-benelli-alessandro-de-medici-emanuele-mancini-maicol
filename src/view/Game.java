@@ -4,6 +4,7 @@ import controller.PlayerInput;
 import controller.SoundManager;
 import model.LevelGrid;
 import utilities.Utilities;
+import view.animations.FishAnimation;
 import view.animations.OneDirectionAnimation;
 
 import javafx.event.EventHandler;
@@ -19,17 +20,18 @@ import javafx.stage.Stage;
 public class Game {
 
     private AnchorPane root = new AnchorPane();
-    public static GridPane myGrid = new GridPane();
+    public static final GridPane myGrid = new GridPane();
     private LevelGrid levelGrid = new LevelGrid();
     public Scene gameScene = new Scene(root);    
     private ImageView backgroundLevel1 = new ImageView(new Image("file:res/levelOne/levelOne.png"));
     private SoundManager levelOneMusic = new SoundManager();
-    OneDirectionAnimation movingShip = new OneDirectionAnimation("file:res/images/ship.png");
+    private OneDirectionAnimation movingShip = new OneDirectionAnimation("file:res/images/ship.png");
+    private FishAnimation movingFish = new FishAnimation();
     public static ImageView characterUp = new ImageView(new Image("file:res/charMovementFrame/charBack.png"));
     public static ImageView characterDown = new ImageView(new Image("file:res/charMovementFrame/charFront.png"));
     public static ImageView characterLeft = new ImageView(new Image("file:res/charMovementFrame/charLeft.png"));
     public static ImageView characterRight = new ImageView(new Image("file:res/charMovementFrame/charRight.png"));
-    ImageView obstacle1 = new ImageView(new Image("file:res/obstacles/obstacleBarrel.png"));      
+    public static final ImageView obstacle1 = new ImageView(new Image("file:res/obstacles/obstacleBarrel.png"));
       
     public Game(Stage stage) {
         levelOneMusic.startMusic("res/songs/levelOneMusic.mp3");
@@ -38,9 +40,9 @@ public class Game {
         levelGrid.makeGrid(myGrid, 21, 21);
         levelGrid.setGridVisible(myGrid, true);
 
-        backgroundLevel1.fitWidthProperty().bind(root.widthProperty()); 
+        backgroundLevel1.fitWidthProperty().bind(root.widthProperty());
         backgroundLevel1.fitHeightProperty().bind(root.heightProperty());
-        backgroundLevel1.preserveRatioProperty();        
+        backgroundLevel1.preserveRatioProperty();
 
         characterUp.setFitWidth((double)Utilities.W/22);
         characterUp.setFitHeight((double)Utilities.H/11);
@@ -63,7 +65,7 @@ public class Game {
         obstacle1.setFitHeight((double)Utilities.W/14.61);
         GridPane.setValignment(obstacle1, VPos.BOTTOM);
         
-        myGrid.add(obstacle1, 10, 13);  
+        myGrid.add(obstacle1, 10, 13);
         AnchorPane.setLeftAnchor(myGrid, 0.0);
         AnchorPane.setRightAnchor(myGrid, 0.0);
         AnchorPane.setTopAnchor(myGrid, 0.0);
@@ -71,9 +73,13 @@ public class Game {
         
         movingShip.setOneDirectionImageDimension(3.5, 3.5);
         movingShip.setOneDirectionAnimation(Utilities.W/2 - Utilities.W/7, +Utilities.H/12, 0, 20000000);
+        
+        movingFish.setFishImageDimension(36, 36);
+        movingFish.setFishAnimationFourDirection(Utilities.H/1.5, Utilities.H/6, Utilities.W/4, Utilities.W/6);
                        
         root.getChildren().add(backgroundLevel1);
         movingShip.addOneDirectionImageToPane(root);
+        movingFish.addFishImageToPane(root);
         root.getChildren().add(myGrid);
         
         // Input
