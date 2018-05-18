@@ -1,5 +1,6 @@
 package view;
 
+import controller.SoundManager;
 import javafx.animation.FadeTransition;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
@@ -9,6 +10,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
@@ -22,6 +24,7 @@ public class Tutorial {
     private ImageView backgroundImg = new ImageView(new Image("file:res/images/tutorial.png"));
     Button continueBtn = new Button("Continua");
     VBox buttonContainer = new VBox();
+    private SoundManager buttonMusic = new SoundManager();
     
     public Tutorial(Stage stage) {
 
@@ -62,6 +65,13 @@ public class Tutorial {
             @Override public void handle(ActionEvent e) {
                 SceneManager.sceneSetter(stage, new Game(stage).gameScene);
             }
+        });
+        
+        continueBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
+            @Override
+              public void handle(MouseEvent e) {
+                    buttonMusic.startEffect("res/songs/buttonSound.mp3");            
+              }
         });
     }
 }

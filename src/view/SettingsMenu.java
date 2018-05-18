@@ -13,6 +13,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Slider;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
@@ -27,6 +28,7 @@ public class SettingsMenu {
     private VBox buttonContainer = new VBox();
     private ImageView backgroundSettingsMenu = new ImageView(new Image("file:res/images/backgroundSettingsMenu.png"));
     Slider volumeSlider = new Slider();
+    private SoundManager buttonMusic = new SoundManager();
     
     public SettingsMenu(Stage stage) {
         //Set CSS
@@ -64,7 +66,8 @@ public class SettingsMenu {
         volumeSlider.valueProperty().addListener(new ChangeListener<Number>() {
             public void changed(ObservableValue<? extends Number> ov, Number old_val, Number new_val) {
                 SoundManager.musicVolume = (double) new_val;
-                SoundManager.setVolume();
+                SoundManager.setVolumeMusic();
+                SoundManager.setVolumeEffect();
             }
         });
         
@@ -77,6 +80,13 @@ public class SettingsMenu {
             @Override public void handle(ActionEvent e) {
                 SceneManager.sceneSetter(stage, new StartMenu(stage).menuScene);
             }
+        });
+        
+        returnBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
+            @Override
+              public void handle(MouseEvent e) {
+                    buttonMusic.startEffect("res/songs/buttonSound.mp3");            
+              }
         });
     }
 }

@@ -6,9 +6,11 @@ import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 import utilities.Utilities;
 
-public class SoundManager {
+public class SoundManager{
     
-    public static MediaPlayer mediaPlayer;
+    private static MediaPlayer mediaPlayer;
+    private static MediaPlayer soundEffect;
+    
     private static boolean isPlaying = false;
     public static double musicVolume = Utilities.MUSIC_VOLUME;
     
@@ -19,9 +21,17 @@ public class SoundManager {
             Media hit = new Media(Paths.get(bip).toUri().toString());
             mediaPlayer = new MediaPlayer(hit);
             mediaPlayer.setCycleCount(MediaPlayer.INDEFINITE);
-            setVolume();
+            setVolumeMusic();
             mediaPlayer.play();
         }
+    }
+    
+    public void startEffect(String string) {
+        String bip = string;
+        Media hit = new Media(Paths.get(bip).toUri().toString());
+        soundEffect = new MediaPlayer(hit);
+        setVolumeEffect();
+        soundEffect.play();
     }
     
     public void stopMusic() {
@@ -29,8 +39,13 @@ public class SoundManager {
         mediaPlayer.stop();
     }
     
-    public static void setVolume() {
+    public static void setVolumeMusic() {
         // To-do: Leggo valore volume da file, se presente; altrimenti imposto il valore predefinito
         mediaPlayer.setVolume(musicVolume);
+    }
+    
+    public static void setVolumeEffect() {
+        // To-do: Leggo valore volume da file, se presente; altrimenti imposto il valore predefinito
+        soundEffect.setVolume(musicVolume);
     }
 }
