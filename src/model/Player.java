@@ -21,6 +21,12 @@ public class Player {
         case "LEFT":
             Game.myGrid.getChildren().remove(Game.character);
             Game.myGrid.add(Game.character, (GridPane.getColumnIndex(Game.character) - Utilities.PLAYER_MOVEMENT_DELTA), (GridPane.getRowIndex(Game.character)));
+            
+            if(GridPane.getColumnIndex(Game.character) == GridPane.getColumnIndex(Game.obstacle1) 
+               && GridPane.getRowIndex(Game.character) == GridPane.getRowIndex(Game.obstacle1)-Utilities.PLAYER_MOVEMENT_DELTA) {
+                    Game.myGrid.getChildren().remove(Game.obstacle1);
+                    Game.myGrid.add(Game.obstacle1, GridPane.getColumnIndex(Game.obstacle1) , GridPane.getRowIndex(Game.obstacle1));  
+            }           
             break;
         case "RIGHT":
             Game.myGrid.getChildren().remove(Game.character);

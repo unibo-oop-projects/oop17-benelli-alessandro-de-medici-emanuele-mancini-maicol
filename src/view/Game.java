@@ -26,7 +26,7 @@ public class Game {
     private SoundManager levelOneMusic = new SoundManager();
     OneDirectionAnimation movingShip = new OneDirectionAnimation("file:res/images/ship.png");
     public static ImageView character = new ImageView(new Image("file:res/images/charTest.png"));
-    ImageView obstacle1 = new ImageView(new Image("file:res/obstacles/obstacleBarrel.png"));      
+    public static ImageView obstacle1 = new ImageView(new Image("file:res/obstacles/obstacleBarrel.png"));      
       
     public Game(Stage stage) {
         
@@ -42,14 +42,14 @@ public class Game {
 
         character.setFitWidth((double)Utilities.W/22);
         character.setFitHeight((double)Utilities.H/11);
-        myGrid.add(character, 10, 16);
+        myGrid.add(character, 10, 12);
         GridPane.setValignment(character, VPos.BOTTOM);
                        
         obstacle1.setFitWidth((double)Utilities.W/21);
         obstacle1.setFitHeight((double)Utilities.W/14.61);
         GridPane.setValignment(obstacle1, VPos.BOTTOM);
         
-        myGrid.add(obstacle1, 10, 13);  
+        myGrid.add(obstacle1, 10, 13);
         AnchorPane.setLeftAnchor(myGrid, 0.0);
         AnchorPane.setRightAnchor(myGrid, 0.0);
         AnchorPane.setTopAnchor(myGrid, 0.0);
