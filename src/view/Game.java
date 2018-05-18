@@ -25,11 +25,13 @@ public class Game {
     private ImageView backgroundLevel1 = new ImageView(new Image("file:res/levelOne/levelOne.png"));
     private SoundManager levelOneMusic = new SoundManager();
     OneDirectionAnimation movingShip = new OneDirectionAnimation("file:res/images/ship.png");
-    public static ImageView character = new ImageView(new Image("file:res/images/charTest.png"));
+    public static ImageView characterUp = new ImageView(new Image("file:res/charMovementFrame/charBack.png"));
+    public static ImageView characterDown = new ImageView(new Image("file:res/charMovementFrame/charFront.png"));
+    public static ImageView characterLeft = new ImageView(new Image("file:res/charMovementFrame/charLeft.png"));
+    public static ImageView characterRight = new ImageView(new Image("file:res/charMovementFrame/charRight.png"));
     ImageView obstacle1 = new ImageView(new Image("file:res/obstacles/obstacleBarrel.png"));      
       
     public Game(Stage stage) {
-        
         levelOneMusic.startMusic("res/songs/levelOneMusic.mp3");
 
         stage.setScene(gameScene);
@@ -40,10 +42,22 @@ public class Game {
         backgroundLevel1.fitHeightProperty().bind(root.heightProperty());
         backgroundLevel1.preserveRatioProperty();        
 
-        character.setFitWidth((double)Utilities.W/22);
-        character.setFitHeight((double)Utilities.H/11);
-        myGrid.add(character, 10, 16);
-        GridPane.setValignment(character, VPos.BOTTOM);
+        characterUp.setFitWidth((double)Utilities.W/22);
+        characterUp.setFitHeight((double)Utilities.H/11);
+        GridPane.setValignment(characterUp, VPos.BOTTOM);
+        
+        characterDown.setFitWidth((double)Utilities.W/22);
+        characterDown.setFitHeight((double)Utilities.H/11);
+        myGrid.add(characterDown, 10, 16);
+        GridPane.setValignment(characterDown, VPos.BOTTOM);
+        
+        characterLeft.setFitWidth((double)Utilities.W/22);
+        characterLeft.setFitHeight((double)Utilities.H/11);
+        GridPane.setValignment(characterLeft, VPos.BOTTOM);
+        
+        characterRight.setFitWidth((double)Utilities.W/22);
+        characterRight.setFitHeight((double)Utilities.H/11);
+        GridPane.setValignment(characterRight, VPos.BOTTOM);
                        
         obstacle1.setFitWidth((double)Utilities.W/21);
         obstacle1.setFitHeight((double)Utilities.W/14.61);

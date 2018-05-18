@@ -1,43 +1,44 @@
 package model;
 
-import controller.PlayerInput;
+import java.awt.Point;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
-import utilities.Utilities;
 import view.Game;
+import controller.PlayerInput;
+import utilities.Utilities;
 
 public class Player {
+    
+    static int characterX = GridPane.getColumnIndex(Game.characterDown);
+    static int characterY = GridPane.getRowIndex(Game.characterDown);
     
     public static void move() {
         switch (PlayerInput.direction) {
         case "UP":
-            Game.myGrid.getChildren().remove(Game.character);
-            Game.myGrid.add(Game.character, (GridPane.getColumnIndex(Game.character)), (GridPane.getRowIndex(Game.character) - Utilities.PLAYER_MOVEMENT_DELTA));
-            System.out.println(getPlayerPosition());
+            updatePlayerPosition(Game.characterUp, 0, - Utilities.PLAYER_MOVEMENT_DELTA);
             break;
         case "DOWN":
-            Game.myGrid.getChildren().remove(Game.character);
-            Game.myGrid.add(Game.character, (GridPane.getColumnIndex(Game.character)), (GridPane.getRowIndex(Game.character) + Utilities.PLAYER_MOVEMENT_DELTA));
+            updatePlayerPosition(Game.characterDown, 0, Utilities.PLAYER_MOVEMENT_DELTA);
             break;
         case "LEFT":
-            Game.myGrid.getChildren().remove(Game.character);
-            Game.myGrid.add(Game.character, (GridPane.getColumnIndex(Game.character) - Utilities.PLAYER_MOVEMENT_DELTA), (GridPane.getRowIndex(Game.character)));
+            updatePlayerPosition(Game.characterLeft, - Utilities.PLAYER_MOVEMENT_DELTA, 0);
             break;
         case "RIGHT":
-            Game.myGrid.getChildren().remove(Game.character);
-            Game.myGrid.add(Game.character, (GridPane.getColumnIndex(Game.character) + Utilities.PLAYER_MOVEMENT_DELTA), (GridPane.getRowIndex(Game.character)));
+            updatePlayerPosition(Game.characterRight, Utilities.PLAYER_MOVEMENT_DELTA, 0);
             break;
         case "STOP":
+            // To be implemented
         default:
             break;
         }
     }
     
-    public static String getPlayerPosition() {
-        return "X: " + GridPane.getColumnIndex(Game.character) + "; Y: " + GridPane.getRowIndex(Game.character);
+    public static Point getPlayerPosition() {
+        return new Point(characterX, characterY);
     }
     
-    public void setPlayerPosition(int x, int y) {
-        Game.myGrid.getChildren().remove(Game.character);
-        Game.myGrid.add(Game.character, (GridPane.getColumnIndex(Game.character) + x), (GridPane.getRowIndex(Game.character) + y));
+    public static void updatePlayerPosition(ImageView character, int x, int y) {
+        Game.myGrid.getChildren().removeAll(Game.characterUp, Game.characterDown, Game.characterLeft, Game.characterRight);
+        Game.myGrid.add(character, (characterX += x), (characterY += y));
     }
 }
