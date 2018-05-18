@@ -23,9 +23,9 @@ public class SettingsMenu {
     
     private StackPane root = new StackPane();
     Scene settingsScene = new Scene(root);
-    private Button returnBtn = new Button("Torna al Menu");
+    private Button returnBtn = new Button("Back to Menu");
     private VBox buttonContainer = new VBox();
-    private ImageView backgroundSettingsMenu = new ImageView(new Image("file:res/images/backgroundStartMenu.png"));
+    private ImageView backgroundSettingsMenu = new ImageView(new Image("file:res/images/backgroundSettingsMenu.png"));
     Slider volumeSlider = new Slider();
     
     public SettingsMenu(Stage stage) {
@@ -59,6 +59,7 @@ public class SettingsMenu {
         volumeSlider.setMax(1);
         volumeSlider.setValue(SoundManager.musicVolume);
         volumeSlider.setMaxWidth(Utilities.W/5);
+        volumeSlider.setTranslateY(Utilities.H/37);
         
         volumeSlider.valueProperty().addListener(new ChangeListener<Number>() {
             public void changed(ObservableValue<? extends Number> ov, Number old_val, Number new_val) {

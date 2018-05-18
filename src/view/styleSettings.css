@@ -22,6 +22,15 @@
     -fx-text-fill: rgb(255, 218, 188);
 }
 
-.slider {
+.slider .track {
 	-fx-pref-width: 300px;
+    -fx-control-inner-background: #fea056;
+    -fx-border-color: white;
+    -fx-border-radius: 10;
+}
+
+.slider .thumb {
+    -fx-color: #fea056;
+    -fx-border-radius: 20;
+    -fx-border-color: white;
 }

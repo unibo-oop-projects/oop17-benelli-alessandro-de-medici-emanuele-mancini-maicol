@@ -27,6 +27,7 @@ public class Game {
     private SoundManager levelOneMusic = new SoundManager();
     private OneDirectionAnimation movingShip = new OneDirectionAnimation("file:res/images/ship.png");
     private FishAnimation movingFish = new FishAnimation();
+    private OneDirectionAnimation movingWaterFlowers = new OneDirectionAnimation("file:res/images/waterFlowers.png");
     public static final ImageView character = new ImageView(new Image("file:res/images/charTest.png"));
     public static final ImageView obstacle1 = new ImageView(new Image("file:res/obstacles/obstacleBarrel.png"));      
       
@@ -36,7 +37,7 @@ public class Game {
 
         stage.setScene(gameScene);
         levelGrid.makeGrid(myGrid, 21, 21);
-        levelGrid.setGridVisible(myGrid, true);
+        levelGrid.setGridVisible(myGrid, false);
 
         backgroundLevel1.fitWidthProperty().bind(root.widthProperty()); 
         backgroundLevel1.fitHeightProperty().bind(root.heightProperty());
@@ -60,12 +61,16 @@ public class Game {
         movingShip.setOneDirectionImageDimension(3.5, 3.5);
         movingShip.setOneDirectionAnimation(Utilities.W/2 - Utilities.W/7, +Utilities.H/12, 0, 20000000);
         
+        movingWaterFlowers.setOneDirectionImageDimension(21, 21);
+        movingWaterFlowers.setOneDirectionAnimation(Utilities.W/1.3, Utilities.H/2, 0, 80000000);
+        
         movingFish.setFishImageDimension(36, 36);
         movingFish.setFishAnimationFourDirection(Utilities.H/1.5, Utilities.H/6, Utilities.W/4, Utilities.W/6);
                        
         root.getChildren().add(backgroundLevel1);
         movingShip.addOneDirectionImageToPane(root);
         movingFish.addFishImageToPane(root);
+        movingWaterFlowers.addOneDirectionImageToPane(root);
         root.getChildren().add(myGrid);
         
         // Input
