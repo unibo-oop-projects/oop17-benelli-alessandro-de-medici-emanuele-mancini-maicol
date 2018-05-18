@@ -4,6 +4,7 @@ import controller.PlayerInput;
 import controller.SoundManager;
 import model.LevelGrid;
 import utilities.Utilities;
+import view.animations.FishAnimation;
 import view.animations.OneDirectionAnimation;
 
 import javafx.event.EventHandler;
@@ -19,14 +20,15 @@ import javafx.stage.Stage;
 public class Game {
 
     private AnchorPane root = new AnchorPane();
-    public static GridPane myGrid = new GridPane();
+    public static final GridPane myGrid = new GridPane();
     private LevelGrid levelGrid = new LevelGrid();
     public Scene gameScene = new Scene(root);    
     private ImageView backgroundLevel1 = new ImageView(new Image("file:res/levelOne/levelOne.png"));
     private SoundManager levelOneMusic = new SoundManager();
-    OneDirectionAnimation movingShip = new OneDirectionAnimation("file:res/images/ship.png");
-    public static ImageView character = new ImageView(new Image("file:res/images/charTest.png"));
-    public static ImageView obstacle1 = new ImageView(new Image("file:res/obstacles/obstacleBarrel.png"));      
+    private OneDirectionAnimation movingShip = new OneDirectionAnimation("file:res/images/ship.png");
+    private FishAnimation movingFish = new FishAnimation();
+    public static final ImageView character = new ImageView(new Image("file:res/images/charTest.png"));
+    public static final ImageView obstacle1 = new ImageView(new Image("file:res/obstacles/obstacleBarrel.png"));      
       
     public Game(Stage stage) {
         
@@ -57,9 +59,13 @@ public class Game {
         
         movingShip.setOneDirectionImageDimension(3.5, 3.5);
         movingShip.setOneDirectionAnimation(Utilities.W/2 - Utilities.W/7, +Utilities.H/12, 0, 20000000);
+        
+        movingFish.setFishImageDimension(36, 36);
+        movingFish.setFishAnimationFourDirection(Utilities.H/1.5, Utilities.H/6, Utilities.W/4, Utilities.W/6);
                        
         root.getChildren().add(backgroundLevel1);
         movingShip.addOneDirectionImageToPane(root);
+        movingFish.addFishImageToPane(root);
         root.getChildren().add(myGrid);
         
         // Input
