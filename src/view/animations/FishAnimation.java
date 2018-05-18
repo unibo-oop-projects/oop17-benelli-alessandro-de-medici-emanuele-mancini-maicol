@@ -10,7 +10,6 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
 import javafx.util.Duration;
 import utilities.Utilities;
-import view.SpriteAnimation;
 
 public class FishAnimation {
     
@@ -18,7 +17,7 @@ public class FishAnimation {
     private double fishX;
     private double fishY;
     
-    ImageView fishImage = new ImageView(new Image("file:res/fish animation frame/fish_tiny.png"));
+    ImageView fishImage = new ImageView(new Image("file:res/fishAnimationFrame/fish_tiny.png"));
     
     public void setFishImageDimension(int WTile, int HTile) {
         fishImage.setFitWidth(Utilities.W/WTile);

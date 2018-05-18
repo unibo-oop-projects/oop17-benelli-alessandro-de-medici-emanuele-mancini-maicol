@@ -7,11 +7,10 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
 import javafx.util.Duration;
 import utilities.Utilities;
-import view.SpriteAnimation;
 
 public class CharAnimation {
     
-    ImageView charImage = new ImageView(new Image("file:res/char animation frame/char.png"));
+    ImageView charImage = new ImageView(new Image("file:res/charAnimationFrame/char.png"));
 
     public void setCharImageDimension(int WTile, int HTile) {
         charImage.setFitWidth((double)Utilities.W/(WTile));

@@ -26,6 +26,7 @@ public class Game {
     private SoundManager levelOneMusic = new SoundManager();
     OneDirectionAnimation movingShip = new OneDirectionAnimation("file:res/images/ship.png");
     public static ImageView character = new ImageView(new Image("file:res/images/charTest.png"));
+    ImageView obstacle1 = new ImageView(new Image("file:res/obstacles/obstacleBarrel.png"));      
       
     public Game(Stage stage) {
         
@@ -38,19 +39,17 @@ public class Game {
         backgroundLevel1.fitWidthProperty().bind(root.widthProperty()); 
         backgroundLevel1.fitHeightProperty().bind(root.heightProperty());
         backgroundLevel1.preserveRatioProperty();        
-        
 
         character.setFitWidth((double)Utilities.W/22);
         character.setFitHeight((double)Utilities.H/11);
-        myGrid.add(character, 5, 5);
+        myGrid.add(character, 10, 16);
         GridPane.setValignment(character, VPos.BOTTOM);
-                
-        ImageView obstacle1 = new ImageView(new Image("file:res/images/TileTest.png"));            
-        
+                       
         obstacle1.setFitWidth((double)Utilities.W/21);
-        obstacle1.setFitHeight((double)Utilities.W/21);
+        obstacle1.setFitHeight((double)Utilities.W/14.61);
+        GridPane.setValignment(obstacle1, VPos.BOTTOM);
         
-        myGrid.add(obstacle1, 10, 10);  
+        myGrid.add(obstacle1, 10, 13);  
         AnchorPane.setLeftAnchor(myGrid, 0.0);
         AnchorPane.setRightAnchor(myGrid, 0.0);
         AnchorPane.setTopAnchor(myGrid, 0.0);
@@ -62,7 +61,6 @@ public class Game {
         root.getChildren().add(backgroundLevel1);
         movingShip.addOneDirectionImageToPane(root);
         root.getChildren().add(myGrid);
-        
         
         // Input
         gameScene.setOnKeyPressed(new EventHandler<KeyEvent>() {
