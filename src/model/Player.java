@@ -16,19 +16,19 @@ public class Player {
         switch (PlayerInput.direction) {
         case "UP":
             updatePlayerPosition(Game.characterUp, 0, - Utilities.PLAYER_MOVEMENT_DELTA);
-            checkObstacles(Game.characterUp);
+            fixLayer(Game.characterUp);
             break;
         case "DOWN":
             updatePlayerPosition(Game.characterDown, 0, Utilities.PLAYER_MOVEMENT_DELTA);
-            checkObstacles(Game.characterDown);
+            fixLayer(Game.characterDown);
             break;
         case "LEFT":
             updatePlayerPosition(Game.characterLeft, - Utilities.PLAYER_MOVEMENT_DELTA, 0);
-            checkObstacles(Game.characterLeft);
+            fixLayer(Game.characterLeft);
             break;
         case "RIGHT":
             updatePlayerPosition(Game.characterRight, Utilities.PLAYER_MOVEMENT_DELTA, 0);
-            checkObstacles(Game.characterRight);
+            fixLayer(Game.characterRight);
             break;
         case "STOP":
             // To be implemented
@@ -44,13 +44,15 @@ public class Player {
     public static void updatePlayerPosition(ImageView character, int x, int y) {
         Game.myGrid.getChildren().removeAll(Game.characterUp, Game.characterDown, Game.characterLeft, Game.characterRight);
         Game.myGrid.add(character, (characterX += x), (characterY += y));
+        
     }
     
-    public static void checkObstacles(ImageView character) {
-        if (GridPane.getColumnIndex(character) == GridPane.getColumnIndex(Game.obstacle1)
-                && GridPane.getRowIndex(character) == GridPane.getRowIndex(Game.obstacle1)-Utilities.PLAYER_MOVEMENT_DELTA) {
+    public static void fixLayer(ImageView character) {
+        //  Improve to be compatible with all obstacles in the map | All obstacles have the same name?
+        if (GridPane.getColumnIndex(character) == GridPane.getColumnIndex(Game.obstacle1) 
+                && GridPane.getRowIndex(character) == GridPane.getRowIndex(Game.obstacle1) - Utilities.PLAYER_MOVEMENT_DELTA) {
                      Game.myGrid.getChildren().remove(Game.obstacle1);
-                     Game.myGrid.add(Game.obstacle1, GridPane.getColumnIndex(Game.obstacle1) , GridPane.getRowIndex(Game.obstacle1));
-             }
+                     Game.myGrid.add(Game.obstacle1, GridPane.getColumnIndex(Game.obstacle1), GridPane.getRowIndex(Game.obstacle1));
+        }
     }
 }
