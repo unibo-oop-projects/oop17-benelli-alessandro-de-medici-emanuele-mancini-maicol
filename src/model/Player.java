@@ -1,6 +1,8 @@
 package model;
 
 import java.awt.Point;
+
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import view.Game;
@@ -16,6 +18,7 @@ public class Player {
         switch (PlayerInput.direction) {
         case "UP":
             updatePlayerPosition(Game.characterUp, 0, - Utilities.PLAYER_MOVEMENT_DELTA);
+            Game.myGrid.add(new ImageView(new Image("file:res/image/touchTile.png")), GridPane.getColumnIndex(Game.characterDown), GridPane.getRowIndex(Game.characterDown));
             checkObstacles(Game.characterUp);
             break;
         case "DOWN":

@@ -32,13 +32,21 @@ public class Game {
     public static ImageView characterLeft = new ImageView(new Image("file:res/charMovementFrame/charLeft.png"));
     public static ImageView characterRight = new ImageView(new Image("file:res/charMovementFrame/charRight.png"));
     public static final ImageView obstacle1 = new ImageView(new Image("file:res/obstacles/obstacleBarrel.png"));
-      
+        
     public Game(Stage stage) {
-        levelOneMusic.startMusic("res/songs/levelOneMusic.mp3");
+        
+        Thread thread = new Thread(new Runnable() {
+            @Override
+            public void run(){
+                levelOneMusic.startMusic("res/songs/levelOneMusic.mp3");
+            }
+        });
+        thread.start();
+
 
         stage.setScene(gameScene);
         levelGrid.makeGrid(myGrid, 21, 21);
-        levelGrid.setGridVisible(myGrid, false);
+        levelGrid.setGridVisible(myGrid, true);
 
         backgroundLevel1.fitWidthProperty().bind(root.widthProperty());
         backgroundLevel1.fitHeightProperty().bind(root.heightProperty());

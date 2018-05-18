@@ -9,6 +9,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
@@ -25,6 +26,7 @@ public class StartMenu {
     //Magic Numbers
     private StackPane root = new StackPane();
     private SoundManager menuMusic = new SoundManager();
+    private SoundManager buttonMusic = new SoundManager();
     public Scene menuScene = new Scene(root);
 
     public StartMenu(Stage stage) {
@@ -38,10 +40,16 @@ public class StartMenu {
         FishAnimation noMovingFish = new FishAnimation();
         OneDirectionAnimation movingLeaf = new OneDirectionAnimation("file:res/images/leaf.png");
         CharAnimation noMovingChar = new CharAnimation();
-
+        
         //Set song
-        menuMusic.startMusic("res/songs/menuMusic.mp3");
-               
+        Thread thread = new Thread(new Runnable() {
+            @Override
+            public void run(){
+                menuMusic.startMusic("res/songs/menuMusic.mp3");
+            }
+        });
+        thread.start();
+                       
         //Set CSS
         menuScene.getStylesheets().add(getClass().getResource("styleStartMenu.css").toExternalForm());
         startBtn.setId("startBtn");
@@ -64,8 +72,8 @@ public class StartMenu {
         settingsBtn.setStyle(String.format("-fx-font-size: %dpx;", (int)(Utilities.H/24)));
         quitBtn.setPrefWidth(Utilities.W/4);
         quitBtn.setPrefHeight(Utilities.H/12);
-        quitBtn.setStyle(String.format("-fx-font-size: %dpx;", (int)(Utilities.H/24)));
-        
+        quitBtn.setStyle(String.format("-fx-font-size: %dpx;", (int)(Utilities.H/24)));        
+                
         //Insert button
         buttonContainer.getChildren().addAll(startBtn, settingsBtn, quitBtn);
         
@@ -121,6 +129,25 @@ public class StartMenu {
             @Override public void handle(ActionEvent e) {
                 Platform.exit();
             }
+        });
+        
+        startBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
+            @Override
+              public void handle(MouseEvent e) {
+                    buttonMusic.startEffect("res/songs/buttonSound.mp3");            
+              }
+        });        
+        settingsBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
+            @Override
+              public void handle(MouseEvent e) {
+                    buttonMusic.startEffect("res/songs/buttonSound.mp3");            
+              }
+        });        
+        quitBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
+            @Override
+              public void handle(MouseEvent e) {
+                    buttonMusic.startEffect("res/songs/buttonSound.mp3");            
+              }
         });
     }
 }
