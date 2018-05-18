@@ -43,7 +43,6 @@ public class Game {
         });
         thread.start();
 
-
         stage.setScene(gameScene);
         levelGrid.makeGrid(myGrid, 21, 21);
         levelGrid.setGridVisible(myGrid, true);

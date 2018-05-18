@@ -41,16 +41,27 @@ public class Player {
         return new Point(characterX, characterY);
     }
     
-    public static void updatePlayerPosition(ImageView character, int x, int y) {
-        Game.myGrid.getChildren().removeAll(Game.characterUp, Game.characterDown, Game.characterLeft, Game.characterRight);
-        Game.myGrid.add(character, (characterX += x), (characterY += y));
-        
+    public static void updatePlayerPosition(ImageView character, int x, int y) {        
+        if (checkBound(x, y)) {
+            // To-do: Out of Bound exception...
+            System.out.println("Out of bound");
+        } else {
+            Game.myGrid.getChildren().removeAll(Game.characterUp, Game.characterDown, Game.characterLeft, Game.characterRight);
+            Game.myGrid.add(character, (characterX += x), (characterY += y));
+        }
+    }
+    
+    public static boolean checkBound(int x, int y) {
+        if (characterX + x < 0 || characterX + x > 20 || characterY + y < 1 || characterY + y > 20) {
+            return true;
+        }
+        return false;
     }
     
     public static void fixLayer(ImageView character) {
         //  Improve to be compatible with all obstacles in the map | All obstacles have the same name?
-        if (GridPane.getColumnIndex(character) == GridPane.getColumnIndex(Game.obstacle1) 
-                && GridPane.getRowIndex(character) == GridPane.getRowIndex(Game.obstacle1) - Utilities.PLAYER_MOVEMENT_DELTA) {
+        if (GridPane.getColumnIndex(character).equals(GridPane.getColumnIndex(Game.obstacle1)) 
+                && GridPane.getRowIndex(character).equals(GridPane.getRowIndex(Game.obstacle1) - Utilities.PLAYER_MOVEMENT_DELTA)) {
                      Game.myGrid.getChildren().remove(Game.obstacle1);
                      Game.myGrid.add(Game.obstacle1, GridPane.getColumnIndex(Game.obstacle1), GridPane.getRowIndex(Game.obstacle1));
         }
