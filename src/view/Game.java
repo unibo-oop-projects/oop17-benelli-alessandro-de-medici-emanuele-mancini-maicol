@@ -34,7 +34,6 @@ public class Game {
     public static final ImageView obstacle1 = new ImageView(new Image("file:res/obstacles/obstacleBarrel.png"));
         
     public Game(Stage stage) {
-        
         Thread thread = new Thread(new Runnable() {
             @Override
             public void run(){
