@@ -6,8 +6,6 @@ import model.LevelGrid;
 import utilities.Utilities;
 import view.animations.FishAnimation;
 import view.animations.OneDirectionAnimation;
-import view.animations.SpriteAnimation;
-import javafx.animation.Animation;
 import javafx.event.EventHandler;
 import javafx.geometry.VPos;
 import javafx.scene.Scene;
@@ -17,7 +15,6 @@ import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
-import javafx.util.Duration;
 
 public class Game {
 
@@ -30,16 +27,10 @@ public class Game {
     private OneDirectionAnimation movingShip = new OneDirectionAnimation("file:res/images/ship.png");
     private FishAnimation movingFish = new FishAnimation();
     private OneDirectionAnimation movingWaterFlowers = new OneDirectionAnimation("file:res/images/waterFlowers.png");
-    public static ImageView characterUp = new ImageView(new Image("file:res/charMovementFrame/charBack.png"));
-    public static ImageView characterDown = new ImageView(new Image("file:res/charMovementFrame/charFront.png"));
-    public static ImageView characterLeft = new ImageView(new Image("file:res/charMovementFrame/charLeft.png"));
-    public static ImageView characterRight = new ImageView(new Image("file:res/charMovementFrame/charRight.png"));
     public static final ImageView obstacle1 = new ImageView(new Image("file:res/obstacles/obstacleBarrel.png"));
 
-
-
-        
     public Game(Stage stage) {
+        // Background music
         Thread thread = new Thread(new Runnable() {
             @Override
             public void run(){
