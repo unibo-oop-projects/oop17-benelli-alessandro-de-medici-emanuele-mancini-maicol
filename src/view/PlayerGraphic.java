@@ -12,51 +12,51 @@ import view.animations.SpriteAnimation;
 public class PlayerGraphic {
     
     public static ImageView charFrames = new ImageView(new Image("file:res/charAnimationFrame/charMovement.png"));
+    private static Animation character;
     
     public static void charUp(double duration) {
-        final Animation charUp = new SpriteAnimation(
+        character = new SpriteAnimation(
                 charFrames,
                 Duration.millis(duration),
                 5, 6,
                 112, 288,
                 56, 96);
-        charUp.setCycleCount(1);
-        charUp.play();
+        character.setCycleCount(1);
+        character.play();
     }
     
     public static void charDown(double duration) {
-        final Animation charUp = new SpriteAnimation(
+        character = new SpriteAnimation(
                 charFrames,
                 Duration.millis(duration),
                 5, 6,
                 112, 0,
                 56, 96);
-        charUp.setCycleCount(1);
-        charUp.play();
+        character.setCycleCount(1);
+        character.play();
     }
     
     public static void charLeft(double duration) {
-        final Animation charUp = new SpriteAnimation(
+        character = new SpriteAnimation(
                 charFrames,
                 Duration.millis(duration),
                 4, 6,
                 112, 96,
                 56, 96);
-        charUp.setCycleCount(1);
-        charUp.play();
+        character.setCycleCount(1);
+        character.play();
     }
     
     public static void charRight(double duration) {
-        final Animation charUp = new SpriteAnimation(
+        character = new SpriteAnimation(
                 charFrames,
                 Duration.millis(duration),
                 4, 6,
                 112, 192,
                 56, 96);
-        charUp.setCycleCount(1);
-        charUp.play();
+        character.setCycleCount(1);
+        character.play();
     }
-    
     
     public static void playerSetup() {
         charFrames.setFitWidth((double)Utilities.W/18.81);
