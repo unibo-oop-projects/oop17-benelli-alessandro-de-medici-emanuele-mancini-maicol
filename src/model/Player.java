@@ -30,12 +30,12 @@ public class Player {
         case "LEFT":
             updatePlayerPosition(- Utilities.PLAYER_MOVEMENT_DELTA, 0);
             PlayerGraphic.charLeft(1);
-            PlayerGraphic.charLeft(600);
+            PlayerGraphic.charLeft(400);
             break;
         case "RIGHT":
             updatePlayerPosition(Utilities.PLAYER_MOVEMENT_DELTA, 0);
             PlayerGraphic.charRight(1);
-            PlayerGraphic.charRight(600);
+            PlayerGraphic.charRight(400);
             break;
         case "STOP":
             // To be implemented
