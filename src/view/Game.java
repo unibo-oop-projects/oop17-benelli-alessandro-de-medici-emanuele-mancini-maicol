@@ -6,6 +6,8 @@ import model.LevelGrid;
 import utilities.Utilities;
 import view.animations.FishAnimation;
 import view.animations.OneDirectionAnimation;
+import view.animations.SpriteAnimation;
+import javafx.animation.Animation;
 import javafx.event.EventHandler;
 import javafx.geometry.VPos;
 import javafx.scene.Scene;
@@ -15,6 +17,7 @@ import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 
 public class Game {
 
@@ -32,6 +35,9 @@ public class Game {
     public static ImageView characterLeft = new ImageView(new Image("file:res/charMovementFrame/charLeft.png"));
     public static ImageView characterRight = new ImageView(new Image("file:res/charMovementFrame/charRight.png"));
     public static final ImageView obstacle1 = new ImageView(new Image("file:res/obstacles/obstacleBarrel.png"));
+
+
+
         
     public Game(Stage stage) {
         Thread thread = new Thread(new Runnable() {
@@ -41,7 +47,7 @@ public class Game {
             }
         });
         thread.start();
-
+        
         stage.setScene(gameScene);
         levelGrid.makeGrid(myGrid, 21, 21);
         levelGrid.setGridVisible(myGrid, true);

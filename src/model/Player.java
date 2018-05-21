@@ -5,6 +5,7 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import view.Game;
+import view.PlayerGraphic;
 import controller.PlayerInput;
 import controller.PlayerPath;
 import utilities.Utilities;
@@ -17,16 +18,24 @@ public class Player {
     public static void move() {
         switch (PlayerInput.direction) {
         case "UP":
-            updatePlayerPosition(Game.characterUp, 0, - Utilities.PLAYER_MOVEMENT_DELTA);
+            updatePlayerPosition(PlayerGraphic.charFrames, 0, - Utilities.PLAYER_MOVEMENT_DELTA);
+            PlayerGraphic.charUp(1);
+            PlayerGraphic.charUp(600);
             break;
         case "DOWN":
-            updatePlayerPosition(Game.characterDown, 0, Utilities.PLAYER_MOVEMENT_DELTA);
+            updatePlayerPosition(PlayerGraphic.charFrames, 0, Utilities.PLAYER_MOVEMENT_DELTA);
+            PlayerGraphic.charDown(1);
+            PlayerGraphic.charDown(600);
             break;
         case "LEFT":
-            updatePlayerPosition(Game.characterLeft, - Utilities.PLAYER_MOVEMENT_DELTA, 0);
+            updatePlayerPosition(PlayerGraphic.charFrames, - Utilities.PLAYER_MOVEMENT_DELTA, 0);
+            PlayerGraphic.charLeft(1);
+            PlayerGraphic.charLeft(600);
             break;
         case "RIGHT":
-            updatePlayerPosition(Game.characterRight, Utilities.PLAYER_MOVEMENT_DELTA, 0);
+            updatePlayerPosition(PlayerGraphic.charFrames, Utilities.PLAYER_MOVEMENT_DELTA, 0);
+            PlayerGraphic.charRight(1);
+            PlayerGraphic.charRight(600);
             break;
         case "STOP":
             // To be implemented
@@ -45,7 +54,7 @@ public class Player {
             System.out.println("Out of bound");
         } else {
             PlayerPath.savePath();
-            Game.myGrid.getChildren().removeAll(Game.characterUp, Game.characterDown, Game.characterLeft, Game.characterRight);
+            Game.myGrid.getChildren().removeAll(PlayerGraphic.charFrames, Game.characterDown, Game.characterLeft, Game.characterRight);
             Game.myGrid.add(new ImageView(new Image("file:res/images/touchTile.png", Utilities.W/22, Utilities.H/22, false, false )), characterX, characterY);
             Game.myGrid.add(character, (characterX += x), (characterY += y));
             fixLayer();
@@ -59,6 +68,14 @@ public class Player {
                 && characterY.equals(GridPane.getRowIndex(Game.obstacle1) - Utilities.PLAYER_MOVEMENT_DELTA)) {
                      Game.myGrid.getChildren().remove(Game.obstacle1);
                      Game.myGrid.add(Game.obstacle1, GridPane.getColumnIndex(Game.obstacle1), GridPane.getRowIndex(Game.obstacle1));
+        } else if (characterX.equals(GridPane.getColumnIndex(Game.obstacle1) - Utilities.PLAYER_MOVEMENT_DELTA )
+                && characterY.equals(GridPane.getRowIndex(Game.obstacle1) - Utilities.PLAYER_MOVEMENT_DELTA)) {
+                    Game.myGrid.getChildren().remove(Game.obstacle1);
+                    Game.myGrid.add(Game.obstacle1, GridPane.getColumnIndex(Game.obstacle1), GridPane.getRowIndex(Game.obstacle1));
+        } else if (characterX.equals(GridPane.getColumnIndex(Game.obstacle1) + Utilities.PLAYER_MOVEMENT_DELTA )
+                && characterY.equals(GridPane.getRowIndex(Game.obstacle1) - Utilities.PLAYER_MOVEMENT_DELTA)) {
+                    Game.myGrid.getChildren().remove(Game.obstacle1);
+                    Game.myGrid.add(Game.obstacle1, GridPane.getColumnIndex(Game.obstacle1), GridPane.getRowIndex(Game.obstacle1));
         }
     }
 }
