@@ -17,7 +17,7 @@ public class PlayerGraphic {
         final Animation charUp = new SpriteAnimation(
                 charFrames,
                 Duration.millis(duration),
-                4, 6,
+                5, 6,
                 112, 288,
                 56, 96);
         charUp.setCycleCount(1);
@@ -28,7 +28,7 @@ public class PlayerGraphic {
         final Animation charUp = new SpriteAnimation(
                 charFrames,
                 Duration.millis(duration),
-                4, 6,
+                5, 6,
                 112, 0,
                 56, 96);
         charUp.setCycleCount(1);
@@ -40,7 +40,7 @@ public class PlayerGraphic {
                 charFrames,
                 Duration.millis(duration),
                 4, 6,
-                56, 96,
+                112, 96,
                 56, 96);
         charUp.setCycleCount(1);
         charUp.play();
@@ -51,7 +51,7 @@ public class PlayerGraphic {
                 charFrames,
                 Duration.millis(duration),
                 4, 6,
-                56, 192,
+                112, 192,
                 56, 96);
         charUp.setCycleCount(1);
         charUp.play();
