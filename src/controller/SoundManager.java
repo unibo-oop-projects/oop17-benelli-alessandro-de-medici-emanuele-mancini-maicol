@@ -13,7 +13,7 @@ public class SoundManager{
     
     private static boolean isPlaying = false;
     public static double musicVolume = Utilities.MUSIC_VOLUME;
-    public static double effectVolume = Utilities.MUSIC_VOLUME + 0.05;
+    public static double effectVolume = Utilities.MUSIC_VOLUME + Utilities.EFFECT_VOLUME_DELTA;
     
     public void startMusic(String string) {
         if (!isPlaying) {

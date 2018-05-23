@@ -12,5 +12,7 @@ public class Utilities {
     
     public static final double MUSIC_VOLUME = 0.05;
     
+    public static final double EFFECT_VOLUME_DELTA = 0.05;
+    
     public static final int PLAYER_MOVEMENT_DELTA = 1;
 }

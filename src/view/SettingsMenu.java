@@ -66,6 +66,7 @@ public class SettingsMenu {
         volumeSlider.valueProperty().addListener(new ChangeListener<Number>() {
             public void changed(ObservableValue<? extends Number> ov, Number old_val, Number new_val) {
                 SoundManager.musicVolume = (double) new_val;
+                SoundManager.effectVolume = SoundManager.musicVolume + Utilities.EFFECT_VOLUME_DELTA;
                 SoundManager.setVolumeMusic();
                 SoundManager.setVolumeEffect();
             }

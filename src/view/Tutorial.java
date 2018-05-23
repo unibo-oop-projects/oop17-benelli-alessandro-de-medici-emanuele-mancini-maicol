@@ -1,5 +1,6 @@
 package view;
 
+import controller.LevelManager;
 import controller.SoundManager;
 import javafx.animation.FadeTransition;
 import javafx.event.ActionEvent;
@@ -22,7 +23,7 @@ public class Tutorial {
     private StackPane root = new StackPane();
     public Scene tutorialScene = new Scene(root);
     private ImageView backgroundImg = new ImageView(new Image("file:res/images/tutorial.png"));
-    Button continueBtn = new Button("Continua");
+    Button continueBtn = new Button("Continue");
     VBox buttonContainer = new VBox();
     private SoundManager buttonMusic = new SoundManager();
     
@@ -63,7 +64,7 @@ public class Tutorial {
         // continueBtn event
         continueBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override public void handle(ActionEvent e) {
-                SceneManager.sceneSetter(stage, new Game(stage).gameScene);
+                SceneManager.sceneSetter(stage, new LevelManager(stage).gameScene);
             }
         });
         

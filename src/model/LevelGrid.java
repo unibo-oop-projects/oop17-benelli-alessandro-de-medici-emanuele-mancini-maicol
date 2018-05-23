@@ -3,7 +3,6 @@ package model;
 import javafx.scene.Node;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
-import javafx.scene.layout.Priority;
 import javafx.scene.layout.RowConstraints;
 
 public class LevelGrid {
@@ -12,7 +11,7 @@ public class LevelGrid {
         
     }
     
-    public void makeGrid(GridPane myGrid, int numRow, int numCol) {        
+    public static void makeGrid(GridPane myGrid, int numRow, int numCol) {        
         for (int i = 0; i < numRow; i++) {
             RowConstraints row = new RowConstraints();
             row.setPercentHeight((double) 100/numRow);
@@ -26,15 +25,15 @@ public class LevelGrid {
         }
     }
     
-    public int getRowIndex(Node child) {
+    public static int getRowIndex(Node child) {
         return GridPane.getRowIndex(child);
     }
     
-    public int getColumnIndex(Node child) {
+    public static int getColumnIndex(Node child) {
         return GridPane.getColumnIndex(child);
     }
     
-    public void setGridVisible(GridPane myGrid, boolean bool) {
+    public static void setGridVisible(GridPane myGrid, boolean bool) {
         myGrid.setGridLinesVisible(bool);
     }
     
