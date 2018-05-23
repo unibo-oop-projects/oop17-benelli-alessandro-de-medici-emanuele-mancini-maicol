@@ -22,14 +22,14 @@ public class PlayerPath {
     }
     
     public static boolean checkBound(int x, int y) {
-        if ((Player.characterX + x < LevelManager.getMapBoundMinX() 
-                || Player.characterX + x > LevelManager.getMapBoundMaxX() 
-                || Player.characterY + y < LevelManager.getMapBoundMinY() 
-                || Player.characterY + y > LevelManager.getMapBoundMaxY())
-                && !(Player.characterX + x == LevelManager.getCharStartCol() 
-                && Player.characterY + y <= LevelManager.getCharStartRow() 
-                && Player.characterY + y > LevelManager.charFinishRow)) {            
-                    return true;
+        if ((Player.getCharacterX() + x < LevelManager.getMapBoundMinX() 
+            || Player.getCharacterX() + x > LevelManager.getMapBoundMaxX() 
+            || Player.getCharacterY() + y < LevelManager.getMapBoundMinY() 
+            || Player.getCharacterY() + y > LevelManager.getMapBoundMaxY())
+            && !(Player.getCharacterX() + x == LevelManager.getCharStartCol() 
+            && Player.getCharacterY() + y <= LevelManager.getCharStartRow() 
+            && Player.getCharacterY() + y > LevelManager.charFinishRow)) {         
+                return true;
         }
         return false;
     }

@@ -14,27 +14,27 @@ public class PlayerInput {
         
         if (key == KeyCode.W) {
             if (getRepeat() == 0) {
-                direction = "UP";
-                setRepeat(1);
+                setDirection("UP");
                 Player.move();
+                setRepeat(1);
             }
         } else if (key == KeyCode.S) {
             if (getRepeat() == 0) {
-                direction = "DOWN";
-                setRepeat(1);
+                setDirection("DOWN");
                 Player.move();
+                setRepeat(1);
             }
         } else if (key == KeyCode.A) {
             if (getRepeat() == 0) {
-                direction = "LEFT";
-                setRepeat(1);
+                setDirection("LEFT");
                 Player.move();
+                setRepeat(1);
             }
         } else if (key == KeyCode.D) {
             if (getRepeat() == 0) {
-                direction = "RIGHT";
-                setRepeat(1);
+                setDirection("RIGHT");
                 Player.move();
+                setRepeat(1);
             }
         }
     }
@@ -47,11 +47,19 @@ public class PlayerInput {
         }
     }
 
+    public static void setDirection(String dir) {
+        direction = dir;
+    }
+    
+    public static String getDirection() {
+        return direction;
+    }
+    
     public static int getRepeat() {
         return repeat;
     }
 
-    public static void setRepeat(int repeat) {
-        PlayerInput.repeat = repeat;
+    public static void setRepeat(int rpt) {
+        repeat = rpt;
     }
 }

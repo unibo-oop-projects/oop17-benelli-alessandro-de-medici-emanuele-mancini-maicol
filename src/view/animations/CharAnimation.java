@@ -1,7 +1,6 @@
 package view.animations;
 
 import javafx.animation.Animation;
-import javafx.animation.FadeTransition;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;

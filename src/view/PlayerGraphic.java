@@ -7,6 +7,7 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import javafx.util.Duration;
+import model.Player;
 import utilities.Utilities;
 import view.animations.SpriteAnimation;
 
@@ -89,6 +90,8 @@ public class PlayerGraphic {
         LevelManager.myGrid.add(charFrames, column, row);
         GridPane.setValignment(charFrames, VPos.BOTTOM);
 
+        Player.setCharacterX(GridPane.getColumnIndex(PlayerGraphic.charFrames));
+        Player.setCharacterY(GridPane.getRowIndex(PlayerGraphic.charFrames));
         charDown(1);
     }
     
