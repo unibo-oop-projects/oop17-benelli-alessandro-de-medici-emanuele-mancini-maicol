@@ -24,6 +24,7 @@ public class Game {
     public Scene gameScene = new Scene(root);    
     private ImageView backgroundLevel1 = new ImageView(new Image("file:res/levelOne/levelOne.png"));
     private SoundManager levelOneMusic = new SoundManager();
+    public static SoundManager levelOneSteps = new SoundManager();
     private OneDirectionAnimation movingShip = new OneDirectionAnimation("file:res/images/ship.png");
     private FishAnimation movingFish = new FishAnimation();
     private OneDirectionAnimation movingWaterFlowers = new OneDirectionAnimation("file:res/images/waterFlowers.png");
@@ -34,11 +35,11 @@ public class Game {
         Thread thread = new Thread(new Runnable() {
             @Override
             public void run(){
-                levelOneMusic.startMusic("res/songs/levelOneMusic.mp3");
+               levelOneMusic.startMusic("res/songs/levelOneMusic.mp3");
             }
         });
         thread.start();
-        
+                
         stage.setScene(gameScene);
         levelGrid.makeGrid(myGrid, 21, 21);
         levelGrid.setGridVisible(myGrid, true);

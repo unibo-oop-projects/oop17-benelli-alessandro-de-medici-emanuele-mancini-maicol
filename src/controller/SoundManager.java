@@ -13,6 +13,7 @@ public class SoundManager{
     
     private static boolean isPlaying = false;
     public static double musicVolume = Utilities.MUSIC_VOLUME;
+    public static double effectVolume = Utilities.MUSIC_VOLUME + 0.05;
     
     public void startMusic(String string) {
         if (!isPlaying) {
@@ -39,6 +40,11 @@ public class SoundManager{
         mediaPlayer.stop();
     }
     
+    public void stopEffect() {
+        soundEffect.stop();
+    }
+    
+    
     public static void setVolumeMusic() {
         // To-do: Leggo valore volume da file, se presente; altrimenti imposto il valore predefinito
         mediaPlayer.setVolume(musicVolume);
@@ -46,6 +52,6 @@ public class SoundManager{
     
     public static void setVolumeEffect() {
         // To-do: Leggo valore volume da file, se presente; altrimenti imposto il valore predefinito
-        soundEffect.setVolume(musicVolume);
+        soundEffect.setVolume(effectVolume);
     }
 }
