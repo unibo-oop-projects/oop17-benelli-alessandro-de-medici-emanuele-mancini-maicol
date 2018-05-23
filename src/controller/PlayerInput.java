@@ -7,22 +7,35 @@ import model.Player;
 public class PlayerInput {
     
     public static String direction;
+    private static int repeat = 0;
     
     public static void keyPressed(KeyEvent event) {
         KeyCode key = event.getCode();
         
         if (key == KeyCode.W) {
-            direction = "UP";
-            Player.move();
+            if (getRepeat() == 0) {
+                direction = "UP";
+                setRepeat(1);
+                Player.move();
+            }
         } else if (key == KeyCode.S) {
-            direction = "DOWN";
-            Player.move();
+            if (getRepeat() == 0) {
+                direction = "DOWN";
+                setRepeat(1);
+                Player.move();
+            }
         } else if (key == KeyCode.A) {
-            direction = "LEFT";
-            Player.move();
+            if (getRepeat() == 0) {
+                direction = "LEFT";
+                setRepeat(1);
+                Player.move();
+            }
         } else if (key == KeyCode.D) {
-            direction = "RIGHT";
-            Player.move();
+            if (getRepeat() == 0) {
+                direction = "RIGHT";
+                setRepeat(1);
+                Player.move();
+            }
         }
     }
     
@@ -30,8 +43,15 @@ public class PlayerInput {
         KeyCode key = event.getCode();
         
         if (key == KeyCode.W || key == KeyCode.S || key == KeyCode.A || key == KeyCode.D) {
-            direction = "STOP";
-            Player.move();
+            setRepeat(0);
         }
+    }
+
+    public static int getRepeat() {
+        return repeat;
+    }
+
+    public static void setRepeat(int repeat) {
+        PlayerInput.repeat = repeat;
     }
 }

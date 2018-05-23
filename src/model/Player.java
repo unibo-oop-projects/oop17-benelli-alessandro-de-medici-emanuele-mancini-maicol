@@ -38,8 +38,6 @@ public class Player {
             updatePlayerPosition(Utilities.PLAYER_MOVEMENT_DELTA, 0);
             PlayerGraphic.charRight(400);
             break;
-        case "STOP":
-            // To be implemented
         default:
             break;
         }
@@ -76,5 +74,13 @@ public class Player {
                     LevelManager.myGrid.getChildren().remove(LevelOne.obstacle1);
                     LevelManager.myGrid.add(LevelOne.obstacle1, GridPane.getColumnIndex(LevelOne.obstacle1), GridPane.getRowIndex(LevelOne.obstacle1));
         }
+    }
+    
+    public Integer getCharacterX() {
+        return characterX;
+    }
+    
+    public Integer getCharacterY() {
+        return characterY;
     }
 }
