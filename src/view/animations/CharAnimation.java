@@ -18,28 +18,23 @@ public class CharAnimation {
     }
     
     public void setCharAnimationNoMove (double translateX, double translateY) {
-        final Animation charAnimation = new SpriteAnimation(
+        Animation charAnimation = new SpriteAnimation(
                 charImage,
-                Duration.millis(10000),
+                Duration.millis(1), 0,
                 4, 1,
                 0, 0,
                 28, 48);
-        charAnimation.setCycleCount(Animation.INDEFINITE);
         charAnimation.play();
-        //Fix char animation
-        FadeTransition charFix = new FadeTransition(Duration.millis(2500), charImage);
-        charFix.setFromValue(0.0);
-        charFix.setToValue(0.0);
-        charFix.play();
-        FadeTransition charFadeIn = new FadeTransition(Duration.millis(1000), charImage);
-        charFadeIn.setFromValue(0.0);
-        charFadeIn.setToValue(1.0);
-        charFadeIn.setDelay(Duration.millis(2500));
-        charFadeIn.play();               
+        charAnimation = new SpriteAnimation(
+                charImage,
+                Duration.millis(10000), Animation.INDEFINITE,
+                4, 1,
+                0, 0,
+                28, 48);
+        charAnimation.play();             
         //Set char position
         charImage.setTranslateX(translateX);
         charImage.setTranslateY(translateY);
-
     }
     
     public void addCharImageToPane (StackPane root) {

@@ -17,56 +17,81 @@ public class PlayerGraphic {
     public static void charUp(double duration) {
         character = new SpriteAnimation(
                 charFrames,
-                Duration.millis(duration),
+                Duration.millis(1), 0,
                 5, 6,
                 112, 288,
                 56, 96);
-        character.setCycleCount(1);
+        character.play();
+        character = new SpriteAnimation(
+                charFrames,
+                Duration.millis(duration), 1,
+                5, 6,
+                112, 288,
+                56, 96);
         character.play();
     }
     
     public static void charDown(double duration) {
         character = new SpriteAnimation(
                 charFrames,
-                Duration.millis(duration),
+                Duration.millis(1), 0,
                 5, 6,
                 112, 0,
                 56, 96);
-        character.setCycleCount(1);
+        character.play();
+        character = new SpriteAnimation(
+                charFrames,
+                Duration.millis(duration), 1,
+                5, 6,
+                112, 0,
+                56, 96);
         character.play();
     }
     
     public static void charLeft(double duration) {
         character = new SpriteAnimation(
                 charFrames,
-                Duration.millis(duration),
+                Duration.millis(1), 0,
                 4, 6,
                 112, 96,
                 56, 96);
-        character.setCycleCount(1);
+        character.play();
+        character = new SpriteAnimation(
+                charFrames,
+                Duration.millis(duration), 1,
+                4, 6,
+                112, 96,
+                56, 96);
         character.play();
     }
     
     public static void charRight(double duration) {
         character = new SpriteAnimation(
                 charFrames,
-                Duration.millis(duration),
+                Duration.millis(1), 0,
                 4, 6,
                 112, 192,
                 56, 96);
-        character.setCycleCount(1);
+        character.play();
+        character = new SpriteAnimation(
+                charFrames,
+                Duration.millis(duration), 1,
+                4, 6,
+                112, 192,
+                56, 96);
         character.play();
     }
     
     public static void playerSetup() {
-        charFrames.setFitWidth((double)Utilities.W/18.81);
-        charFrames.setFitHeight((double)Utilities.H/11);
+        charFrames.setFitWidth((double)Utilities.W/21.5);
+        charFrames.setFitHeight((double)Utilities.H/12);
         Game.myGrid.add(charFrames, 10, 16);
         GridPane.setValignment(charFrames, VPos.BOTTOM);
-        
-        charUp(1);
+
         charDown(1);
-        charLeft(1);
-        charRight(1);
+    }
+    
+    public static void stopAnimation() {
+        character.stop();
     }
 }

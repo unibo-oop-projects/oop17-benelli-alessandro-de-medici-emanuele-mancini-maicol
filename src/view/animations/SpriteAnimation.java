@@ -20,7 +20,7 @@ public class SpriteAnimation extends Transition {
 
     public SpriteAnimation(
             ImageView imageView, 
-            Duration duration, 
+            Duration duration, int cycleCount,
             int count,   int columns,
             int offsetX, int offsetY,
             int width,   int height) {
@@ -32,6 +32,7 @@ public class SpriteAnimation extends Transition {
         this.width     = width;
         this.height    = height;
         setCycleDuration(duration);
+        setCycleCount(cycleCount);
         setInterpolator(Interpolator.LINEAR);
     }
 

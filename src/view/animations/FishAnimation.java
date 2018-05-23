@@ -28,13 +28,19 @@ public class FishAnimation {
         this.fishX = WestLimit;
         this.fishY = NorthLimit;
         
-        final Animation fishAnimation = new SpriteAnimation(
+        Animation fishAnimation = new SpriteAnimation(
                 fishImage,
-                Duration.millis(1500),
+                Duration.millis(1), 0,
                 8, 8,
                 0, 0,
                 26, 28);
-        fishAnimation.setCycleCount(Animation.INDEFINITE);
+        fishAnimation.play();  
+        fishAnimation = new SpriteAnimation(
+                fishImage,
+                Duration.millis(1500), Animation.INDEFINITE,
+                8, 8,
+                0, 0,
+                26, 28);
         fishAnimation.play();  
 
         AnimationTimer fishTimer = new AnimationTimer() {
@@ -78,26 +84,22 @@ public class FishAnimation {
             }
         };
         fishTimer.start();
-        //Fix fish animation
-        FadeTransition fishFix = new FadeTransition(Duration.millis(150), fishImage);
-        fishFix.setFromValue(0.0);
-        fishFix.setToValue(0.0);
-        fishFix.play();
-        FadeTransition fishFadeIn = new FadeTransition(Duration.millis(1000), fishImage);
-        fishFadeIn.setFromValue(0.0);
-        fishFadeIn.setToValue(1.0);
-        fishFadeIn.setDelay(Duration.millis(150));
-        fishFadeIn.play();
     }
     
     public void setFishAnimationNoMove(double translateX, double tranlasteY ) {
-        final Animation fishStaticAnimation = new SpriteAnimation(
+        Animation fishStaticAnimation = new SpriteAnimation(
                 fishImage,
-                Duration.millis(1500),
+                Duration.millis(1), 0, 
                 8, 8,
                 0, 0,
                 26, 26);
-        fishStaticAnimation.setCycleCount(Animation.INDEFINITE);
+        fishStaticAnimation.play(); 
+        fishStaticAnimation = new SpriteAnimation(
+                fishImage,
+                Duration.millis(1500), Animation.INDEFINITE, 
+                8, 8,
+                0, 0,
+                26, 26);
         fishStaticAnimation.play(); 
         fishImage.setTranslateX(translateX);
         fishImage.setTranslateY(tranlasteY);

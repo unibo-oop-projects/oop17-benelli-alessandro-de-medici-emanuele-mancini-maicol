@@ -18,23 +18,23 @@ public class Player {
     public static void move() {
         switch (PlayerInput.direction) {
         case "UP":
+            PlayerGraphic.stopAnimation();
             updatePlayerPosition(0, - Utilities.PLAYER_MOVEMENT_DELTA);
-            PlayerGraphic.charUp(1);
             PlayerGraphic.charUp(600);
             break;
         case "DOWN":
+            PlayerGraphic.stopAnimation();
             updatePlayerPosition(0, Utilities.PLAYER_MOVEMENT_DELTA);
-            PlayerGraphic.charDown(1);
             PlayerGraphic.charDown(600);
             break;
         case "LEFT":
+            PlayerGraphic.stopAnimation();
             updatePlayerPosition(- Utilities.PLAYER_MOVEMENT_DELTA, 0);
-            PlayerGraphic.charLeft(1);
             PlayerGraphic.charLeft(400);
             break;
         case "RIGHT":
+            PlayerGraphic.stopAnimation();
             updatePlayerPosition(Utilities.PLAYER_MOVEMENT_DELTA, 0);
-            PlayerGraphic.charRight(1);
             PlayerGraphic.charRight(400);
             break;
         case "STOP":
@@ -65,7 +65,9 @@ public class Player {
     public static void fixLayer() {
         // To-do: Improve to be compatible with all obstacles in the map | All obstacles have the same name?
         if ((characterX.equals(GridPane.getColumnIndex(Game.obstacle1))
-                && characterY.equals(GridPane.getRowIndex(Game.obstacle1) - Utilities.PLAYER_MOVEMENT_DELTA)) 
+                && characterY.equals(GridPane.getRowIndex(Game.obstacle1) - Utilities.PLAYER_MOVEMENT_DELTA))
+           || (characterX.equals(GridPane.getColumnIndex(Game.obstacle1))
+                   && characterY.equals(GridPane.getRowIndex(Game.obstacle1) - (Utilities.PLAYER_MOVEMENT_DELTA * 2)))
            || (characterX.equals(GridPane.getColumnIndex(Game.obstacle1) - Utilities.PLAYER_MOVEMENT_DELTA)
                 && characterY.equals(GridPane.getRowIndex(Game.obstacle1) - Utilities.PLAYER_MOVEMENT_DELTA)) 
            || (characterX.equals(GridPane.getColumnIndex(Game.obstacle1) + Utilities.PLAYER_MOVEMENT_DELTA)
