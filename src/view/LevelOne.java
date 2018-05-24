@@ -11,8 +11,8 @@ import view.animations.FishAnimation;
 import view.animations.OneDirectionAnimation;
 
 public class LevelOne {
-    public static SoundManager levelOneMusic = new SoundManager();
-    public static SoundManager levelOneStepSound = new SoundManager();
+    public static String musicPath = "res/songs/levelOneMusic.mp3";
+    public static String stepSoundPath = "res/songs/step.wav";
     private static OneDirectionAnimation movingShip = new OneDirectionAnimation("file:res/images/ship.png");
     private static FishAnimation movingFish = new FishAnimation();
     private static OneDirectionAnimation movingWaterFlowers = new OneDirectionAnimation("file:res/images/waterFlowers.png");
@@ -29,14 +29,7 @@ public class LevelOne {
     public static final int mapBoundMaxY = 14;
 
     public static void buildLevel() {
-        // Background music
-        Thread thread = new Thread(new Runnable() {
-            @Override
-            public void run(){
-               levelOneMusic.startMusic("res/songs/levelOneMusic.mp3");
-            }
-        });
-        thread.start();
+        
         
         LevelManager.backgroundLevel = new ImageView(new Image("file:res/levelOne/levelOne.png"));
 

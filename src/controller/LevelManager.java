@@ -12,18 +12,22 @@ import view.LevelOne;
 
 public class LevelManager {
     private static int levelNumber = 1; // Incrementare a fine livello
-    public static SoundManager levelStepSound = new SoundManager();
+    private static SoundManager levelStepSound = new SoundManager();
+    private static SoundManager levelMusic = new SoundManager();
+    private static String stepSoundPath;
+    private static String musicPath;
     public static final AnchorPane root = new AnchorPane();
     public static final GridPane myGrid = new GridPane();
     public Scene gameScene = new Scene(root);
     public static ImageView backgroundLevel = new ImageView();
-    public static int mapBoundMinX;
-    public static int mapBoundMaxX;
-    public static int mapBoundMinY;
-    public static int mapBoundMaxY;
-    public static int charStartCol;
-    public static int charStartRow;
-    public static int charFinishRow;
+    private static int mapBoundMinX;
+    private static int mapBoundMaxX;
+    private static int mapBoundMinY;
+    private static int mapBoundMaxY;
+    private static int charStartCol;
+    private static int charStartRow;
+    private static int charFinishRow;
+    
     
     public LevelManager(Stage stage) {
         LevelGrid.makeGrid(myGrid, 21, 21);
@@ -37,6 +41,15 @@ public class LevelManager {
         
         buildLevel();
         
+        // Background music
+        Thread thread = new Thread(new Runnable() {
+            @Override
+            public void run(){
+                levelMusic.startMusic(musicPath);
+            }
+        });
+        thread.start();
+        
         backgroundLevel.fitWidthProperty().bind(root.widthProperty());
         backgroundLevel.fitHeightProperty().bind(root.heightProperty());
         backgroundLevel.preserveRatioProperty();
@@ -49,7 +62,7 @@ public class LevelManager {
             public void handle(KeyEvent event) {
                 LevelManager.getLevelStepSound().stopEffect();
                 PlayerInput.keyPressed(event);
-                LevelManager.getLevelStepSound().startEffect("res/songs/step.wav");     // Funzione per gettare stringa in base al livello
+                LevelManager.getLevelStepSound().startEffect(stepSoundPath);     // Funzione per gettare stringa in base al livello
             }
         });
         
@@ -75,7 +88,8 @@ public class LevelManager {
             LevelManager.charStartCol = LevelOne.charStartCol;
             LevelManager.charStartRow = LevelOne.charStartRow;
             LevelManager.charFinishRow = LevelOne.charFinishRow;
-            LevelManager.levelStepSound = LevelOne.levelOneStepSound;
+            LevelManager.musicPath = LevelOne.musicPath;
+            LevelManager.stepSoundPath = LevelOne.stepSoundPath;
         }
     }
     

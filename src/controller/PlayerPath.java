@@ -28,7 +28,7 @@ public class PlayerPath {
             || Player.getCharacterY() + y > LevelManager.getMapBoundMaxY())
             && !(Player.getCharacterX() + x == LevelManager.getCharStartCol() 
             && Player.getCharacterY() + y <= LevelManager.getCharStartRow() 
-            && Player.getCharacterY() + y > LevelManager.charFinishRow)) {         
+            && Player.getCharacterY() + y > LevelManager.getCharFinishRow())) {         
                 return true;
         }
         return false;
