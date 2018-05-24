@@ -28,8 +28,7 @@ public class LevelOne {
     public static final int mapBoundMinY = 10;
     public static final int mapBoundMaxY = 14;
 
-    public static void buildLevel() {
-        
+    public static void buildLevel() {        
         
         LevelManager.backgroundLevel = new ImageView(new Image("file:res/levelOne/levelOne.png"));
 

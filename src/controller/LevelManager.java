@@ -26,8 +26,7 @@ public class LevelManager {
     private static int mapBoundMaxY;
     private static int charStartCol;
     private static int charStartRow;
-    private static int charFinishRow;
-    
+    private static int charFinishRow;    
     
     public LevelManager(Stage stage) {
         LevelGrid.makeGrid(myGrid, 21, 21);
@@ -62,7 +61,7 @@ public class LevelManager {
             public void handle(KeyEvent event) {
                 LevelManager.getLevelStepSound().stopEffect();
                 PlayerInput.keyPressed(event);
-                LevelManager.getLevelStepSound().startEffect(stepSoundPath);     // Funzione per gettare stringa in base al livello
+                LevelManager.getLevelStepSound().startEffect(stepSoundPath);
             }
         });
         
@@ -74,12 +73,8 @@ public class LevelManager {
         });
     }
     
-    private int getLevel() {
-        return levelNumber;
-    }
-    
     private void buildLevel() {
-        if (getLevel() == 1) {
+        if (getLevelNumber() == 1) {
             LevelOne.buildLevel();
             LevelManager.mapBoundMaxX = LevelOne.mapBoundMaxX;
             LevelManager.mapBoundMinX = LevelOne.mapBoundMinX;
@@ -91,6 +86,14 @@ public class LevelManager {
             LevelManager.musicPath = LevelOne.musicPath;
             LevelManager.stepSoundPath = LevelOne.stepSoundPath;
         }
+    }
+    
+    public static int getLevelNumber() {
+        return levelNumber;
+    }
+    
+    public static void setLevelNumber(int levelNumber) {
+        LevelManager.levelNumber = levelNumber;
     }
     
     public static int getMapBoundMaxX() {
