@@ -6,11 +6,11 @@ import utilities.Utilities;
 
 public class MainWindow extends Application {
     
-    public Stage defaultStage;
+    public static Stage defaultStage;
     
     @Override
     public void start(Stage stage) {        
-        this.defaultStage = stage;
+        defaultStage = stage;
         defaultStage.setTitle("Watch Your Way");
         defaultStage.setWidth(Utilities.W);
         defaultStage.setHeight(Utilities.H);

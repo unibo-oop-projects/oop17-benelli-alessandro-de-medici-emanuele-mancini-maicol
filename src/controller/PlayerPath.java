@@ -16,7 +16,7 @@ public class PlayerPath {
     public static void checkPath() {
         for (int i = 0; i < (playerPositions.size() - 1); i++) {
             if (playerPositions.get(i).equals(Player.getPlayerPosition())) {
-                gameOver();
+                GameManager.gameOver();
             }
         }
     }
@@ -34,7 +34,11 @@ public class PlayerPath {
         return false;
     }
     
-    public static void gameOver() {
-        System.out.println("Game Over!");
+    public static void clearPath() {
+        playerPositions.clear();
+    }
+    
+    public static void printPlayerPath() {
+        System.out.println(playerPositions.toString());
     }
 }

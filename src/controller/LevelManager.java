@@ -11,7 +11,7 @@ import model.LevelGrid;
 import view.LevelOne;
 
 public class LevelManager {
-    private static int levelNumber = 1; // Incrementare a fine livello
+    private static int levelNumber = 1;
     private static SoundManager levelStepSound = new SoundManager();
     private static SoundManager levelMusic = new SoundManager();
     private static String stepSoundPath;
@@ -26,7 +26,7 @@ public class LevelManager {
     private static int mapBoundMaxY;
     private static int charStartCol;
     private static int charStartRow;
-    private static int charFinishRow;    
+    private static int charFinishRow;
     
     public LevelManager(Stage stage) {
         LevelGrid.makeGrid(myGrid, 21, 21);

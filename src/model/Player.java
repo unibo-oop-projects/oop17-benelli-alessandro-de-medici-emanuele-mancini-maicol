@@ -13,30 +13,30 @@ import utilities.Utilities;
 
 public class Player {
     
-    public static Integer characterX;
-    public static Integer characterY;
+    private static Integer characterX;
+    private static Integer characterY;
     
     public static void move() {
         switch (PlayerInput.getDirection()) {
         case "UP":
             PlayerGraphic.stopAnimation();
             updatePlayerPosition(0, - Utilities.PLAYER_MOVEMENT_DELTA);
-            PlayerGraphic.charUp(600);
+            PlayerGraphic.charUp(Utilities.PLAYER_ANIMATION_DURATION_Y);
             break;
         case "DOWN":
             PlayerGraphic.stopAnimation();
             updatePlayerPosition(0, Utilities.PLAYER_MOVEMENT_DELTA);
-            PlayerGraphic.charDown(600);
+            PlayerGraphic.charDown(Utilities.PLAYER_ANIMATION_DURATION_Y);
             break;
         case "LEFT":
             PlayerGraphic.stopAnimation();
             updatePlayerPosition(- Utilities.PLAYER_MOVEMENT_DELTA, 0);
-            PlayerGraphic.charLeft(400);
+            PlayerGraphic.charLeft(Utilities.PLAYER_ANIMATION_DURATION_X);
             break;
         case "RIGHT":
             PlayerGraphic.stopAnimation();
             updatePlayerPosition(Utilities.PLAYER_MOVEMENT_DELTA, 0);
-            PlayerGraphic.charRight(400);
+            PlayerGraphic.charRight(Utilities.PLAYER_ANIMATION_DURATION_X);
             break;
         default:
             break;

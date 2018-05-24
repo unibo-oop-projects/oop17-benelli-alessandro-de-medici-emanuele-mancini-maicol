@@ -6,7 +6,7 @@ import model.Player;
 
 public class PlayerInput {
     
-    public static String direction;
+    private static String direction;
     private static int repeat = 0;
     
     public static void keyPressed(KeyEvent event) {
