@@ -1,7 +1,6 @@
 package view;
 
 import controller.LevelManager;
-import controller.SoundManager;
 import javafx.geometry.VPos;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
