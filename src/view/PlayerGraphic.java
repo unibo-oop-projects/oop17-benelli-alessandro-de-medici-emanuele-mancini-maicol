@@ -13,7 +13,7 @@ import view.animations.SpriteAnimation;
 
 public class PlayerGraphic {
     
-    public static ImageView charFrames = new ImageView(new Image("file:res/charAnimationFrame/charMovement.png"));
+    public static final ImageView charFrames = new ImageView(new Image("file:res/charAnimationFrame/charMovement.png"));
     private static Animation character;
     
     public static void charUp(double duration) {

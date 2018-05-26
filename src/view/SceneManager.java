@@ -5,30 +5,32 @@ import javafx.stage.Stage;
 
 public class SceneManager {
 
-    private static Stage localStage;
-    private static Scene localScene;
+    private static Stage applicationStage;
+    private static Scene currentScene;
     
-    public SceneManager(Stage stage, Scene scene) {
-        localStage = stage;
-        localScene = scene;
+    public SceneManager(Scene scene) {
+        currentScene = scene;
     }
     
-    public static void sceneSetter(Stage stage, Scene scene) {
-        localStage = stage;
-        localScene = scene;
+    public static void sceneSetter(Scene scene) {
+        currentScene = scene;
         
-        localStage.setScene(localScene);
+        getApplicationStage().setScene(currentScene);
+    }
+      
+    public static Stage getApplicationStage() {
+        return applicationStage;
+    }
+
+    public static void setApplicationStage(Stage stage) {
+        applicationStage = stage;
     }
     
-    public Stage getLocalStage() {
-        return localStage;
-    }
-        
-    public void setLocalScene(Scene scene) {
-        localScene = scene;
+    public static Scene getLocalScene() {        
+        return currentScene;
     }
     
-    public Scene getLocalScene() {        
-        return localScene;
+    public static void setLocalScene(Scene scene) {
+        currentScene = scene;
     }
 }

@@ -14,7 +14,6 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
-import javafx.stage.Stage;
 import javafx.util.Duration;
 import utilities.Utilities;
 
@@ -27,8 +26,7 @@ public class Tutorial {
     VBox buttonContainer = new VBox();
     private SoundManager buttonMusic = new SoundManager();
     
-    public Tutorial(Stage stage) {
-
+    public Tutorial() {
         // Set CSS
         tutorialScene.getStylesheets().add(getClass().getResource("styleTutorial.css").toExternalForm());
         continueBtn.setId("continueBtn");
@@ -57,14 +55,13 @@ public class Tutorial {
         buttonContainerFadeIn.play();
 
         // Set Window
-        stage.setScene(tutorialScene);
         root.getChildren().add(backgroundImg);
         root.getChildren().add(buttonContainer);
         
         // continueBtn event
         continueBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override public void handle(ActionEvent e) {
-                SceneManager.sceneSetter(stage, new LevelManager(stage).gameScene);
+                SceneManager.sceneSetter(new LevelManager().gameScene);
             }
         });
         

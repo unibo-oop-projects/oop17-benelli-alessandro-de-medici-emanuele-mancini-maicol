@@ -14,7 +14,6 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
-import javafx.stage.Stage;
 import javafx.util.Duration;
 import utilities.Utilities;
 
@@ -26,8 +25,7 @@ public class GameStatus {
     VBox buttonContainer = new VBox();
     private SoundManager buttonMusic = new SoundManager();
     
-    public GameStatus(Stage stage) {
-
+    public GameStatus() {
         // Set CSS
         gameStatusScene.getStylesheets().add(getClass().getResource("styleGameStatus.css").toExternalForm());
         continueBtn.setId("continueBtn");
@@ -56,21 +54,20 @@ public class GameStatus {
         buttonContainerFadeIn.play();
 
         // Set Window
-        stage.setScene(gameStatusScene);
         root.getChildren().add(backgroundImg);
         root.getChildren().add(buttonContainer);
         
         // continueBtn event
         continueBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override public void handle(ActionEvent e) {
-                SceneManager.sceneSetter(stage, new LevelManager(stage).gameScene);
+                SceneManager.sceneSetter(new LevelManager().gameScene);
             }
         });
         
         continueBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
             @Override
               public void handle(MouseEvent e) {
-                    buttonMusic.startEffect("res/songs/buttonSound.mp3");            
+                    buttonMusic.startEffect("res/songs/buttonSound.mp3");
               }
         });
     }

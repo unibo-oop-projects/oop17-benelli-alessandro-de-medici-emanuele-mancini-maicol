@@ -6,7 +6,7 @@ import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 import utilities.Utilities;
 
-public class SoundManager{
+public class SoundManager {
     
     private static MediaPlayer mediaPlayer;
     private static MediaPlayer soundEffect;
@@ -51,7 +51,6 @@ public class SoundManager{
     }
     
     public static void setVolumeEffect() {
-        // To-do: Leggo valore volume da file, se presente; altrimenti imposto il valore predefinito
         soundEffect.setVolume(effectVolume);
     }
 }

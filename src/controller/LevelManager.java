@@ -6,7 +6,6 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
-import javafx.stage.Stage;
 import model.LevelGrid;
 import view.LevelOne;
 
@@ -28,7 +27,7 @@ public class LevelManager {
     private static int charStartRow;
     private static int charFinishRow;
     
-    public LevelManager(Stage stage) {
+    public LevelManager() {
         LevelGrid.makeGrid(myGrid, 21, 21);
         AnchorPane.setLeftAnchor(myGrid, 0.0);
         AnchorPane.setRightAnchor(myGrid, 0.0);
@@ -36,14 +35,12 @@ public class LevelManager {
         AnchorPane.setBottomAnchor(myGrid, 0.0);
         LevelGrid.setGridVisible(myGrid, true);
         
-        stage.setScene(gameScene);       
-        
         buildLevel();
         
         // Background music
         Thread thread = new Thread(new Runnable() {
             @Override
-            public void run(){
+            public void run() {
                 levelMusic.startMusic(musicPath);
             }
         });

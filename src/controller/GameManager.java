@@ -1,7 +1,6 @@
 package controller;
 
 import view.GameStatus;
-import view.MainWindow;
 import view.SceneManager;
 
 public class GameManager {
@@ -10,9 +9,8 @@ public class GameManager {
         System.out.println("Game Over!");
         PlayerPath.printPlayerPath();
         PlayerPath.clearPath();
-        PlayerPath.printPlayerPath();
         LevelManager.setLevelNumber(1);
-        SceneManager.sceneSetter(MainWindow.defaultStage, new GameStatus(MainWindow.defaultStage).gameStatusScene);
+        SceneManager.sceneSetter(new GameStatus().gameStatusScene);
     }
     
     public static void levelSuccess() {

@@ -16,7 +16,6 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
-import javafx.stage.Stage;
 import javafx.util.Duration;
 import utilities.Utilities;
 
@@ -30,7 +29,7 @@ public class SettingsMenu {
     Slider volumeSlider = new Slider();
     private SoundManager buttonMusic = new SoundManager();
     
-    public SettingsMenu(Stage stage) {
+    public SettingsMenu() {
         //Set CSS
         settingsScene.getStylesheets().add(getClass().getResource("styleSettings.css").toExternalForm());
         returnBtn.setId("returnBtn");
@@ -79,7 +78,7 @@ public class SettingsMenu {
         // returnBtn event
         returnBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override public void handle(ActionEvent e) {
-                SceneManager.sceneSetter(stage, new StartMenu(stage).menuScene);
+                SceneManager.sceneSetter(new StartMenu().menuScene);
             }
         });
         

@@ -6,17 +6,19 @@ import utilities.Utilities;
 
 public class MainWindow extends Application {
     
-    public static Stage defaultStage;
+    private Stage defaultStage;
     
     @Override
-    public void start(Stage stage) {        
-        defaultStage = stage;
-        defaultStage.setTitle("Watch Your Way");
-        defaultStage.setWidth(Utilities.W);
-        defaultStage.setHeight(Utilities.H);
-        defaultStage.centerOnScreen();
-        defaultStage.setResizable(true);
-        defaultStage.setScene(new StartMenu(defaultStage).menuScene);
-        defaultStage.show();
+    public void start(Stage stage) {
+        this.defaultStage = stage;
+        SceneManager.setApplicationStage(this.defaultStage);
+        
+        this.defaultStage.setTitle("Watch Your Way");
+        this.defaultStage.setWidth(Utilities.W);
+        this.defaultStage.setHeight(Utilities.H);
+        this.defaultStage.centerOnScreen();
+        this.defaultStage.setResizable(true);
+        this.defaultStage.setScene(new StartMenu().menuScene);
+        this.defaultStage.show();
     }
 }

@@ -12,7 +12,6 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
-import javafx.stage.Stage;
 import javafx.util.Duration;
 import javafx.animation.FadeTransition;
 import javafx.application.Platform;
@@ -21,7 +20,6 @@ import view.animations.CharAnimation;
 import view.animations.FishAnimation;
 import view.animations.OneDirectionAnimation;
 
-
 public class StartMenu {
     //Magic Numbers
     private StackPane root = new StackPane();
@@ -29,7 +27,7 @@ public class StartMenu {
     private SoundManager buttonMusic = new SoundManager();
     public Scene menuScene = new Scene(root);
 
-    public StartMenu(Stage stage) {
+    public StartMenu() {
         //Declarations
         Button startBtn = new Button("Play!");
         Button settingsBtn = new Button("Settings");
@@ -55,9 +53,6 @@ public class StartMenu {
         startBtn.setId("startBtn");
         settingsBtn.setId("settingsBtn");
         quitBtn.setId("quitBtn");
-        
-        //Set Window
-        stage.setScene(menuScene);
         
         //Set background dimensions           
         backgroundStartMenu.fitWidthProperty().bind(root.widthProperty());
@@ -113,14 +108,14 @@ public class StartMenu {
         startBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override public void handle(ActionEvent e) {
                 menuMusic.stopMusic();
-                SceneManager.sceneSetter(stage, new Tutorial(stage).tutorialScene);
+                SceneManager.sceneSetter(new Tutorial().tutorialScene);
             }
         });
         
         // settingsBtn event
         settingsBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override public void handle(ActionEvent e) {
-                SceneManager.sceneSetter(stage, new SettingsMenu(stage).settingsScene);
+                SceneManager.sceneSetter(new SettingsMenu().settingsScene);
             }
         });
         
