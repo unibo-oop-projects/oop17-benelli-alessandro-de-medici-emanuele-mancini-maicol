@@ -58,16 +58,14 @@ public class SettingsMenu {
         // Music volume slider
         volumeSlider.setMin(0);
         volumeSlider.setMax(1);
-        volumeSlider.setValue(SoundManager.musicVolume);
+        volumeSlider.setValue(SoundManager.getMusicVolume());
         volumeSlider.setMaxWidth(Utilities.W/5);
         volumeSlider.setTranslateY(Utilities.H/37);
         
         volumeSlider.valueProperty().addListener(new ChangeListener<Number>() {
             public void changed(ObservableValue<? extends Number> ov, Number old_val, Number new_val) {
-                SoundManager.musicVolume = (double) new_val;
-                SoundManager.effectVolume = SoundManager.musicVolume + Utilities.EFFECT_VOLUME_DELTA;
-                SoundManager.setVolumeMusic();
-                SoundManager.setVolumeEffect();
+                SoundManager.updateMusicVolume((double)new_val);
+                SoundManager.updateEffectVolume(SoundManager.getMusicVolume() + Utilities.EFFECT_VOLUME_DELTA);
             }
         });
         

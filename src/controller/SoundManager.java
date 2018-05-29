@@ -1,7 +1,6 @@
 package controller;
 
 import java.nio.file.Paths;
-
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 import utilities.Utilities;
@@ -10,10 +9,9 @@ public class SoundManager {
     
     private static MediaPlayer mediaPlayer;
     private static MediaPlayer soundEffect;
-    
     private static boolean isPlaying = false;
-    public static double musicVolume = Utilities.MUSIC_VOLUME;
-    public static double effectVolume = Utilities.MUSIC_VOLUME + Utilities.EFFECT_VOLUME_DELTA;
+    private static double musicVolume = Utilities.MUSIC_VOLUME;
+    private static double effectVolume = Utilities.MUSIC_VOLUME + Utilities.EFFECT_VOLUME_DELTA;
     
     public void startMusic(String string) {
         if (!isPlaying) {
@@ -22,7 +20,7 @@ public class SoundManager {
             Media hit = new Media(Paths.get(bip).toUri().toString());
             mediaPlayer = new MediaPlayer(hit);
             mediaPlayer.setCycleCount(MediaPlayer.INDEFINITE);
-            setVolumeMusic();
+            setMusicVolume();
             mediaPlayer.play();
         }
     }
@@ -31,7 +29,7 @@ public class SoundManager {
         String bip = string;
         Media hit = new Media(Paths.get(bip).toUri().toString());
         soundEffect = new MediaPlayer(hit);
-        setVolumeEffect();
+        setEffectVolume();
         soundEffect.play();
     }
     
@@ -44,13 +42,30 @@ public class SoundManager {
         soundEffect.stop();
     }
     
-    
-    public static void setVolumeMusic() {
-        // To-do: Leggo valore volume da file, se presente; altrimenti imposto il valore predefinito
-        mediaPlayer.setVolume(musicVolume);
+    public static double getMusicVolume() {
+        return musicVolume;
     }
     
-    public static void setVolumeEffect() {
-        soundEffect.setVolume(effectVolume);
+    public static double getEffectVolume() {
+        return effectVolume;
+    }
+    
+    public static void updateMusicVolume(double volume) {
+        musicVolume = volume;
+        setMusicVolume();
+    }
+    
+    public static void updateEffectVolume(double volume) {
+        effectVolume = volume;
+        setEffectVolume();
+    }
+    
+    private static void setMusicVolume() {
+        // To-do: Leggo valore volume da file, se presente; altrimenti imposto il valore predefinito
+        mediaPlayer.setVolume(getMusicVolume());
+    }
+    
+    private static void setEffectVolume() {
+        soundEffect.setVolume(getEffectVolume());
     }
 }
