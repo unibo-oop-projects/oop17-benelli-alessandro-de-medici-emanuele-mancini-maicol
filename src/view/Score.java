@@ -13,13 +13,14 @@ import utilities.Utilities;
 public class Score {
 
     private static int score = 0;
-    static Text t = new Text();
+    private static Text t = new Text();
+    private static Timeline scoreTimer;
 
     public Score() {
     }
 
     public static void startScore() {
-        Timeline scoreTimer = new Timeline(new KeyFrame(Duration.seconds(1), new EventHandler<ActionEvent>() {
+        scoreTimer = new Timeline(new KeyFrame(Duration.seconds(1), new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent event) {
                 score++;
@@ -44,4 +45,11 @@ public class Score {
         t.setTranslateX(Utilities.W / 42);
     }
 
+    public static void stopTimer() {
+        scoreTimer.stop();
+    }
+    
+    public static void resetTimer() {
+        score = 0;
+    }
 }
