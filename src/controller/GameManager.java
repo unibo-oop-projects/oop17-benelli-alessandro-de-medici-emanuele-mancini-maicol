@@ -5,6 +5,8 @@ import view.SceneManager;
 import view.Score;
 
 public class GameManager {
+    
+    private static SoundManager soundMan = new SoundManager();
 
     public static void gameOver() {
         System.out.println("Game Over!");
@@ -13,6 +15,7 @@ public class GameManager {
         LevelManager.setLevelNumber(1);
         Score.stopTimer();
         Score.resetTimer(); // Prima di resettare, passare il valore a GameStatus
+        soundMan.stopMusic();
         SceneManager.sceneSetter(new GameStatus().gameStatusScene);
     }
 

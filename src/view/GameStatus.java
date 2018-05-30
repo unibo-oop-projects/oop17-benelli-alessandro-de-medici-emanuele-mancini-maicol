@@ -23,9 +23,19 @@ public class GameStatus {
     private ImageView backgroundImg = new ImageView(new Image("file:res/images/gameOver.png"));
     Button continueBtn = new Button("Continue");
     VBox buttonContainer = new VBox();
+    private SoundManager gameStatusMusic = new SoundManager();
     private SoundManager buttonMusic = new SoundManager();
 
     public GameStatus() {
+        // Background music
+        Thread thread = new Thread(new Runnable() {
+            @Override
+            public void run() {
+                gameStatusMusic.startMusic("res/songs/gameOverSound.mp3");
+            }
+        });
+        thread.start();
+        
         // Set CSS
         gameStatusScene.getStylesheets().add(getClass().getResource("styleGameStatus.css").toExternalForm());
         continueBtn.setId("continueBtn");
