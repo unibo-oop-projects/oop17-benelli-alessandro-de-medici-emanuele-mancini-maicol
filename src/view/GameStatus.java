@@ -20,7 +20,7 @@ import utilities.Utilities;
 public class GameStatus {
     private StackPane root = new StackPane();
     public Scene gameStatusScene = new Scene(root);
-    private ImageView backgroundImg = new ImageView(new Image("file:res/images/gameStatus.png"));
+    private ImageView backgroundImg = new ImageView(new Image("file:res/images/gameOver.png"));
     Button continueBtn = new Button("Continue");
     VBox buttonContainer = new VBox();
     private SoundManager buttonMusic = new SoundManager();
