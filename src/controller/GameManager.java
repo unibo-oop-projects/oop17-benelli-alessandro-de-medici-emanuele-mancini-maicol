@@ -12,7 +12,7 @@ public class GameManager {
         LevelManager.setLevelNumber(1);
         SceneManager.sceneSetter(new GameStatus().gameStatusScene);
     }
-    
+
     public static void levelSuccess() {
         System.out.println("Level completed!");
         LevelManager.setLevelNumber(LevelManager.getLevelNumber() + 1);

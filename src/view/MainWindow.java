@@ -5,14 +5,14 @@ import javafx.stage.Stage;
 import utilities.Utilities;
 
 public class MainWindow extends Application {
-    
+
     private Stage defaultStage;
-    
+
     @Override
     public void start(Stage stage) {
         this.defaultStage = stage;
         SceneManager.setApplicationStage(this.defaultStage);
-        
+
         this.defaultStage.setTitle("Watch Your Way");
         this.defaultStage.setWidth(Utilities.W);
         this.defaultStage.setHeight(Utilities.H);

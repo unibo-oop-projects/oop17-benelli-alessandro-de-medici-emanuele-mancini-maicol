@@ -20,82 +20,90 @@ import view.animations.CharAnimation;
 import view.animations.FishAnimation;
 import view.animations.OneDirectionAnimation;
 
+/**
+ * 
+ * @author emanu
+ *
+ */
 public class StartMenu {
-    //Magic Numbers
+
     private StackPane root = new StackPane();
-    private SoundManager menuMusic = new SoundManager();
-    private SoundManager buttonMusic = new SoundManager();
     public Scene menuScene = new Scene(root);
 
+    private Button startBtn = new Button("Play!");
+    private Button settingsBtn = new Button("Settings");
+    private Button quitBtn = new Button("Quit");
+    private VBox buttonContainer = new VBox();
+
+    private SoundManager menuMusic = new SoundManager();
+    private SoundManager buttonMusic = new SoundManager();
+
+    private ImageView backgroundStartMenu = new ImageView(new Image("file:res/images/backgroundStartMenu.png"));
+
+    private FishAnimation movingFish = new FishAnimation();
+    private FishAnimation noMovingFish = new FishAnimation();
+    private OneDirectionAnimation movingLeaf = new OneDirectionAnimation("file:res/images/leaf.png");
+    private CharAnimation noMovingChar = new CharAnimation();
+
     public StartMenu() {
-        //Declarations
-        Button startBtn = new Button("Play!");
-        Button settingsBtn = new Button("Settings");
-        Button quitBtn = new Button("Quit");
-        VBox buttonContainer = new VBox();
-        ImageView backgroundStartMenu = new ImageView(new Image("file:res/images/backgroundStartMenu.png"));
-        FishAnimation movingFish = new FishAnimation();
-        FishAnimation noMovingFish = new FishAnimation();
-        OneDirectionAnimation movingLeaf = new OneDirectionAnimation("file:res/images/leaf.png");
-        CharAnimation noMovingChar = new CharAnimation();
-        
-        //Set song
+        // Set song
         Thread thread = new Thread(new Runnable() {
             @Override
-            public void run(){
+            public void run() {
                 menuMusic.startMusic("res/songs/menuMusic.mp3");
             }
         });
         thread.start();
-                       
-        //Set CSS
+
+        // Set CSS
         menuScene.getStylesheets().add(getClass().getResource("styleStartMenu.css").toExternalForm());
         startBtn.setId("startBtn");
         settingsBtn.setId("settingsBtn");
         quitBtn.setId("quitBtn");
-        
-        //Set background dimensions           
+
+        // Set background dimensions
         backgroundStartMenu.fitWidthProperty().bind(root.widthProperty());
         backgroundStartMenu.fitHeightProperty().bind(root.heightProperty());
-        
-        //Set button dimensions
-        startBtn.setPrefWidth(Utilities.W/2);
-        startBtn.setPrefHeight(Utilities.H/6);
-        startBtn.setStyle(String.format("-fx-font-size: %dpx;", (int)(Utilities.H/12)));
-        settingsBtn.setPrefWidth(Utilities.W/4);
-        settingsBtn.setPrefHeight(Utilities.H/12);
-        settingsBtn.setStyle(String.format("-fx-font-size: %dpx;", (int)(Utilities.H/24)));
-        quitBtn.setPrefWidth(Utilities.W/4);
-        quitBtn.setPrefHeight(Utilities.H/12);
-        quitBtn.setStyle(String.format("-fx-font-size: %dpx;", (int)(Utilities.H/24)));        
-                
-        //Insert button
+
+        // Set button dimensions
+        startBtn.setPrefWidth(Utilities.W / 2);
+        startBtn.setPrefHeight(Utilities.H / 6);
+        startBtn.setStyle(String.format("-fx-font-size: %dpx;", (int) (Utilities.H / 12)));
+        settingsBtn.setPrefWidth(Utilities.W / 4);
+        settingsBtn.setPrefHeight(Utilities.H / 12);
+        settingsBtn.setStyle(String.format("-fx-font-size: %dpx;", (int) (Utilities.H / 24)));
+        quitBtn.setPrefWidth(Utilities.W / 4);
+        quitBtn.setPrefHeight(Utilities.H / 12);
+        quitBtn.setStyle(String.format("-fx-font-size: %dpx;", (int) (Utilities.H / 24)));
+
+        // Insert button
         buttonContainer.getChildren().addAll(startBtn, settingsBtn, quitBtn);
-        
-        //Set buttons container settings
+
+        // Set buttons container settings
         buttonContainer.setAlignment(Pos.BOTTOM_CENTER);
-        buttonContainer.setPadding(new Insets(0, 0, Utilities.H/5, 0)); 
-        buttonContainer.setSpacing(Utilities.H/50);
-        
-        //Set button container fade
+        buttonContainer.setPadding(new Insets(0, 0, Utilities.H / 5, 0));
+        buttonContainer.setSpacing(Utilities.H / 50);
+
+        // Set button container fade
         FadeTransition buttonContainerFadeIn = new FadeTransition(Duration.millis(1500), buttonContainer);
         buttonContainerFadeIn.setFromValue(0.0);
         buttonContainerFadeIn.setToValue(1.0);
-        buttonContainerFadeIn.play();  
-        
+        buttonContainerFadeIn.play();
+
         movingLeaf.setOneDirectionImageDimension(84, 84);
-        movingLeaf.setOneDirectionAnimation (- Utilities.W/2 + (Utilities.W/(42) * 4), Utilities.H/3, 215, 40000000);
-        
+        movingLeaf.setOneDirectionAnimation(-Utilities.W / 2 + (Utilities.W / (42) * 4), Utilities.H / 3, 215,
+                40000000);
+
         noMovingFish.setFishImageDimension(42, 42);
-        noMovingFish.setFishAnimationNoMove(Utilities.W/4 + ((Utilities.W/42)*6), Utilities.H/9);
+        noMovingFish.setFishAnimationNoMove(Utilities.W / 4 + ((Utilities.W / 42) * 6), Utilities.H / 9);
 
         movingFish.setFishImageDimension(42, 42);
-        movingFish.setFishAnimationFourDirection(Utilities.H/4, -Utilities.H/6, Utilities.W/3, -Utilities.W/3);
-        
+        movingFish.setFishAnimationFourDirection(Utilities.H / 4, -Utilities.H / 6, Utilities.W / 3, -Utilities.W / 3);
+
         noMovingChar.setCharImageDimension(42, 21);
-        noMovingChar.setCharAnimationNoMove(Utilities.W/2 - Utilities.W/(42), Utilities.H/10);
-        
-        //Add elements in stackpane
+        noMovingChar.setCharAnimationNoMove(Utilities.W / 2 - Utilities.W / (42), Utilities.H / 10);
+
+        // Add elements in stackpane
         root.getChildren().add(backgroundStartMenu);
         noMovingFish.addFishImageToPane(root);
         movingFish.addFishImageToPane(root);
@@ -106,43 +114,46 @@ public class StartMenu {
         // Button events
         // startBtn event
         startBtn.setOnAction(new EventHandler<ActionEvent>() {
-            @Override public void handle(ActionEvent e) {
+            @Override
+            public void handle(ActionEvent e) {
                 menuMusic.stopMusic();
                 SceneManager.sceneSetter(new Tutorial().tutorialScene);
             }
         });
-        
+
         // settingsBtn event
         settingsBtn.setOnAction(new EventHandler<ActionEvent>() {
-            @Override public void handle(ActionEvent e) {
+            @Override
+            public void handle(ActionEvent e) {
                 SceneManager.sceneSetter(new SettingsMenu().settingsScene);
             }
         });
-        
+
         // quitBtn event
         quitBtn.setOnAction(new EventHandler<ActionEvent>() {
-            @Override public void handle(ActionEvent e) {
+            @Override
+            public void handle(ActionEvent e) {
                 Platform.exit();
             }
         });
-        
+
         startBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
             @Override
-              public void handle(MouseEvent e) {
-                    buttonMusic.startEffect("res/songs/buttonSound.mp3");            
-              }
-        });        
+            public void handle(MouseEvent e) {
+                buttonMusic.startEffect("res/songs/buttonSound.mp3");
+            }
+        });
         settingsBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
             @Override
-              public void handle(MouseEvent e) {
-                    buttonMusic.startEffect("res/songs/buttonSound.mp3");            
-              }
-        });        
+            public void handle(MouseEvent e) {
+                buttonMusic.startEffect("res/songs/buttonSound.mp3");
+            }
+        });
         quitBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
             @Override
-              public void handle(MouseEvent e) {
-                    buttonMusic.startEffect("res/songs/buttonSound.mp3");            
-              }
+            public void handle(MouseEvent e) {
+                buttonMusic.startEffect("res/songs/buttonSound.mp3");
+            }
         });
     }
 }

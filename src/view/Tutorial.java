@@ -25,29 +25,29 @@ public class Tutorial {
     Button continueBtn = new Button("Continue");
     VBox buttonContainer = new VBox();
     private SoundManager buttonMusic = new SoundManager();
-    
+
     public Tutorial() {
         // Set CSS
         tutorialScene.getStylesheets().add(getClass().getResource("styleTutorial.css").toExternalForm());
         continueBtn.setId("continueBtn");
-        
-        // Set background dimensions           
+
+        // Set background dimensions
         backgroundImg.fitWidthProperty().bind(root.widthProperty());
         backgroundImg.fitHeightProperty().bind(root.heightProperty());
-        
+
         // Set button dimensions
-        continueBtn.setPrefWidth(Utilities.W/4);
-        continueBtn.setPrefHeight(Utilities.H/28);
-        continueBtn.setStyle(String.format("-fx-font-size: %dpx;", (int)(Utilities.H/28)));
-        
+        continueBtn.setPrefWidth(Utilities.W / 4);
+        continueBtn.setPrefHeight(Utilities.H / 28);
+        continueBtn.setStyle(String.format("-fx-font-size: %dpx;", (int) (Utilities.H / 28)));
+
         // Insert button
         buttonContainer.getChildren().add(continueBtn);
-        
+
         // Set buttons container settings
         buttonContainer.setAlignment(Pos.BOTTOM_RIGHT);
-        buttonContainer.setPadding(new Insets(0, Utilities.H/84, Utilities.H/84, 0));
-        buttonContainer.setSpacing(Utilities.H/50);
-        
+        buttonContainer.setPadding(new Insets(0, Utilities.H / 84, Utilities.H / 84, 0));
+        buttonContainer.setSpacing(Utilities.H / 50);
+
         // Set button container fade
         FadeTransition buttonContainerFadeIn = new FadeTransition(Duration.millis(1500), buttonContainer);
         buttonContainerFadeIn.setFromValue(0.0);
@@ -57,19 +57,20 @@ public class Tutorial {
         // Set Window
         root.getChildren().add(backgroundImg);
         root.getChildren().add(buttonContainer);
-        
+
         // continueBtn event
         continueBtn.setOnAction(new EventHandler<ActionEvent>() {
-            @Override public void handle(ActionEvent e) {
+            @Override
+            public void handle(ActionEvent e) {
                 SceneManager.sceneSetter(new LevelManager().gameScene);
             }
         });
-        
+
         continueBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
             @Override
-              public void handle(MouseEvent e) {
-                    buttonMusic.startEffect("res/songs/buttonSound.mp3");            
-              }
+            public void handle(MouseEvent e) {
+                buttonMusic.startEffect("res/songs/buttonSound.mp3");
+            }
         });
     }
 }

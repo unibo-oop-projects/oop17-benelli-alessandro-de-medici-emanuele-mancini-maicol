@@ -20,7 +20,7 @@ import javafx.util.Duration;
 import utilities.Utilities;
 
 public class SettingsMenu {
-    
+
     private StackPane root = new StackPane();
     Scene settingsScene = new Scene(root);
     private Button returnBtn = new Button("Back to Menu");
@@ -28,63 +28,64 @@ public class SettingsMenu {
     private ImageView backgroundSettingsMenu = new ImageView(new Image("file:res/images/backgroundSettingsMenu.png"));
     Slider volumeSlider = new Slider();
     private SoundManager buttonMusic = new SoundManager();
-    
+
     public SettingsMenu() {
-        //Set CSS
+        // Set CSS
         settingsScene.getStylesheets().add(getClass().getResource("styleSettings.css").toExternalForm());
         returnBtn.setId("returnBtn");
-        
-        //Set background
-        backgroundSettingsMenu.fitWidthProperty().bind(root.widthProperty()); 
+
+        // Set background
+        backgroundSettingsMenu.fitWidthProperty().bind(root.widthProperty());
         backgroundSettingsMenu.fitHeightProperty().bind(root.heightProperty());
-        
-        //Set button
-        returnBtn.setPrefWidth(Utilities.W/3);
-        returnBtn.setPrefHeight(Utilities.H/12);
-        returnBtn.setStyle(String.format("-fx-font-size: %dpx;", (int)(Utilities.H/24)));
-        
+
+        // Set button
+        returnBtn.setPrefWidth(Utilities.W / 3);
+        returnBtn.setPrefHeight(Utilities.H / 12);
+        returnBtn.setStyle(String.format("-fx-font-size: %dpx;", (int) (Utilities.H / 24)));
+
         // ButtonContainer settings
         buttonContainer.getChildren().add(returnBtn);
         buttonContainer.setAlignment(Pos.BOTTOM_CENTER);
-        buttonContainer.setPadding(new Insets(0, 0, Utilities.H/5, 0));
-        buttonContainer.setSpacing(Utilities.H/50);
-        
+        buttonContainer.setPadding(new Insets(0, 0, Utilities.H / 5, 0));
+        buttonContainer.setSpacing(Utilities.H / 50);
+
         // ButtonContainer animation
         FadeTransition buttonContainerFadeIn = new FadeTransition(Duration.millis(1000), buttonContainer);
         buttonContainerFadeIn.setFromValue(0.0);
         buttonContainerFadeIn.setToValue(1.0);
         buttonContainerFadeIn.play();
-        
+
         // Music volume slider
         volumeSlider.setMin(0);
         volumeSlider.setMax(1);
         volumeSlider.setValue(SoundManager.getMusicVolume());
-        volumeSlider.setMaxWidth(Utilities.W/5);
-        volumeSlider.setTranslateY(Utilities.H/37);
-        
+        volumeSlider.setMaxWidth(Utilities.W / 5);
+        volumeSlider.setTranslateY(Utilities.H / 37);
+
         volumeSlider.valueProperty().addListener(new ChangeListener<Number>() {
             public void changed(ObservableValue<? extends Number> ov, Number old_val, Number new_val) {
-                SoundManager.updateMusicVolume((double)new_val);
+                SoundManager.updateMusicVolume((double) new_val);
                 SoundManager.updateEffectVolume(SoundManager.getMusicVolume() + Utilities.EFFECT_VOLUME_DELTA);
             }
         });
-        
+
         root.getChildren().add(backgroundSettingsMenu);
         root.getChildren().add(buttonContainer);
         root.getChildren().add(volumeSlider);
-        
+
         // returnBtn event
         returnBtn.setOnAction(new EventHandler<ActionEvent>() {
-            @Override public void handle(ActionEvent e) {
+            @Override
+            public void handle(ActionEvent e) {
                 SceneManager.sceneSetter(new StartMenu().menuScene);
             }
         });
-        
+
         returnBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
             @Override
-              public void handle(MouseEvent e) {
-                    buttonMusic.startEffect("res/songs/buttonSound.mp3");            
-              }
+            public void handle(MouseEvent e) {
+                buttonMusic.startEffect("res/songs/buttonSound.mp3");
+            }
         });
     }
 }
