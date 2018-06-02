@@ -30,7 +30,7 @@ public class GameStatus {
         Thread thread = new Thread(new Runnable() {
             @Override
             public void run() {
-                gameStatusMusic.startMusic("res/songs/gameOverSound.mp3");
+                gameStatusMusic.startEffect("res/songs/gameOverSound.mp3");
             }
         });
         thread.start();
