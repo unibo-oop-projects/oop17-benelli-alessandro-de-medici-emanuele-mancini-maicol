@@ -1,6 +1,5 @@
 package view;
 
-import controller.LevelManager;
 import javafx.animation.Animation;
 import javafx.geometry.VPos;
 import javafx.scene.image.Image;
@@ -47,7 +46,7 @@ public class PlayerGraphic {
     public static void playerSetup(int column, int row) {
         charFrames.setFitWidth((double) Utilities.W / 21.5);
         charFrames.setFitHeight((double) Utilities.H / 12);
-        LevelManager.myGrid.add(charFrames, column, row);
+        PlayScene.levelGrid.myGrid.add(charFrames, column, row);
         GridPane.setValignment(charFrames, VPos.BOTTOM);
 
         Player.setCharacterX(GridPane.getColumnIndex(PlayerGraphic.charFrames));

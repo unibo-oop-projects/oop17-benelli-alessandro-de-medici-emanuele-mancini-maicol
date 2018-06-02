@@ -11,12 +11,13 @@ public class PlayerInput {
 
     public static void keyPressed(KeyEvent event) {
         KeyCode key = event.getCode();
-
+        
         if (key == KeyCode.W) {
             if (getRepeat() == 0) {
+                
                 setDirection("UP");
                 Player.move();
-                setRepeat(1);
+                setRepeat(1);                
             }
         } else if (key == KeyCode.S) {
             if (getRepeat() == 0) {

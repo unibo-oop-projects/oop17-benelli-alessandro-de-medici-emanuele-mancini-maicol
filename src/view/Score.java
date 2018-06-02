@@ -1,6 +1,5 @@
 package view;
 
-import controller.LevelManager;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.event.ActionEvent;
@@ -40,7 +39,7 @@ public class Score {
                 + " -fx-stroke-width: 2px;"
                 , (int) (Utilities.H / 24)));
         
-        LevelManager.root.getChildren().add(t);
+        PlayScene.root.getChildren().add(t);
         t.setTranslateY(Utilities.H / 21);
         t.setTranslateX(Utilities.W / 42);
     }

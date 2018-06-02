@@ -1,6 +1,5 @@
 package view;
 
-import controller.LevelManager;
 import javafx.geometry.VPos;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -30,8 +29,10 @@ public class LevelOne {
     public static final int mapBoundMaxY = 14;
 
     public static void buildLevel() {
-
-        LevelManager.backgroundLevel = new ImageView(new Image("file:res/levelOne/levelOne.png"));
+        FishAnimation.fishAnimation.stop();
+        FishAnimation.fishTimer.stop();
+        
+        PlayScene.backgroundLevel = new ImageView(new Image("file:res/levelOne/levelOne.png"));
 
         PlayerGraphic.playerSetup(charStartCol, charStartRow);
 
@@ -39,7 +40,7 @@ public class LevelOne {
         obstacle1.setFitHeight((double) Utilities.W / 14.61);
         GridPane.setValignment(obstacle1, VPos.BOTTOM);
 
-        LevelManager.myGrid.add(obstacle1, 10, 13);
+        PlayScene.levelGrid.myGrid.add(obstacle1, 10, 13);
 
         movingShip.setOneDirectionImageDimension(3.5, 3.5);
         movingShip.setOneDirectionAnimation(Utilities.W / 2 - Utilities.W / 7, +Utilities.H / 12, 0, 20000000);
@@ -50,11 +51,11 @@ public class LevelOne {
         movingFish.setFishImageDimension(36, 36);
         movingFish.setFishAnimationFourDirection(Utilities.H / 1.5, Utilities.H / 6, Utilities.W / 4, Utilities.W / 6);
 
-        LevelManager.root.getChildren().add(LevelManager.backgroundLevel);
-        movingShip.addOneDirectionImageToPane(LevelManager.root);
-        movingFish.addFishImageToPane(LevelManager.root);
-        movingWaterFlowers.addOneDirectionImageToPane(LevelManager.root);
+        PlayScene.root.getChildren().add(PlayScene.backgroundLevel);
+        movingShip.addOneDirectionImageToPane(PlayScene.root);
+        movingFish.addFishImageToPane(PlayScene.root);
+        movingWaterFlowers.addOneDirectionImageToPane(PlayScene.root);
         Score.startScore();
-        Score.addScoreToPane(LevelManager.root);
+        Score.addScoreToPane(PlayScene.root);
     }
 }

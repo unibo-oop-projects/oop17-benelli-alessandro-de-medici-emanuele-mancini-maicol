@@ -1,12 +1,5 @@
 package controller;
 
-import javafx.event.EventHandler;
-import javafx.scene.Scene;
-import javafx.scene.image.ImageView;
-import javafx.scene.input.KeyEvent;
-import javafx.scene.layout.AnchorPane;
-import javafx.scene.layout.GridPane;
-import model.LevelGrid;
 import view.LevelOne;
 
 public class LevelManager {
@@ -15,10 +8,7 @@ public class LevelManager {
     private static SoundManager levelMusic = new SoundManager();
     private static String stepSoundPath;
     private static String musicPath;
-    public static final AnchorPane root = new AnchorPane();
-    public static final GridPane myGrid = new GridPane();
-    public Scene gameScene = new Scene(root);
-    public static ImageView backgroundLevel = new ImageView();
+    
     private static int mapBoundMinX;
     private static int mapBoundMaxX;
     private static int mapBoundMinY;
@@ -27,16 +17,22 @@ public class LevelManager {
     private static int charStartRow;
     private static int charFinishRow;
 
-    public LevelManager() {
-        LevelGrid.makeGrid(myGrid, 21, 21);
-        AnchorPane.setLeftAnchor(myGrid, 0.0);
-        AnchorPane.setRightAnchor(myGrid, 0.0);
-        AnchorPane.setTopAnchor(myGrid, 0.0);
-        AnchorPane.setBottomAnchor(myGrid, 0.0);
-        LevelGrid.setGridVisible(myGrid, true);
-
-        buildLevel();
-
+    public static void buildLevel() {
+        if (getLevelNumber() == 1) {
+            LevelOne.buildLevel();
+            mapBoundMaxX = LevelOne.mapBoundMaxX;
+            mapBoundMinX = LevelOne.mapBoundMinX;
+            mapBoundMaxY = LevelOne.mapBoundMaxY;
+            mapBoundMinY = LevelOne.mapBoundMinY;
+            charStartCol = LevelOne.charStartCol;
+            charStartRow = LevelOne.charStartRow;
+            charFinishRow = LevelOne.charFinishRow;
+            musicPath = LevelOne.musicPath;
+            LevelManager.setStepSoundPath(LevelOne.stepSoundPath);
+        }
+    }
+    
+    public static void setMusic() {
         // Background music
         Thread thread = new Thread(new Runnable() {
             @Override
@@ -45,44 +41,6 @@ public class LevelManager {
             }
         });
         thread.start();
-
-        backgroundLevel.fitWidthProperty().bind(root.widthProperty());
-        backgroundLevel.fitHeightProperty().bind(root.heightProperty());
-        backgroundLevel.preserveRatioProperty();
-
-        root.getChildren().add(LevelManager.myGrid);
-
-        // Input
-        gameScene.setOnKeyPressed(new EventHandler<KeyEvent>() {
-            @Override
-            public void handle(KeyEvent event) {
-                LevelManager.getLevelStepSound().stopEffect();
-                PlayerInput.keyPressed(event);
-                LevelManager.getLevelStepSound().startEffect(stepSoundPath);
-            }
-        });
-
-        gameScene.setOnKeyReleased(new EventHandler<KeyEvent>() {
-            @Override
-            public void handle(KeyEvent event) {
-                PlayerInput.keyReleased(event);
-            }
-        });
-    }
-
-    private void buildLevel() {
-        if (getLevelNumber() == 1) {
-            LevelOne.buildLevel();
-            LevelManager.mapBoundMaxX = LevelOne.mapBoundMaxX;
-            LevelManager.mapBoundMinX = LevelOne.mapBoundMinX;
-            LevelManager.mapBoundMaxY = LevelOne.mapBoundMaxY;
-            LevelManager.mapBoundMinY = LevelOne.mapBoundMinY;
-            LevelManager.charStartCol = LevelOne.charStartCol;
-            LevelManager.charStartRow = LevelOne.charStartRow;
-            LevelManager.charFinishRow = LevelOne.charFinishRow;
-            LevelManager.musicPath = LevelOne.musicPath;
-            LevelManager.stepSoundPath = LevelOne.stepSoundPath;
-        }
     }
 
     public static int getLevelNumber() {
@@ -123,5 +81,13 @@ public class LevelManager {
 
     public static SoundManager getLevelStepSound() {
         return LevelManager.levelStepSound;
+    }
+
+    public static String getStepSoundPath() {
+        return stepSoundPath;
+    }
+
+    public static void setStepSoundPath(String stepSoundPath) {
+        LevelManager.stepSoundPath = stepSoundPath;
     }
 }

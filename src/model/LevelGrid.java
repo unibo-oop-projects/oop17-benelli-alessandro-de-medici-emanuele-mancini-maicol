@@ -7,24 +7,23 @@ import javafx.scene.layout.RowConstraints;
 
 public class LevelGrid {
     
-    public LevelGrid() {
-        
-    }
+    public GridPane myGrid = new GridPane();
     
-    public static void makeGrid(GridPane myGrid, int numRow, int numCol) {        
+    public LevelGrid(GridPane myGrid, int numRow, int numCol) {
+        this.myGrid = myGrid;
+        
         for (int i = 0; i < numRow; i++) {
             RowConstraints row = new RowConstraints();
             row.setPercentHeight((double) 100/numRow);
-            myGrid.getRowConstraints().add(row);
+            this.myGrid.getRowConstraints().add(row);
         }
         
         for (int i = 0; i < numCol; i++) { 
             ColumnConstraints column = new ColumnConstraints();
             column.setPercentWidth((double) 100/numCol);
-            myGrid.getColumnConstraints().add(column);
+            this.myGrid.getColumnConstraints().add(column);
         }
     }
-    
     public static int getRowIndex(Node child) {
         return GridPane.getRowIndex(child);
     }

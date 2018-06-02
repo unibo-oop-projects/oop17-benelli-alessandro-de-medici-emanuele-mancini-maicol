@@ -17,6 +17,8 @@ public class FishAnimation {
     private double fishX;
     private double fishY;
     private ImageView fishImage = new ImageView(new Image("file:res/fishAnimationFrame/fish_tiny.png"));
+    public static AnimationTimer fishTimer;
+    public static Animation fishAnimation;
 
     public void setFishImageDimension(int WTile, int HTile) {
         fishImage.setFitWidth(Utilities.W / WTile);
@@ -28,12 +30,12 @@ public class FishAnimation {
         this.fishX = WestLimit;
         this.fishY = NorthLimit;
 
-        Animation fishAnimation = new SpriteAnimation(fishImage, Duration.millis(1), 0, 8, 8, 0, 0, 26, 28);
+        fishAnimation = new SpriteAnimation(fishImage, Duration.millis(1), 0, 8, 8, 0, 0, 26, 28);
         fishAnimation.play();
         fishAnimation = new SpriteAnimation(fishImage, Duration.millis(1500), Animation.INDEFINITE, 8, 8, 0, 0, 26, 28);
         fishAnimation.play();
 
-        AnimationTimer fishTimer = new AnimationTimer() {
+        fishTimer = new AnimationTimer() {
             @Override
             public void handle(long now) {
 
