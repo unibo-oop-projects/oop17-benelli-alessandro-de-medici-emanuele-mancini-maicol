@@ -1,10 +1,10 @@
 package controller;
 
-import view.GameStatus;
+import view.GameOver;
 import view.SceneManager;
 import view.Score;
 
-public class GameManager {
+public class GameStatus {
     
     private static SoundManager soundMan = new SoundManager();
 
@@ -16,12 +16,12 @@ public class GameManager {
         Score.stopTimer();
         Score.resetTimer(); // Prima di resettare, passare il valore a GameStatus
         soundMan.stopMusic();
-        SceneManager.sceneSetter(new GameStatus().gameStatusScene);
+        SceneManager.sceneSetter(new GameOver().gameStatusScene);
     }
 
     public static void levelSuccess() {
         System.out.println("Level completed!");
-        Score.stopTimer(); // Da far ripartire nei prossimi livelli
+        Score.stopTimer(); // Da far ripartire nei livelli successivi
         LevelManager.setLevelNumber(LevelManager.getLevelNumber() + 1);
     }
     

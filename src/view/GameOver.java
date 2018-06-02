@@ -16,7 +16,7 @@ import javafx.scene.layout.VBox;
 import javafx.util.Duration;
 import utilities.Utilities;
 
-public class GameStatus {
+public class GameOver {
     private StackPane root = new StackPane();
     public Scene gameStatusScene = new Scene(root);
     private ImageView backgroundImg = new ImageView(new Image("file:res/images/gameOver.png"));
@@ -25,7 +25,7 @@ public class GameStatus {
     private SoundManager gameStatusMusic = new SoundManager();
     private SoundManager buttonMusic = new SoundManager();
 
-    public GameStatus() {
+    public GameOver() {
         // Background music
         Thread thread = new Thread(new Runnable() {
             @Override

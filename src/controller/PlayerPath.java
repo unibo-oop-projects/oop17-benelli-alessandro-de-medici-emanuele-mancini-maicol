@@ -3,7 +3,7 @@ package controller;
 import java.awt.Point;
 import java.util.ArrayList;
 import java.util.List;
-import model.Player;
+import model.player.Player;
 
 public class PlayerPath {
 
@@ -16,7 +16,7 @@ public class PlayerPath {
     public static void checkPath() {
         for (int i = 0; i < (playerPositions.size() - 1); i++) {
             if (playerPositions.get(i).equals(Player.getPlayerPosition())) {
-                GameManager.gameOver();
+                GameStatus.gameOver();
             }
         }
     }

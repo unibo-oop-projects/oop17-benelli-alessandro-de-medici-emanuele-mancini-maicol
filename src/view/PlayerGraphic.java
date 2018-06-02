@@ -6,7 +6,7 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import javafx.util.Duration;
-import model.Player;
+import model.player.Player;
 import utilities.Utilities;
 import view.animations.SpriteAnimation;
 

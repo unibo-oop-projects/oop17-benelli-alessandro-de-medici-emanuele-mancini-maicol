@@ -2,7 +2,7 @@ package controller;
 
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
-import model.Player;
+import model.player.Player;
 
 public class PlayerInput {
 
