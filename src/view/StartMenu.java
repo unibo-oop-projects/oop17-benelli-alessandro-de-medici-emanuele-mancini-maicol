@@ -1,5 +1,6 @@
 package view;
 
+import controller.ControllerImpl;
 import controller.SoundManager;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -14,7 +15,6 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.util.Duration;
 import javafx.animation.FadeTransition;
-import javafx.application.Platform;
 import utilities.Utilities;
 import view.animations.CharAnimation;
 import view.animations.FishAnimation;
@@ -29,6 +29,8 @@ public class StartMenu {
 
     private StackPane root = new StackPane();
     public Scene menuScene = new Scene(root);
+    
+    private static ControllerImpl controller;
 
     private Button startBtn = new Button("Play!");
     private Button settingsBtn = new Button("Settings");
@@ -133,7 +135,7 @@ public class StartMenu {
         quitBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent e) {
-                Platform.exit();
+                controller.quit();
             }
         });
 
