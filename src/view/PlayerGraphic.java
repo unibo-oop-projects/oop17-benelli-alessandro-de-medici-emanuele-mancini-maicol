@@ -1,6 +1,5 @@
 package view;
 
-import controller.LevelManager;
 import javafx.animation.Animation;
 import javafx.geometry.VPos;
 import javafx.scene.image.Image;

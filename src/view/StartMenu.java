@@ -30,7 +30,7 @@ public class StartMenu {
     private StackPane root = new StackPane();
     public Scene menuScene = new Scene(root);
     
-    private static ControllerImpl controller;
+    private static ControllerImpl controller = new ControllerImpl();
 
     private Button startBtn = new Button("Play!");
     private Button settingsBtn = new Button("Settings");
