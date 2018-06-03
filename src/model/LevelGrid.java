@@ -1,4 +1,4 @@
-package model;
+/*package model;
 
 import javafx.scene.Node;
 import javafx.scene.layout.ColumnConstraints;
@@ -36,13 +36,13 @@ public class LevelGrid {
         myGrid.setGridLinesVisible(bool);
     }
     
-    /*public void setObstacles(GridPane myGrid, int row, int col) {
+    public void setObstacles(GridPane myGrid, int row, int col) {
         
-    }*/
+    }
     
     public void setStart(GridPane myGrid, Node start, int numCol) {
         int startTile = numCol/2 + numCol%2;
         GridPane.setColumnIndex(start, startTile);        
     }
-}
+}*/
 

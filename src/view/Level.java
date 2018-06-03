@@ -1,0 +1,171 @@
+package view;
+
+import controller.SoundManager;
+import javafx.scene.Scene;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.ColumnConstraints;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.RowConstraints;
+
+public class Level {
+    AnchorPane root;
+    public static GridPane grid;
+    Scene gameScene;
+    ImageView background;
+    String stepSoundPath;
+    SoundManager levelMusic = new SoundManager();
+    SoundManager levelStepSound = new SoundManager();
+    String musicPath;
+    int mapBoundMinX;
+    int mapBoundMaxX;
+    int mapBoundMinY;
+    int mapBoundMaxY;
+    int charStartCol;
+    int charStartRow;
+    int charFinishCol;
+    int charFinishRow;
+    
+    
+    public void setGame() {
+        this.root = new AnchorPane();
+        this.gameScene = new Scene(this.root);
+        this.grid = new GridPane();
+        setGrid(21, 21);
+        setGridVisible(true);
+        
+        AnchorPane.setLeftAnchor(grid, 0.0);
+        AnchorPane.setRightAnchor(grid, 0.0);
+        AnchorPane.setTopAnchor(grid, 0.0);
+        AnchorPane.setBottomAnchor(grid, 0.0);
+    }
+
+    public void setRoot() {
+        this.root = new AnchorPane();
+        
+        AnchorPane.setLeftAnchor(grid, 0.0);
+        AnchorPane.setRightAnchor(grid, 0.0);
+        AnchorPane.setTopAnchor(grid, 0.0);
+        AnchorPane.setBottomAnchor(grid, 0.0);
+    }
+
+    public AnchorPane getRoot() {
+        return this.root;
+    }
+
+    public void setGameScene() {
+        this.gameScene = new Scene(this.root);
+    }
+
+    public Scene getGameScene() {
+        return this.gameScene;
+    }
+
+    public void setGrid(int numRow, int numCol) {
+        for (int i = 0; i < numRow; i++) {
+            RowConstraints row = new RowConstraints();
+            row.setPercentHeight((double) 100 / numRow);
+            this.grid.getRowConstraints().add(row);
+        }
+
+        for (int i = 0; i < numCol; i++) {
+            ColumnConstraints column = new ColumnConstraints();
+            column.setPercentWidth((double) 100 / numCol);
+            this.grid.getColumnConstraints().add(column);
+        }
+    }
+
+    public void setGridVisible(boolean bool) {
+        this.grid.setGridLinesVisible(bool);
+    }
+
+    public static GridPane getGrid() {
+        return grid;
+    }
+
+    public void setBackground(String backgroundPath) {
+        this.background = new ImageView(new Image(backgroundPath));
+
+        this.background.fitWidthProperty().bind(this.root.widthProperty());
+        this.background.fitHeightProperty().bind(this.root.heightProperty());
+        this.background.preserveRatioProperty();
+    }
+    
+    public void setMapBounds(int mapBoundMinX, int mapBoundMaxX, int mapBoundMinY, int mapBoundMaxY) {
+        this.mapBoundMinX = mapBoundMinX;
+        this.mapBoundMaxX = mapBoundMaxX;
+        this.mapBoundMinY = mapBoundMinY;
+        this.mapBoundMaxY = mapBoundMaxY;
+    }
+    
+    public void setCharStartFinish(int charStartCol, int charStartRow, int charFinishCol, int charFinishRow) {
+        this.charStartCol = charStartCol;
+        this.charStartRow = charStartRow;
+        this.charFinishCol = charFinishCol;
+        this.charFinishRow = charFinishRow;
+    }
+
+    public int getMapBoundMaxX() {
+        return this.mapBoundMaxX;
+    }
+
+    public int getMapBoundMinX() {
+        return this.mapBoundMinX;
+    }
+
+    public int getMapBoundMaxY() {
+        return this.mapBoundMaxY;
+    }
+
+    public int getMapBoundMinY() {
+        return this.mapBoundMinY;
+    }
+
+    public int getCharStartCol() {
+        return this.charStartCol;
+    }
+
+    public int getCharStartRow() {
+        return this.charStartRow;
+    }
+    
+    public int getCharFinishCol() {
+        return this.charFinishCol;
+    }
+
+    public int getCharFinishRow() {
+        return this.charFinishRow;
+    }
+
+    public void setStepSoundPath(String stepSoundPath) {
+        this.stepSoundPath = stepSoundPath;
+    }
+
+    public String getStepSoundPath() {
+        return this.stepSoundPath;
+    }
+    
+    public SoundManager getLevelStepSound() {
+        return this.levelStepSound;
+    }
+
+    public void setMusicPath(String musicPath) {
+        this.musicPath = musicPath;
+    }
+
+    public String getMusicPath() {
+        return this.musicPath;
+    }
+
+    public void playMusic() {
+        // Background music
+        Thread thread = new Thread(new Runnable() {
+            @Override
+            public void run() {
+                levelMusic.startMusic(getMusicPath());
+            }
+        });
+        thread.start();
+    }
+}

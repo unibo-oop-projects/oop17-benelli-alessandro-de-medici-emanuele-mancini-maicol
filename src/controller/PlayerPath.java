@@ -4,6 +4,8 @@ import java.awt.Point;
 import java.util.ArrayList;
 import java.util.List;
 import model.player.Player;
+import view.Level;
+import view.MainWindow;
 
 public class PlayerPath {
 
@@ -22,13 +24,13 @@ public class PlayerPath {
     }
 
     public static boolean checkBound(int x, int y) {
-        if ((Player.getCharacterX() + x < LevelManager.getMapBoundMinX()
-                || Player.getCharacterX() + x > LevelManager.getMapBoundMaxX()
-                || Player.getCharacterY() + y < LevelManager.getMapBoundMinY()
-                || Player.getCharacterY() + y > LevelManager.getMapBoundMaxY())
-                && !(Player.getCharacterX() + x == LevelManager.getCharStartCol()
-                && Player.getCharacterY() + y <= LevelManager.getCharStartRow()
-                && Player.getCharacterY() + y > LevelManager.getCharFinishRow())) {
+        if ((Player.getCharacterX() + x < LevelManager.chooseLevel().getMapBoundMinX()
+                || Player.getCharacterX() + x > LevelManager.chooseLevel().getMapBoundMaxX()
+                || Player.getCharacterY() + y < LevelManager.chooseLevel().getMapBoundMinY()
+                || Player.getCharacterY() + y > LevelManager.chooseLevel().getMapBoundMaxY())
+                && !(Player.getCharacterX() + x == LevelManager.chooseLevel().getCharStartCol()
+                && Player.getCharacterY() + y <= LevelManager.chooseLevel().getCharStartRow()
+                && Player.getCharacterY() + y > LevelManager.chooseLevel().getCharFinishRow())) {
             return true;
         }
         return false;

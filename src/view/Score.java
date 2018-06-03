@@ -39,7 +39,7 @@ public class Score {
                 + " -fx-stroke-width: 2px;"
                 , (int) (Utilities.H / 24)));
         
-        PlayScene.root.getChildren().add(t);
+        root.getChildren().add(t);
         t.setTranslateY(Utilities.H / 21);
         t.setTranslateX(Utilities.W / 42);
     }

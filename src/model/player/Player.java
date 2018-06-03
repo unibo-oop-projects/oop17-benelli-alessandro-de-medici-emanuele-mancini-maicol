@@ -5,8 +5,9 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import view.LevelOne;
-import view.PlayScene;
+import view.MainWindow;
 import view.PlayerGraphic;
+import controller.LevelManager;
 import controller.PlayerInput;
 import controller.PlayerPath;
 import utilities.Utilities;
@@ -53,11 +54,11 @@ public class Player {
             System.out.println("Out of bound");
         } else {
             PlayerPath.savePath();
-            PlayScene.levelGrid.myGrid.getChildren().remove(PlayerGraphic.charFrames);
-            PlayScene.levelGrid.myGrid.add(new ImageView(new Image("file:res/images/touchTile.png", Utilities.W/22, Utilities.H/22, false, false )), getCharacterX(), getCharacterY());
+            LevelManager.chooseLevel().grid.getChildren().remove(PlayerGraphic.charFrames);
+            LevelManager.chooseLevel().grid.add(new ImageView(new Image("file:res/images/touchTile.png", Utilities.W/22, Utilities.H/22, false, false )), getCharacterX(), getCharacterY());
             setCharacterX(getCharacterX() + x);
             setCharacterY(getCharacterY() + y);
-            PlayScene.levelGrid.myGrid.add(PlayerGraphic.charFrames, getCharacterX(), getCharacterY());
+            LevelManager.chooseLevel().grid.add(PlayerGraphic.charFrames, getCharacterX(), getCharacterY());
             fixLayer();
             PlayerPath.checkPath();
         }
@@ -73,8 +74,8 @@ public class Player {
                 && getCharacterY().equals(GridPane.getRowIndex(LevelOne.obstacle1) - Utilities.PLAYER_MOVEMENT_DELTA)) 
            || (getCharacterX().equals(GridPane.getColumnIndex(LevelOne.obstacle1) + Utilities.PLAYER_MOVEMENT_DELTA)
                 && getCharacterY().equals(GridPane.getRowIndex(LevelOne.obstacle1) - Utilities.PLAYER_MOVEMENT_DELTA))) {
-                    PlayScene.levelGrid.myGrid.getChildren().remove(LevelOne.obstacle1);
-                    PlayScene.levelGrid.myGrid.add(LevelOne.obstacle1, GridPane.getColumnIndex(LevelOne.obstacle1), GridPane.getRowIndex(LevelOne.obstacle1));
+                    LevelManager.chooseLevel().grid.getChildren().remove(LevelOne.obstacle1);
+                    LevelManager.chooseLevel().grid.add(LevelOne.obstacle1, GridPane.getColumnIndex(LevelOne.obstacle1), GridPane.getRowIndex(LevelOne.obstacle1));
         }
     }
     

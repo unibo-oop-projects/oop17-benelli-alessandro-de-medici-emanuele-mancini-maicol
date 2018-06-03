@@ -1,5 +1,6 @@
 package view;
 
+import controller.LevelManager;
 import controller.SoundManager;
 import javafx.animation.FadeTransition;
 import javafx.event.ActionEvent;
@@ -20,7 +21,7 @@ public class GameOver {
     private StackPane root = new StackPane();
     public Scene gameStatusScene = new Scene(root);
     private ImageView backgroundImg = new ImageView(new Image("file:res/images/gameOver.png"));
-    Button continueBtn = new Button("Continue");
+    Button continueBtn = new Button("Restart");
     VBox buttonContainer = new VBox();
     private SoundManager gameStatusMusic = new SoundManager();
     private SoundManager buttonMusic = new SoundManager();
@@ -70,7 +71,8 @@ public class GameOver {
         continueBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent e) {
-                SceneManager.sceneSetter(new PlayScene().gameScene);
+                LevelManager.resetLevels();
+                SceneManager.sceneSetter(LevelManager.chooseLevel().getGameScene());
             }
         });
 

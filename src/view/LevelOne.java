@@ -1,38 +1,41 @@
 package view;
 
+import controller.PlayerInput;
+import javafx.event.EventHandler;
 import javafx.geometry.VPos;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.GridPane;
 import utilities.Utilities;
+import view.animations.CharAnimation;
 import view.animations.FishAnimation;
 import view.animations.OneDirectionAnimation;
 
-public class LevelOne {
-    public static String musicPath = "res/songs/levelOneMusic.mp3";
-    public static String stepSoundPath = "res/songs/stepSound.wav";
-    private static OneDirectionAnimation movingShip = new OneDirectionAnimation("file:res/images/ship.png");
-    private static FishAnimation movingFish = new FishAnimation();
-    private static OneDirectionAnimation movingWaterFlowers = new OneDirectionAnimation(
+public class LevelOne extends Level {
+    private OneDirectionAnimation movingShip = new OneDirectionAnimation("file:res/images/ship.png");
+    private FishAnimation movingFish = new FishAnimation();
+    private OneDirectionAnimation movingWaterFlowers = new OneDirectionAnimation(
             "file:res/images/waterFlowers.png");
 
     public static final ImageView obstacle1 = new ImageView(new Image("file:res/obstacles/obstacleBarrel.png"));
 
-    public static final int charStartCol = 10;
-    public static final int charStartRow = 16;
-
-    public static final int charFinishRow = 7;
-
-    public static final int mapBoundMinX = 8;
-    public static final int mapBoundMaxX = 12;
-    public static final int mapBoundMinY = 10;
-    public static final int mapBoundMaxY = 14;
-
-    public static void buildLevel() {
+    public LevelOne() {
+        System.out.println("test");
+        setStepSoundPath("res/songs/stepSound.wav");
+        setMusicPath("res/songs/levelOneMusic.mp3");
+        playMusic();
+        
         FishAnimation.fishAnimation.stop();
         FishAnimation.fishTimer.stop();
+        CharAnimation.charAnimation.stop();
         
-        PlayScene.backgroundLevel = new ImageView(new Image("file:res/levelOne/levelOne.png"));
+        setGame();
+        
+        setMapBounds(8, 12, 10, 14);
+        setCharStartFinish(10, 16, 10, 7);
+        
+        setBackground("file:res/levelOne/levelOne.png");
 
         PlayerGraphic.playerSetup(charStartCol, charStartRow);
 
@@ -40,7 +43,7 @@ public class LevelOne {
         obstacle1.setFitHeight((double) Utilities.W / 14.61);
         GridPane.setValignment(obstacle1, VPos.BOTTOM);
 
-        PlayScene.levelGrid.myGrid.add(obstacle1, 10, 13);
+        grid.add(obstacle1, 10, 13);
 
         movingShip.setOneDirectionImageDimension(3.5, 3.5);
         movingShip.setOneDirectionAnimation(Utilities.W / 2 - Utilities.W / 7, +Utilities.H / 12, 0, 20000000);
@@ -51,11 +54,30 @@ public class LevelOne {
         movingFish.setFishImageDimension(36, 36);
         movingFish.setFishAnimationFourDirection(Utilities.H / 1.5, Utilities.H / 6, Utilities.W / 4, Utilities.W / 6);
 
-        PlayScene.root.getChildren().add(PlayScene.backgroundLevel);
-        movingShip.addOneDirectionImageToPane(PlayScene.root);
-        movingFish.addFishImageToPane(PlayScene.root);
-        movingWaterFlowers.addOneDirectionImageToPane(PlayScene.root);
+        root.getChildren().add(background);
+        movingShip.addOneDirectionImageToPane(root);
+        movingFish.addFishImageToPane(root);
+        movingWaterFlowers.addOneDirectionImageToPane(root);
         Score.startScore();
-        Score.addScoreToPane(PlayScene.root);
+        Score.addScoreToPane(root);
+        root.getChildren().add(grid);
+        
+     // Input
+        gameScene.setOnKeyPressed(new EventHandler<KeyEvent>() {
+            @Override
+            public void handle(KeyEvent event) {
+                getLevelStepSound().stopEffect();
+                PlayerInput.keyPressed(event);
+                getLevelStepSound().startEffect(getStepSoundPath());
+            }
+        });
+
+        gameScene.setOnKeyReleased(new EventHandler<KeyEvent>() {
+            @Override
+            public void handle(KeyEvent event) {
+                PlayerInput.keyReleased(event);
+            }
+        });
+
     }
 }

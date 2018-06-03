@@ -1,5 +1,6 @@
 package view;
 
+import controller.LevelManager;
 import controller.SoundManager;
 import javafx.animation.FadeTransition;
 import javafx.event.ActionEvent;
@@ -26,6 +27,7 @@ public class Tutorial {
     private SoundManager buttonMusic = new SoundManager();
 
     public Tutorial() {
+        
         // Set CSS
         tutorialScene.getStylesheets().add(getClass().getResource("styleTutorial.css").toExternalForm());
         continueBtn.setId("continueBtn");
@@ -61,7 +63,7 @@ public class Tutorial {
         continueBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent e) {
-                SceneManager.sceneSetter(new PlayScene().gameScene);
+                SceneManager.sceneSetter(LevelManager.chooseLevel().getGameScene());
             }
         });
 

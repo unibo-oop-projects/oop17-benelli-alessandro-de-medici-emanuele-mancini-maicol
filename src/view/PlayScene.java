@@ -1,4 +1,4 @@
-package view;
+/*package view;
 
 import controller.LevelManager;
 import controller.PlayerInput;
@@ -57,3 +57,4 @@ public class PlayScene {
         });
     }
 }
+*/
