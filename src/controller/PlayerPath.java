@@ -4,7 +4,7 @@ import java.awt.Point;
 import java.util.ArrayList;
 import java.util.List;
 import model.player.Player;
-import view.Level;
+import model.level.Level;
 import view.MainWindow;
 
 public class PlayerPath {

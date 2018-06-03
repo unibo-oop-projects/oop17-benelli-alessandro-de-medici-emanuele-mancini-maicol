@@ -1,4 +1,4 @@
-package view;
+package model.level;
 
 import controller.SoundManager;
 import javafx.scene.Scene;
@@ -10,22 +10,22 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.RowConstraints;
 
 public class Level {
-    AnchorPane root;
+    protected AnchorPane root;
     public static GridPane grid;
-    Scene gameScene;
-    ImageView background;
-    String stepSoundPath;
-    SoundManager levelMusic = new SoundManager();
-    SoundManager levelStepSound = new SoundManager();
-    String musicPath;
-    int mapBoundMinX;
-    int mapBoundMaxX;
-    int mapBoundMinY;
-    int mapBoundMaxY;
-    int charStartCol;
-    int charStartRow;
-    int charFinishCol;
-    int charFinishRow;
+    protected Scene gameScene;
+    protected ImageView background;
+    protected String stepSoundPath;
+    protected SoundManager levelMusic = new SoundManager();
+    protected SoundManager levelStepSound = new SoundManager();
+    protected String musicPath;
+    protected int mapBoundMinX;
+    protected int mapBoundMaxX;
+    protected int mapBoundMinY;
+    protected int mapBoundMaxY;
+    protected int charStartCol;
+    protected int charStartRow;
+    protected int charFinishCol;
+    protected int charFinishRow;
     
     
     public void setGame() {
