@@ -1,9 +1,12 @@
 package model.level;
 
+import controller.PlayerInput;
 import controller.SoundManager;
+import javafx.event.EventHandler;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
@@ -167,5 +170,23 @@ public class Level {
             }
         });
         thread.start();
+    }
+    
+    protected void inputEvent() {
+        gameScene.setOnKeyPressed(new EventHandler<KeyEvent>() {
+            @Override
+            public void handle(KeyEvent event) {
+                getLevelStepSound().stopEffect();
+                PlayerInput.keyPressed(event);
+                getLevelStepSound().startEffect(getStepSoundPath());
+            }
+        });
+
+        gameScene.setOnKeyReleased(new EventHandler<KeyEvent>() {
+            @Override
+            public void handle(KeyEvent event) {
+                PlayerInput.keyReleased(event);
+            }
+        });
     }
 }

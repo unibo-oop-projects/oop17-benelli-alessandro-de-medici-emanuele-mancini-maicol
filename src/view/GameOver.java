@@ -19,7 +19,7 @@ import utilities.Utilities;
 
 public class GameOver {
     private StackPane root = new StackPane();
-    public Scene gameStatusScene = new Scene(root);
+    public Scene gameOverScene = new Scene(root);
     private ImageView backgroundImg = new ImageView(new Image("file:res/images/gameOver.png"));
     Button continueBtn = new Button("Restart");
     VBox buttonContainer = new VBox();
@@ -37,7 +37,7 @@ public class GameOver {
         thread.start();
         
         // Set CSS
-        gameStatusScene.getStylesheets().add(getClass().getResource("styleGameStatus.css").toExternalForm());
+        gameOverScene.getStylesheets().add(getClass().getResource("styleGameStatus.css").toExternalForm());
         continueBtn.setId("continueBtn");
 
         // Set background dimensions

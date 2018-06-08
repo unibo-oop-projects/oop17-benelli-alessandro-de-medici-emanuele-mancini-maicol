@@ -16,7 +16,7 @@ public class GameStatus {
         Score.stopTimer();
         Score.resetTimer(); // Prima di resettare, passare il valore a GameStatus
         soundMan.stopMusic();
-        SceneManager.sceneSetter(new GameOver().gameStatusScene);
+        SceneManager.sceneSetter(new GameOver().gameOverScene);
     }
 
     public static void levelSuccess() {

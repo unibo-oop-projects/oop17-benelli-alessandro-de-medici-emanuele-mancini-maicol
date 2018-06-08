@@ -1,11 +1,8 @@
 package view;
 
-import controller.PlayerInput;
-import javafx.event.EventHandler;
 import javafx.geometry.VPos;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.GridPane;
 import model.level.Level;
 import utilities.Utilities;
@@ -22,7 +19,6 @@ public class LevelOne extends Level {
     public static final ImageView obstacle1 = new ImageView(new Image("file:res/obstacles/obstacleBarrel.png"));
 
     public LevelOne() {
-        System.out.println("test");
         setStepSoundPath("res/songs/stepSound.wav");
         setMusicPath("res/songs/levelOneMusic.mp3");
         playMusic();
@@ -63,22 +59,6 @@ public class LevelOne extends Level {
         Score.addScoreToPane(root);
         root.getChildren().add(grid);
         
-     // Input
-        gameScene.setOnKeyPressed(new EventHandler<KeyEvent>() {
-            @Override
-            public void handle(KeyEvent event) {
-                getLevelStepSound().stopEffect();
-                PlayerInput.keyPressed(event);
-                getLevelStepSound().startEffect(getStepSoundPath());
-            }
-        });
-
-        gameScene.setOnKeyReleased(new EventHandler<KeyEvent>() {
-            @Override
-            public void handle(KeyEvent event) {
-                PlayerInput.keyReleased(event);
-            }
-        });
-
+        inputEvent();
     }
 }
