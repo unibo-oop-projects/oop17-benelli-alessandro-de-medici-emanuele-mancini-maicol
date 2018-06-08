@@ -20,12 +20,23 @@ public class FishAnimation {
     public static AnimationTimer fishTimer;
     public static Animation fishAnimation;
 
-    public void setFishImageDimension(int WTile, int HTile) {
+    public FishAnimation(int WTile, int HTile, double SouthLimit, double NorthLimit, double EastLimit,
+            double WestLimit) {
+        setFishImageDimension(WTile, HTile);
+        setFishAnimationFourDirection(SouthLimit, NorthLimit, EastLimit, WestLimit);
+    }
+
+    public FishAnimation(int WTile, int HTile, double translateX, double tranlasteY) {
+        setFishImageDimension(WTile, HTile);
+        setFishAnimationNoMove(translateX, tranlasteY);
+    }
+
+    private void setFishImageDimension(int WTile, int HTile) {
         fishImage.setFitWidth(Utilities.W / WTile);
         fishImage.setFitHeight(Utilities.H / HTile);
     }
 
-    public void setFishAnimationFourDirection(double SouthLimit, double NorthLimit, double EastLimit,
+    private void setFishAnimationFourDirection(double SouthLimit, double NorthLimit, double EastLimit,
             double WestLimit) {
         this.fishX = WestLimit;
         this.fishY = NorthLimit;
@@ -78,7 +89,7 @@ public class FishAnimation {
         fishTimer.start();
     }
 
-    public void setFishAnimationNoMove(double translateX, double tranlasteY) {
+    private void setFishAnimationNoMove(double translateX, double tranlasteY) {
         Animation fishStaticAnimation = new SpriteAnimation(fishImage, Duration.millis(1), 0, 8, 8, 0, 0, 26, 26);
         fishStaticAnimation.play();
         fishStaticAnimation = new SpriteAnimation(fishImage, Duration.millis(1500), Animation.INDEFINITE, 8, 8, 0, 0,

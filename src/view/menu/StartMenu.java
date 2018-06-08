@@ -1,6 +1,7 @@
-package view;
+package view.menu;
 
 import controller.ControllerImpl;
+import controller.SceneManager;
 import controller.SoundManager;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -19,6 +20,7 @@ import utilities.Utilities;
 import view.animations.CharAnimation;
 import view.animations.FishAnimation;
 import view.animations.OneDirectionAnimation;
+import view.generic.Tutorial;
 
 /**
  * 
@@ -29,7 +31,7 @@ public class StartMenu {
 
     private StackPane root = new StackPane();
     public Scene menuScene = new Scene(root);
-    
+
     private static ControllerImpl controller = new ControllerImpl();
 
     private Button startBtn = new Button("Play!");
@@ -42,10 +44,15 @@ public class StartMenu {
 
     private ImageView backgroundStartMenu = new ImageView(new Image("file:res/images/backgroundStartMenu.png"));
 
-    private FishAnimation movingFish = new FishAnimation();
-    private FishAnimation noMovingFish = new FishAnimation();
-    private OneDirectionAnimation movingLeaf = new OneDirectionAnimation("file:res/images/leaf.png");
-    private CharAnimation noMovingChar = new CharAnimation();
+    private FishAnimation movingFish = new FishAnimation(42, 42, Utilities.H / 4, -Utilities.H / 6, Utilities.W / 3,
+            -Utilities.W / 3);
+    private FishAnimation noMovingFish = new FishAnimation(42, 42, Utilities.W / 4 + ((Utilities.W / 42) * 6),
+            Utilities.H / 9);
+
+    private OneDirectionAnimation movingLeaf = new OneDirectionAnimation("file:res/images/leaf.png", 84, 84,
+            -Utilities.W / 2 + (Utilities.W / (42) * 4), Utilities.H / 3, 215, 40000000);
+    private CharAnimation noMovingChar = new CharAnimation(42, 21, Utilities.W / 2 - Utilities.W / (42),
+            Utilities.H / 10);
 
     public StartMenu() {
         // Set song
@@ -91,19 +98,6 @@ public class StartMenu {
         buttonContainerFadeIn.setFromValue(0.0);
         buttonContainerFadeIn.setToValue(1.0);
         buttonContainerFadeIn.play();
-
-        movingLeaf.setOneDirectionImageDimension(84, 84);
-        movingLeaf.setOneDirectionAnimation(-Utilities.W / 2 + (Utilities.W / (42) * 4), Utilities.H / 3, 215,
-                40000000);
-
-        noMovingFish.setFishImageDimension(42, 42);
-        noMovingFish.setFishAnimationNoMove(Utilities.W / 4 + ((Utilities.W / 42) * 6), Utilities.H / 9);
-
-        movingFish.setFishImageDimension(42, 42);
-        movingFish.setFishAnimationFourDirection(Utilities.H / 4, -Utilities.H / 6, Utilities.W / 3, -Utilities.W / 3);
-
-        noMovingChar.setCharImageDimension(42, 21);
-        noMovingChar.setCharAnimationNoMove(Utilities.W / 2 - Utilities.W / (42), Utilities.H / 10);
 
         // Add elements in stackpane
         root.getChildren().add(backgroundStartMenu);

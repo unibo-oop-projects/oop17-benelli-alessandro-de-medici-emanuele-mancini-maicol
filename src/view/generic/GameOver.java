@@ -1,6 +1,7 @@
-package view;
+package view.generic;
 
 import controller.LevelManager;
+import controller.SceneManager;
 import controller.SoundManager;
 import javafx.animation.FadeTransition;
 import javafx.event.ActionEvent;
@@ -17,19 +18,27 @@ import javafx.scene.layout.VBox;
 import javafx.util.Duration;
 import utilities.Utilities;
 
-public class Tutorial {
-
+public class GameOver {
     private StackPane root = new StackPane();
-    public Scene tutorialScene = new Scene(root);
-    private ImageView backgroundImg = new ImageView(new Image("file:res/images/tutorial.png"));
-    Button continueBtn = new Button("Continue");
+    public Scene gameOverScene = new Scene(root);
+    private ImageView backgroundImg = new ImageView(new Image("file:res/images/gameOver.png"));
+    Button continueBtn = new Button("Restart");
     VBox buttonContainer = new VBox();
+    private SoundManager gameStatusMusic = new SoundManager();
     private SoundManager buttonMusic = new SoundManager();
 
-    public Tutorial() {
+    public GameOver() {
+        // Background music
+        Thread thread = new Thread(new Runnable() {
+            @Override
+            public void run() {
+                gameStatusMusic.startEffect("res/songs/gameOverSound.mp3");
+            }
+        });
+        thread.start();
         
         // Set CSS
-        tutorialScene.getStylesheets().add(getClass().getResource("styleTutorial.css").toExternalForm());
+        gameOverScene.getStylesheets().add(getClass().getResource("styleGameOver.css").toExternalForm());
         continueBtn.setId("continueBtn");
 
         // Set background dimensions
@@ -63,6 +72,7 @@ public class Tutorial {
         continueBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent e) {
+                LevelManager.resetLevels();
                 SceneManager.sceneSetter(LevelManager.chooseLevel().getGameScene());
             }
         });

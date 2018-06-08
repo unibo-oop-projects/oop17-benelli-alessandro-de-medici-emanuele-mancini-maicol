@@ -1,9 +1,10 @@
 package view;
 
-import controller.LevelManager;
+import controller.SceneManager;
 import javafx.application.Application;
 import javafx.stage.Stage;
 import utilities.Utilities;
+import view.menu.StartMenu;
 
 public class MainWindow extends Application {
 

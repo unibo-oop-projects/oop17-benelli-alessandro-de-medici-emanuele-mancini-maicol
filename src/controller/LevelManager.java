@@ -1,6 +1,6 @@
 package controller;
 
-import view.LevelOne;
+import view.levels.LevelOne;
 
 public class LevelManager {
     private static int levelNumber = 1;

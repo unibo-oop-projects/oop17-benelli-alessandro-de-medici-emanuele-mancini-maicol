@@ -1,5 +1,6 @@
-package view;
+package view.menu;
 
+import controller.SceneManager;
 import controller.SoundManager;
 import javafx.animation.FadeTransition;
 import javafx.beans.value.ChangeListener;

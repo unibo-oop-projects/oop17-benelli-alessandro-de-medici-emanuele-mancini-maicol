@@ -17,13 +17,18 @@ public class CharAnimation {
      * @param WTile
      * @param HTile
      */
-    public void setCharImageDimension(int WTile, int HTile) {
+    public CharAnimation(int WTile, int HTile, double translateX, double translateY) {
+        setCharImageDimension(WTile, HTile);
+        setCharAnimationNoMove(translateX, translateY);
+    }
+
+    private void setCharImageDimension(int WTile, int HTile) {
         charImage.setFitWidth((double) Utilities.W / (WTile));
         charImage.setFitHeight((double) Utilities.H / (HTile));
     }
 
     // Animation
-    public void setCharAnimationNoMove(double translateX, double translateY) {
+    private void setCharAnimationNoMove(double translateX, double translateY) {
         charAnimation = new SpriteAnimation(charImage, Duration.millis(1), 0, 4, 1, 0, 0, 28, 48);
         charAnimation.play();
         charAnimation = new SpriteAnimation(charImage, Duration.millis(10000), Animation.INDEFINITE, 4, 1, 0, 0, 28,

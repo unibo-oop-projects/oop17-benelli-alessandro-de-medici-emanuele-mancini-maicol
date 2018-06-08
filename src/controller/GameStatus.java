@@ -1,8 +1,7 @@
 package controller;
 
-import view.GameOver;
-import view.SceneManager;
 import view.Score;
+import view.generic.GameOver;
 
 public class GameStatus {
     

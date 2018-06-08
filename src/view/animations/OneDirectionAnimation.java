@@ -15,18 +15,21 @@ public class OneDirectionAnimation {
     private ImageView setImage;
 
     // Set image
-    public OneDirectionAnimation(String filePath) {
+    public OneDirectionAnimation(String filePath, double WTile, double HTile, double translateX, double translateY,
+            double rotateAngle, double animationSpeed) {
         this.setImage = new ImageView(new Image(filePath));
+        setOneDirectionImageDimension(WTile, HTile);
+        setOneDirectionAnimation(translateX, translateY, rotateAngle, animationSpeed);
     }
 
     // Set dimensions
-    public void setOneDirectionImageDimension(double WTile, double HTile) {
+    private void setOneDirectionImageDimension(double WTile, double HTile) {
         setImage.setFitWidth(Utilities.W / WTile);
         setImage.setFitHeight(Utilities.H / HTile);
     }
 
     // Animation
-    public void setOneDirectionAnimation(double translateX, double translateY, double rotateAngle,
+    private void setOneDirectionAnimation(double translateX, double translateY, double rotateAngle,
             double animationSpeed) {
         this.imageX = translateX;
         this.imageY = translateY;
