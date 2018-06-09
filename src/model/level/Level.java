@@ -11,6 +11,7 @@ import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.RowConstraints;
+import model.obstacle.Obstacle;
 
 public class Level {
     protected AnchorPane root;
@@ -21,6 +22,7 @@ public class Level {
     protected SoundManager levelMusic = new SoundManager();
     protected SoundManager levelStepSound = new SoundManager();
     protected String musicPath;
+    public static Obstacle obstacle = new Obstacle();
     protected int mapBoundMinX;
     protected int mapBoundMaxX;
     protected int mapBoundMinY;
@@ -29,15 +31,14 @@ public class Level {
     protected int charStartRow;
     protected int charFinishCol;
     protected int charFinishRow;
-    
-    
+
     public void setGame() {
         this.root = new AnchorPane();
         this.gameScene = new Scene(this.root);
         grid = new GridPane();
         setGrid(21, 21);
         setGridVisible(true);
-        
+
         AnchorPane.setLeftAnchor(grid, 0.0);
         AnchorPane.setRightAnchor(grid, 0.0);
         AnchorPane.setTopAnchor(grid, 0.0);
@@ -46,7 +47,7 @@ public class Level {
 
     public void setRoot() {
         this.root = new AnchorPane();
-        
+
         AnchorPane.setLeftAnchor(grid, 0.0);
         AnchorPane.setRightAnchor(grid, 0.0);
         AnchorPane.setTopAnchor(grid, 0.0);
@@ -94,14 +95,14 @@ public class Level {
         this.background.fitHeightProperty().bind(this.root.heightProperty());
         this.background.preserveRatioProperty();
     }
-    
+
     public void setMapBounds(int mapBoundMinX, int mapBoundMaxX, int mapBoundMinY, int mapBoundMaxY) {
         this.mapBoundMinX = mapBoundMinX;
         this.mapBoundMaxX = mapBoundMaxX;
         this.mapBoundMinY = mapBoundMinY;
         this.mapBoundMaxY = mapBoundMaxY;
     }
-    
+
     public void setCharStartFinish(int charStartCol, int charStartRow, int charFinishCol, int charFinishRow) {
         this.charStartCol = charStartCol;
         this.charStartRow = charStartRow;
@@ -132,7 +133,7 @@ public class Level {
     public int getCharStartRow() {
         return this.charStartRow;
     }
-    
+
     public int getCharFinishCol() {
         return this.charFinishCol;
     }
@@ -148,7 +149,7 @@ public class Level {
     public String getStepSoundPath() {
         return this.stepSoundPath;
     }
-    
+
     public SoundManager getLevelStepSound() {
         return this.levelStepSound;
     }
@@ -171,7 +172,7 @@ public class Level {
         });
         thread.start();
     }
-    
+
     protected void inputEvent() {
         getGameScene().setOnKeyPressed(new EventHandler<KeyEvent>() {
             @Override

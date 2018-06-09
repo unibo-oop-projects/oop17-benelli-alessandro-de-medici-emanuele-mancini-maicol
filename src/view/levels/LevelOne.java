@@ -1,9 +1,5 @@
 package view.levels;
 
-import javafx.geometry.VPos;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
-import javafx.scene.layout.GridPane;
 import model.level.Level;
 import utilities.Utilities;
 import view.PlayerGraphic;
@@ -19,8 +15,6 @@ public class LevelOne extends Level {
     private OneDirectionAnimation movingWaterFlowers = new OneDirectionAnimation("file:res/images/waterFlowers.png", 21,
             21, Utilities.W / 1.3, Utilities.H / 2, 0, 80000000);
 
-    public static final ImageView obstacle1 = new ImageView(new Image("file:res/obstacles/obstacleBarrel.png"));
-
     public LevelOne() {
         setStepSoundPath("res/songs/stepSound.wav");
         setMusicPath("res/songs/levelOneMusic.mp3");
@@ -35,11 +29,7 @@ public class LevelOne extends Level {
 
         PlayerGraphic.playerSetup(charStartCol, charStartRow);
 
-        obstacle1.setFitWidth((double) Utilities.W / 21);
-        obstacle1.setFitHeight((double) Utilities.W / 14.61);
-        GridPane.setValignment(obstacle1, VPos.BOTTOM);
-
-        grid.add(obstacle1, 10, 13);
+        obstacle.addObstacleToGrid("file:res/obstacles/obstacleBarrel.png", 21, 14.61, 10, 13);
 
         root.getChildren().add(background);
         movingShip.addOneDirectionImageToPane(root);

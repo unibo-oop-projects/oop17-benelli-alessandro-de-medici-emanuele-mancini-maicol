@@ -1,13 +1,18 @@
 package model.player;
 
 import java.awt.Point;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import javafx.scene.Node;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import model.level.Level;
+import model.obstacle.Obstacle;
 import view.PlayerGraphic;
 import view.levels.LevelOne;
-import controller.LevelManager;
 import controller.player.PlayerInput;
 import controller.player.PlayerPath;
 import utilities.Utilities;
@@ -69,21 +74,18 @@ public class Player {
     public static void fixLayer() {
         // To-do: Improve to be compatible with all obstacles in the map | All obstacles
         // have the same name?
-        if ((getCharacterX().equals(GridPane.getColumnIndex(LevelOne.obstacle1))
-                && getCharacterY().equals(GridPane.getRowIndex(LevelOne.obstacle1) - Utilities.PLAYER_MOVEMENT_DELTA))
-                || (getCharacterX().equals(GridPane.getColumnIndex(LevelOne.obstacle1)) && getCharacterY()
-                        .equals(GridPane.getRowIndex(LevelOne.obstacle1) - (Utilities.PLAYER_MOVEMENT_DELTA * 2)))
-                || (getCharacterX()
-                        .equals(GridPane.getColumnIndex(LevelOne.obstacle1) - Utilities.PLAYER_MOVEMENT_DELTA)
-                        && getCharacterY()
-                                .equals(GridPane.getRowIndex(LevelOne.obstacle1) - Utilities.PLAYER_MOVEMENT_DELTA))
-                || (getCharacterX()
-                        .equals(GridPane.getColumnIndex(LevelOne.obstacle1) + Utilities.PLAYER_MOVEMENT_DELTA)
-                        && getCharacterY()
-                                .equals(GridPane.getRowIndex(LevelOne.obstacle1) - Utilities.PLAYER_MOVEMENT_DELTA))) {
-            Level.getGrid().getChildren().remove(LevelOne.obstacle1);
-            Level.getGrid().add(LevelOne.obstacle1, GridPane.getColumnIndex(LevelOne.obstacle1),
-                    GridPane.getRowIndex(LevelOne.obstacle1));
+        for (Map.Entry<Point, ImageView> obstacle : Obstacle.getObstaclePositions().entrySet()) {
+            if ((getCharacterX().equals((int) obstacle.getKey().getX())
+                    && getCharacterY().equals((int) obstacle.getKey().getY() - Utilities.PLAYER_MOVEMENT_DELTA))
+                    || (getCharacterX().equals((int) obstacle.getKey().getX())
+                            && getCharacterY().equals((int) obstacle.getKey().getY() - (Utilities.PLAYER_MOVEMENT_DELTA * 2)))
+                    || (getCharacterX().equals((int) obstacle.getKey().getX() - Utilities.PLAYER_MOVEMENT_DELTA)
+                            && getCharacterY().equals((int) obstacle.getKey().getY() - Utilities.PLAYER_MOVEMENT_DELTA))
+                    || (getCharacterX().equals((int) obstacle.getKey().getX() + Utilities.PLAYER_MOVEMENT_DELTA)
+                            && getCharacterY().equals((int) obstacle.getKey().getY() - Utilities.PLAYER_MOVEMENT_DELTA))) {
+                Level.getGrid().getChildren().remove(obstacle.getValue());
+                Level.getGrid().add(obstacle.getValue(), (int) obstacle.getKey().getX(), (int) obstacle.getKey().getY());
+            }
         }
     }
 
