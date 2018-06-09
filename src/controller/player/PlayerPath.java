@@ -1,13 +1,15 @@
-package controller;
+package controller.player;
 
 import java.awt.Point;
 import java.util.ArrayList;
 import java.util.List;
+import controller.GameStatus;
+import controller.LevelManager;
 import model.player.Player;
 
 public class PlayerPath {
 
-    private final static List<Point> playerPositions = new ArrayList<Point>();
+    private static List<Point> playerPositions = new ArrayList<Point>();
 
     public static void savePath() {
         playerPositions.add(Player.getPlayerPosition());
@@ -21,7 +23,7 @@ public class PlayerPath {
         }
     }
 
-    public static boolean checkBound(int x, int y) {
+    public static boolean checkBound(final int x, final int y) {
         if ((Player.getCharacterX() + x < LevelManager.chooseLevel().getMapBoundMinX()
                 || Player.getCharacterX() + x > LevelManager.chooseLevel().getMapBoundMaxX()
                 || Player.getCharacterY() + y < LevelManager.chooseLevel().getMapBoundMinY()

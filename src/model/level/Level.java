@@ -1,6 +1,6 @@
 package model.level;
 
-import controller.PlayerInput;
+import controller.player.PlayerInput;
 import controller.SoundManager;
 import javafx.event.EventHandler;
 import javafx.scene.Scene;

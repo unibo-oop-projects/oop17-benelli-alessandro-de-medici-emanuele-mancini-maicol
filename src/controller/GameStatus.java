@@ -1,5 +1,6 @@
 package controller;
 
+import controller.player.PlayerPath;
 import view.Score;
 import view.generic.GameOver;
 

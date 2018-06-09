@@ -7,8 +7,8 @@ import javafx.scene.layout.GridPane;
 import view.PlayerGraphic;
 import view.levels.LevelOne;
 import controller.LevelManager;
-import controller.PlayerInput;
-import controller.PlayerPath;
+import controller.player.PlayerInput;
+import controller.player.PlayerPath;
 import utilities.Utilities;
 
 public class Player {
@@ -47,7 +47,7 @@ public class Player {
         return new Point(getCharacterX(), getCharacterY());
     }
     
-    public static void updatePlayerPosition(int x, int y) {        
+    public static void updatePlayerPosition(final int x, final int y) {        
         if (PlayerPath.checkBound(x, y)) {
             // To-do: Out of Bound exception...
             System.out.println("Out of bound");
@@ -86,11 +86,11 @@ public class Player {
         return characterY;
     }
     
-    public static void setCharacterX(Integer x) {
+    public static void setCharacterX(final Integer x) {
         characterX = x;
     }
     
-    public static void setCharacterY(Integer y) {
+    public static void setCharacterY(final Integer y) {
         characterY = y;
     }
 }
