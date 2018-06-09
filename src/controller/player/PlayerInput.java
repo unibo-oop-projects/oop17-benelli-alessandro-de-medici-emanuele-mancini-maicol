@@ -11,7 +11,7 @@ public class PlayerInput {
 
     public static void keyPressed(final KeyEvent event) {
         final KeyCode key = event.getCode();
-
+        
         if (key == KeyCode.W && getRepeat() == 0) {
             setDirection("UP");
             Player.move();

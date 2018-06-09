@@ -3,6 +3,7 @@ package view.generic;
 import controller.LevelManager;
 import controller.SceneManager;
 import controller.SoundManager;
+import controller.player.PlayerInput;
 import javafx.animation.FadeTransition;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
@@ -73,6 +74,7 @@ public class GameOver {
             @Override
             public void handle(ActionEvent e) {
                 LevelManager.resetLevels();
+                PlayerInput.setRepeat(0);
                 SceneManager.sceneSetter(LevelManager.chooseLevel().getGameScene());
             }
         });

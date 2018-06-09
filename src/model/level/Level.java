@@ -34,7 +34,7 @@ public class Level {
     public void setGame() {
         this.root = new AnchorPane();
         this.gameScene = new Scene(this.root);
-        this.grid = new GridPane();
+        grid = new GridPane();
         setGrid(21, 21);
         setGridVisible(true);
         
@@ -69,18 +69,18 @@ public class Level {
         for (int i = 0; i < numRow; i++) {
             RowConstraints row = new RowConstraints();
             row.setPercentHeight((double) 100 / numRow);
-            this.grid.getRowConstraints().add(row);
+            grid.getRowConstraints().add(row);
         }
 
         for (int i = 0; i < numCol; i++) {
             ColumnConstraints column = new ColumnConstraints();
             column.setPercentWidth((double) 100 / numCol);
-            this.grid.getColumnConstraints().add(column);
+            grid.getColumnConstraints().add(column);
         }
     }
 
     public void setGridVisible(boolean bool) {
-        this.grid.setGridLinesVisible(bool);
+        grid.setGridLinesVisible(bool);
     }
 
     public static GridPane getGrid() {
@@ -173,7 +173,7 @@ public class Level {
     }
     
     protected void inputEvent() {
-        gameScene.setOnKeyPressed(new EventHandler<KeyEvent>() {
+        getGameScene().setOnKeyPressed(new EventHandler<KeyEvent>() {
             @Override
             public void handle(KeyEvent event) {
                 getLevelStepSound().stopEffect();
@@ -182,7 +182,7 @@ public class Level {
             }
         });
 
-        gameScene.setOnKeyReleased(new EventHandler<KeyEvent>() {
+        getGameScene().setOnKeyReleased(new EventHandler<KeyEvent>() {
             @Override
             public void handle(KeyEvent event) {
                 PlayerInput.keyReleased(event);
