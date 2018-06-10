@@ -51,6 +51,7 @@ public class StartMenu {
 
     private OneDirectionAnimation movingLeaf = new OneDirectionAnimation("file:res/images/leaf.png", 84, 84,
             -Utilities.W / 2 + (Utilities.W / (42) * 4), Utilities.H / 3, 215, 40000000);
+
     private CharAnimation noMovingChar = new CharAnimation(42, 21, Utilities.W / 2 - Utilities.W / (42),
             Utilities.H / 10);
 
