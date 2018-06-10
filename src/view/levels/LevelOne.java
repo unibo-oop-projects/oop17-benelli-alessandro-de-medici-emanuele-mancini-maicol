@@ -29,7 +29,12 @@ public class LevelOne extends Level {
 
         PlayerGraphic.playerSetup(charStartCol, charStartRow);
 
-        obstacle.addObstacleToGrid("file:res/obstacles/obstacleBarrel.png", 21, 14.61, 10, 13);
+        obstacle.addObstacleToGrid("file:res/obstacles/obstacleBarrel.png", 21, 14.61, 11, 14);
+        obstacle.addObstacleToGrid("file:res/obstacles/obstacleBarrel.png", 21, 14.61, 12, 14);
+        obstacle.addObstacleToGrid("file:res/obstacles/obstacleBarrel.png", 21, 14.61, 10, 12);
+        obstacle.addObstacleToGrid("file:res/obstacles/obstacleBarrel.png", 21, 14.61, 11, 12);
+        obstacle.addObstacleToGrid("file:res/obstacles/obstacleBarrel.png", 21, 14.61, 8, 10);
+        obstacle.addObstacleToGrid("file:res/obstacles/obstacleBarrel.png", 21, 14.61, 9, 10);
 
         root.getChildren().add(background);
         movingShip.addOneDirectionImageToPane(root);
