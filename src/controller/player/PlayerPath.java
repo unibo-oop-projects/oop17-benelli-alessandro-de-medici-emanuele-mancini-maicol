@@ -14,7 +14,6 @@ import model.player.Player;
 public class PlayerPath {
 
     private static List<Point> playerPositions = new ArrayList<Point>();
-    private static List<Point> playerObstaclePosition = new ArrayList<Point>();
 
     public static void savePath() {
         playerPositions.add(Player.getPlayerPosition());
@@ -27,19 +26,13 @@ public class PlayerPath {
             }
         }
 
-        if (Player.getPlayerPosition().equals(Level.endPosition)) {
-            setPlayerObstaclePosition();
+        if (Player.getPlayerPosition().equals(Level.getEndPosition())) {
             checkVictory();
         }
     }
     
-    public static void setPlayerObstaclePosition() {
-        playerObstaclePosition.addAll(playerPositions);
-        playerObstaclePosition.addAll(Obstacle.getObstaclePositions().keySet());
-    }
-    
     public static void checkVictory() {
-        if (playerObstaclePosition.containsAll(Level.playableMap)) {
+        if (playerPositions.containsAll(Level.getPlayableMap())) {
             System.out.println("Level completed!");
         } else {
             GameStatus.gameOver();
@@ -73,11 +66,6 @@ public class PlayerPath {
     public static void clearPath() {
         playerPositions.clear();
     }
-    
-    public static void clearPlayerObstaclePosition() {
-        playerObstaclePosition.clear();
-    }
-
 
     public static void printPlayerPath() {
         System.out.println(playerPositions.toString());

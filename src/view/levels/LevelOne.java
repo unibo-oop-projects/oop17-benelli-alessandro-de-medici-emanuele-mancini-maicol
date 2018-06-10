@@ -25,7 +25,7 @@ public class LevelOne extends Level {
         setMapBounds(8, 12, 10, 14);
         setCharStartFinish(10, 16, 10, 8);
         setPlayableMap();
-        printPlayableMap();
+        
 
         setBackground("file:res/levelOne/levelOne.png");
 
@@ -37,14 +37,17 @@ public class LevelOne extends Level {
         obstacle.addObstacleToGrid("file:res/obstacles/obstacleBarrel.png", 21, 14.61, 11, 12);
         obstacle.addObstacleToGrid("file:res/obstacles/obstacleBarrel.png", 21, 14.61, 8, 10);
         obstacle.addObstacleToGrid("file:res/obstacles/obstacleBarrel.png", 21, 14.61, 9, 10);
-
+        
+        modifyPlayableMap();
+        printPlayableMap();
+        
         root.getChildren().add(background);
         movingShip.addOneDirectionImageToPane(root);
         movingFish.addFishImageToPane(root);
         movingWaterFlowers.addOneDirectionImageToPane(root);
         Score.startScore();
         Score.addScoreToPane(root);
-        root.getChildren().add(grid);
+        root.getChildren().add(getGrid());
 
         inputEvent();
     }

@@ -18,7 +18,7 @@ import model.obstacle.Obstacle;
 
 public class Level {
     protected AnchorPane root;
-    public static GridPane grid;
+    private static GridPane grid;
     protected Scene gameScene;
     protected ImageView background;
     protected String stepSoundPath;
@@ -34,8 +34,8 @@ public class Level {
     protected int charStartRow;
     public int charFinishCol;
     public int charFinishRow;
-    public static List<Point> playableMap = new ArrayList<Point>();
-    public static Point endPosition;
+    private static List<Point> playableMap = new ArrayList<Point>();
+    private static Point endPosition;
 
     public void setGame() {
         this.root = new AnchorPane();
@@ -49,7 +49,8 @@ public class Level {
         AnchorPane.setTopAnchor(grid, 0.0);
         AnchorPane.setBottomAnchor(grid, 0.0);
     }
-
+    
+    // Root
     public void setRoot() {
         this.root = new AnchorPane();
 
@@ -62,7 +63,8 @@ public class Level {
     public AnchorPane getRoot() {
         return this.root;
     }
-
+    
+    // Scene
     public void setGameScene() {
         this.gameScene = new Scene(this.root);
     }
@@ -70,7 +72,8 @@ public class Level {
     public Scene getGameScene() {
         return this.gameScene;
     }
-
+    
+    // Grid
     public void setGrid(int numRow, int numCol) {
         for (int i = 0; i < numRow; i++) {
             RowConstraints row = new RowConstraints();
@@ -92,7 +95,8 @@ public class Level {
     public static GridPane getGrid() {
         return grid;
     }
-
+    
+    // Background
     public void setBackground(String backgroundPath) {
         this.background = new ImageView(new Image(backgroundPath));
 
@@ -100,7 +104,8 @@ public class Level {
         this.background.fitHeightProperty().bind(this.root.heightProperty());
         this.background.preserveRatioProperty();
     }
-
+    
+    // Map
     public void setMapBounds(int mapBoundMinX, int mapBoundMaxX, int mapBoundMinY, int mapBoundMaxY) {
         this.mapBoundMinX = mapBoundMinX;
         this.mapBoundMaxX = mapBoundMaxX;
@@ -115,17 +120,30 @@ public class Level {
             }
         }
     }
+    
+    public void modifyPlayableMap() {
+        playableMap.removeAll(Obstacle.getObstaclePositions().keySet());
+    }
+    
+    public static List<Point> getPlayableMap() {
+        return playableMap;
+    }
 
     public void printPlayableMap() {
         System.out.println(playableMap.toString());
     }
-
+    
+    // Bounds
     public void setCharStartFinish(int charStartCol, int charStartRow, int charFinishCol, int charFinishRow) {
         this.charStartCol = charStartCol;
         this.charStartRow = charStartRow;
         this.charFinishCol = charFinishCol;
         this.charFinishRow = charFinishRow;
         endPosition = new Point(this.charFinishCol, this.charFinishRow);
+    }
+    
+    public static Point getEndPosition() {
+        return endPosition;
     }
 
     public int getMapBoundMaxX() {
@@ -159,7 +177,8 @@ public class Level {
     public int getCharFinishRow() {
         return this.charFinishRow;
     }
-
+    
+    // Sounds
     public void setStepSoundPath(String stepSoundPath) {
         this.stepSoundPath = stepSoundPath;
     }
@@ -190,7 +209,8 @@ public class Level {
         });
         thread.start();
     }
-
+    
+    // Input
     protected void inputEvent() {
         getGameScene().setOnKeyPressed(new EventHandler<KeyEvent>() {
             @Override

@@ -11,7 +11,6 @@ public class GameStatus {
     public static void gameOver() {
         System.out.println("Game Over!");
         PlayerPath.clearPath();
-        PlayerPath.clearPlayerObstaclePosition();
         LevelManager.setLevelNumber(1);
         Score.stopTimer();
         Score.resetTimer(); // Prima di resettare, passare il valore a GameStatus
