@@ -33,7 +33,7 @@ public class PlayerPath {
     
     public static void checkVictory() {
         if (playerPositions.containsAll(Level.getPlayableMap())) {
-            System.out.println("Level completed!");
+            GameStatus.levelSuccess();
         } else {
             GameStatus.gameOver();
         }

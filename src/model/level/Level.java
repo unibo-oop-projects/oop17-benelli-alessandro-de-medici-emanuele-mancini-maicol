@@ -25,7 +25,7 @@ public class Level {
     protected SoundManager levelMusic = new SoundManager();
     protected SoundManager levelStepSound = new SoundManager();
     protected String musicPath;
-    public static Obstacle obstacle = new Obstacle();
+    protected static Obstacle obstacle = new Obstacle();
     protected int mapBoundMinX;
     protected int mapBoundMaxX;
     protected int mapBoundMinY;
