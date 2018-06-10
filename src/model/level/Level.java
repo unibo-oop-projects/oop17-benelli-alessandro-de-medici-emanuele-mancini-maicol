@@ -1,11 +1,9 @@
 package model.level;
 
 import controller.player.PlayerInput;
-
 import java.awt.Point;
 import java.util.ArrayList;
 import java.util.List;
-
 import controller.SoundManager;
 import javafx.event.EventHandler;
 import javafx.scene.Scene;
@@ -34,9 +32,10 @@ public class Level {
     protected int mapBoundMaxY;
     protected int charStartCol;
     protected int charStartRow;
-    protected int charFinishCol;
-    protected int charFinishRow;
-    protected List<Point> playableMap = new ArrayList<Point>();
+    public int charFinishCol;
+    public int charFinishRow;
+    public static List<Point> playableMap = new ArrayList<Point>();
+    public static Point endPosition;
 
     public void setGame() {
         this.root = new AnchorPane();
@@ -112,20 +111,21 @@ public class Level {
     public void setPlayableMap() {
         for (int x = this.mapBoundMinX; x <= this.mapBoundMaxX; x++) {
             for (int y = this.mapBoundMinY; y <= this.mapBoundMaxY; y++) {
-                this.playableMap.add(new Point(x, y));
+                playableMap.add(new Point(x, y));
             }
         }
     }
-    
+
     public void printPlayableMap() {
         System.out.println(playableMap.toString());
     }
-    
+
     public void setCharStartFinish(int charStartCol, int charStartRow, int charFinishCol, int charFinishRow) {
         this.charStartCol = charStartCol;
         this.charStartRow = charStartRow;
         this.charFinishCol = charFinishCol;
         this.charFinishRow = charFinishRow;
+        endPosition = new Point(this.charFinishCol, this.charFinishRow);
     }
 
     public int getMapBoundMaxX() {

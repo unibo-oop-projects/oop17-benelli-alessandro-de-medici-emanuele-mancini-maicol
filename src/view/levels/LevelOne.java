@@ -23,7 +23,7 @@ public class LevelOne extends Level {
         setGame();
 
         setMapBounds(8, 12, 10, 14);
-        setCharStartFinish(10, 16, 10, 7);
+        setCharStartFinish(10, 16, 10, 8);
         setPlayableMap();
         printPlayableMap();
 

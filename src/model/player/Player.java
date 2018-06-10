@@ -48,10 +48,7 @@ public class Player {
     }
 
     public static void updatePlayerPosition(final int x, final int y) {
-        if (PlayerPath.checkBound(x, y)) {
-            // To-do: Out of Bound exception...
-            System.out.println("Out of bound");
-        } else if (!PlayerPath.checkObstacle(x, y)) {
+        if (!PlayerPath.checkBound(x, y) && !PlayerPath.checkObstacle(x, y)) {
             PlayerPath.savePath();
             Level.getGrid().getChildren().remove(PlayerGraphic.charFrames);
             Level.getGrid().add(new ImageView(
@@ -71,14 +68,16 @@ public class Player {
         for (Map.Entry<Point, ImageView> obstacle : Obstacle.getObstaclePositions().entrySet()) {
             if ((getCharacterX().equals((int) obstacle.getKey().getX())
                     && getCharacterY().equals((int) obstacle.getKey().getY() - Utilities.PLAYER_MOVEMENT_DELTA))
-                    || (getCharacterX().equals((int) obstacle.getKey().getX())
-                            && getCharacterY().equals((int) obstacle.getKey().getY() - (Utilities.PLAYER_MOVEMENT_DELTA * 2)))
+                    || (getCharacterX().equals((int) obstacle.getKey().getX()) && getCharacterY()
+                            .equals((int) obstacle.getKey().getY() - (Utilities.PLAYER_MOVEMENT_DELTA * 2)))
                     || (getCharacterX().equals((int) obstacle.getKey().getX() - Utilities.PLAYER_MOVEMENT_DELTA)
                             && getCharacterY().equals((int) obstacle.getKey().getY() - Utilities.PLAYER_MOVEMENT_DELTA))
                     || (getCharacterX().equals((int) obstacle.getKey().getX() + Utilities.PLAYER_MOVEMENT_DELTA)
-                            && getCharacterY().equals((int) obstacle.getKey().getY() - Utilities.PLAYER_MOVEMENT_DELTA))) {
+                            && getCharacterY()
+                                    .equals((int) obstacle.getKey().getY() - Utilities.PLAYER_MOVEMENT_DELTA))) {
                 Level.getGrid().getChildren().remove(obstacle.getValue());
-                Level.getGrid().add(obstacle.getValue(), (int) obstacle.getKey().getX(), (int) obstacle.getKey().getY());
+                Level.getGrid().add(obstacle.getValue(), (int) obstacle.getKey().getX(),
+                        (int) obstacle.getKey().getY());
             }
         }
     }
