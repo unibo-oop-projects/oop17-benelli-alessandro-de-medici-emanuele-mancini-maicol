@@ -1,18 +1,12 @@
 package model.player;
 
 import java.awt.Point;
-import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
-
-import javafx.scene.Node;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.GridPane;
 import model.level.Level;
 import model.obstacle.Obstacle;
 import view.PlayerGraphic;
-import view.levels.LevelOne;
 import controller.player.PlayerInput;
 import controller.player.PlayerPath;
 import utilities.Utilities;
@@ -57,7 +51,7 @@ public class Player {
         if (PlayerPath.checkBound(x, y)) {
             // To-do: Out of Bound exception...
             System.out.println("Out of bound");
-        } else {
+        } else if (!PlayerPath.checkObstacle(x, y)) {
             PlayerPath.savePath();
             Level.getGrid().getChildren().remove(PlayerGraphic.charFrames);
             Level.getGrid().add(new ImageView(

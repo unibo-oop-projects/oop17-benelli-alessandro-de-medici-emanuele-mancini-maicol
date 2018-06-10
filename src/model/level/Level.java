@@ -37,7 +37,7 @@ public class Level {
         this.gameScene = new Scene(this.root);
         grid = new GridPane();
         setGrid(21, 21);
-        setGridVisible(true);
+        setGridVisible(false);
 
         AnchorPane.setLeftAnchor(grid, 0.0);
         AnchorPane.setRightAnchor(grid, 0.0);

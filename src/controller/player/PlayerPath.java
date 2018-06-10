@@ -3,8 +3,11 @@ package controller.player;
 import java.awt.Point;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import controller.GameStatus;
 import controller.LevelManager;
+import javafx.scene.image.ImageView;
+import model.obstacle.Obstacle;
 import model.player.Player;
 
 public class PlayerPath {
@@ -21,6 +24,17 @@ public class PlayerPath {
                 GameStatus.gameOver();
             }
         }
+    }
+    
+    public static boolean checkObstacle(final int x, final int y) {
+        Point pnt = new Point(Player.getCharacterX() + x, Player.getCharacterY() + y);
+        
+        for (Map.Entry<Point, ImageView> obstacle : Obstacle.getObstaclePositions().entrySet()) {
+            if ((obstacle.getKey()).equals(pnt)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public static boolean checkBound(final int x, final int y) {
