@@ -7,7 +7,6 @@ import javafx.scene.image.ImageView;
 import model.level.Level;
 import model.obstacle.Obstacle;
 import view.PlayerGraphic;
-import controller.player.PlayerInput;
 import controller.player.PlayerPath;
 import utilities.Utilities;
 
@@ -16,24 +15,24 @@ public class Player {
     private static Integer characterX;
     private static Integer characterY;
 
-    public static void move() {
-        switch (PlayerInput.getDirection()) {
-        case "UP":
+    public static void move(final int direction) {
+        switch (direction) {
+        case 1:
             PlayerGraphic.stopAnimation();
             updatePlayerPosition(0, -Utilities.PLAYER_MOVEMENT_DELTA);
             PlayerGraphic.charUp(Utilities.PLAYER_ANIMATION_DURATION_Y);
             break;
-        case "DOWN":
+        case 2:
             PlayerGraphic.stopAnimation();
             updatePlayerPosition(0, Utilities.PLAYER_MOVEMENT_DELTA);
             PlayerGraphic.charDown(Utilities.PLAYER_ANIMATION_DURATION_Y);
             break;
-        case "LEFT":
+        case 3:
             PlayerGraphic.stopAnimation();
             updatePlayerPosition(-Utilities.PLAYER_MOVEMENT_DELTA, 0);
             PlayerGraphic.charLeft(Utilities.PLAYER_ANIMATION_DURATION_X);
             break;
-        case "RIGHT":
+        case 4:
             PlayerGraphic.stopAnimation();
             updatePlayerPosition(Utilities.PLAYER_MOVEMENT_DELTA, 0);
             PlayerGraphic.charRight(Utilities.PLAYER_ANIMATION_DURATION_X);
@@ -63,8 +62,6 @@ public class Player {
     }
 
     public static void fixLayer() {
-        // To-do: Improve to be compatible with all obstacles in the map | All obstacles
-        // have the same name?
         for (Map.Entry<Point, ImageView> obstacle : Obstacle.getObstaclePositions().entrySet()) {
             if ((getCharacterX().equals((int) obstacle.getKey().getX())
                     && getCharacterY().equals((int) obstacle.getKey().getY() - Utilities.PLAYER_MOVEMENT_DELTA))

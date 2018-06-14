@@ -215,8 +215,8 @@ public class Level {
         getGameScene().setOnKeyPressed(new EventHandler<KeyEvent>() {
             @Override
             public void handle(KeyEvent event) {
-                getLevelStepSound().stopEffect();
                 PlayerInput.keyPressed(event);
+                getLevelStepSound().stopEffect();
                 getLevelStepSound().startEffect(getStepSoundPath());
             }
         });

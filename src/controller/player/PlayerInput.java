@@ -5,28 +5,22 @@ import javafx.scene.input.KeyEvent;
 import model.player.Player;
 
 public class PlayerInput {
-
-    private static String direction;
-    private static int repeat = 0;
+    private static int repeat;
 
     public static void keyPressed(final KeyEvent event) {
         final KeyCode key = event.getCode();
         
         if (key == KeyCode.W && getRepeat() == 0) {
-            setDirection("UP");
-            Player.move();
+            Player.move(1);
             setRepeat(1);
         } else if (key == KeyCode.S && getRepeat() == 0) {
-            setDirection("DOWN");
-            Player.move();
+            Player.move(2);
             setRepeat(1);
         } else if (key == KeyCode.A && getRepeat() == 0) {
-            setDirection("LEFT");
-            Player.move();
+            Player.move(3);
             setRepeat(1);
         } else if (key == KeyCode.D && getRepeat() == 0) {
-            setDirection("RIGHT");
-            Player.move();
+            Player.move(4);
             setRepeat(1);
         }
     }
@@ -37,14 +31,6 @@ public class PlayerInput {
         if (key == KeyCode.W || key == KeyCode.S || key == KeyCode.A || key == KeyCode.D) {
             setRepeat(0);
         }
-    }
-
-    public static void setDirection(final String dir) {
-        direction = dir;
-    }
-
-    public static String getDirection() {
-        return direction;
     }
 
     public static int getRepeat() {
