@@ -8,14 +8,14 @@ public class LevelManager {
     private static int levelNumber = 1;
 
     public static LevelOne levelOne = new LevelOne();
-    public static LevelTwo levelTwo = new LevelTwo();
+    //public static LevelTwo levelTwo = new LevelTwo();
 
     public static Level chooseLevel() {
         if (getLevelNumber() == 1) {
             return levelOne;
         }
         if (getLevelNumber() == 2) {
-            return levelTwo;
+            //return levelTwo;
         }
         return levelOne;
     }
@@ -30,6 +30,6 @@ public class LevelManager {
     
     public static void resetLevels() {
         levelOne = new LevelOne();
-        levelTwo = new LevelTwo();
+        //levelTwo = new LevelTwo();
     }
 }
