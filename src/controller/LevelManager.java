@@ -2,7 +2,6 @@ package controller;
 
 import model.level.Level;
 import view.levels.LevelOne;
-import view.levels.LevelTwo;
 
 public class LevelManager {
     private static int levelNumber = 1;

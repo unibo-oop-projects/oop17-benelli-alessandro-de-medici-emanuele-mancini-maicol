@@ -128,6 +128,10 @@ public class Level {
     public static List<Point> getPlayableMap() {
         return playableMap;
     }
+    
+    public static void clearPlayableMap() {
+        playableMap.clear();
+    }
 
     public void printPlayableMap() {
         System.out.println(playableMap.toString());
@@ -215,8 +219,8 @@ public class Level {
         getGameScene().setOnKeyPressed(new EventHandler<KeyEvent>() {
             @Override
             public void handle(KeyEvent event) {
-                PlayerInput.keyPressed(event);
                 getLevelStepSound().stopEffect();
+                PlayerInput.keyPressed(event);
                 getLevelStepSound().startEffect(getStepSoundPath());
             }
         });
