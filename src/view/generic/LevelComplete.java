@@ -18,6 +18,7 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.util.Duration;
 import utilities.Utilities;
+import view.animations.FireworksAnimation;
 
 public class LevelComplete {
     private StackPane root = new StackPane();
@@ -27,13 +28,17 @@ public class LevelComplete {
     VBox buttonContainer = new VBox();
     private SoundManager gameStatusMusic = new SoundManager();
     private SoundManager buttonMusic = new SoundManager();
+    
+    private FireworksAnimation firework1 = new FireworksAnimation(5, 5, -Utilities.W/4, -Utilities.H/3, 1200);
+    private FireworksAnimation firework2 = new FireworksAnimation(7, 7, -Utilities.W/4, Utilities.H/5, 1500);
+    private FireworksAnimation firework3 = new FireworksAnimation(10, 10, Utilities.W/4, -Utilities.H/6, 1700);
 
     public LevelComplete() {
         // Background music
         Thread thread = new Thread(new Runnable() {
             @Override
             public void run() {
-                gameStatusMusic.startEffect("res/songs/gameOverSound.mp3");
+                gameStatusMusic.startEffect("res/songs/levelComplete.mp3");
             }
         });
         thread.start();
@@ -68,6 +73,9 @@ public class LevelComplete {
         // Set Window
         root.getChildren().add(backgroundImg);
         root.getChildren().add(buttonContainer);
+        firework1.addfireworksImageToPane(root);
+        firework2.addfireworksImageToPane(root);
+        firework3.addfireworksImageToPane(root);
 
         // continueBtn event
         continueBtn.setOnAction(new EventHandler<ActionEvent>() {

@@ -18,6 +18,7 @@ import javafx.util.Duration;
 import javafx.animation.FadeTransition;
 import utilities.Utilities;
 import view.animations.CharAnimation;
+import view.animations.FireworksAnimation;
 import view.animations.FishAnimation;
 import view.animations.OneDirectionAnimation;
 import view.generic.Tutorial;
