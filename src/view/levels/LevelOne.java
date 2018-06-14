@@ -24,8 +24,7 @@ public class LevelOne extends Level {
 
         setMapBounds(8, 12, 10, 14);
         setCharStartFinish(10, 16, 10, 8);
-        setPlayableMap();
-        
+        setPlayableMap();        
 
         setBackground("file:res/levelOne/levelOne.png");
 

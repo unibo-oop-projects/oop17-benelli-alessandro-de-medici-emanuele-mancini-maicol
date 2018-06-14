@@ -32,4 +32,8 @@ public class Obstacle {
     public static Map<Point, ImageView> getObstaclePositions() {
         return obstaclePositions;
     }
+    
+    public static void clearObstaclePositions() {
+        obstaclePositions.clear();
+    }
 }
