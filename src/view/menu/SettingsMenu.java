@@ -23,12 +23,12 @@ import utilities.Utilities;
 public class SettingsMenu {
 
     private StackPane root = new StackPane();
-    Scene settingsScene = new Scene(root);
+    public Scene settingsScene = new Scene(root);
     private Button returnBtn = new Button("Back to Menu");
     private VBox buttonContainer = new VBox();
     private ImageView backgroundSettingsMenu = new ImageView(new Image("file:res/images/backgroundSettingsMenu.png"));
-    Slider volumeSlider = new Slider();
-    private SoundManager buttonMusic = new SoundManager();
+    private Slider volumeSlider = new Slider();
+    private FadeTransition buttonContainerFadeIn = new FadeTransition(Duration.millis(1000), buttonContainer);
 
     public SettingsMenu() {
         // Set CSS
@@ -51,7 +51,6 @@ public class SettingsMenu {
         buttonContainer.setSpacing(Utilities.H / 50);
 
         // ButtonContainer animation
-        FadeTransition buttonContainerFadeIn = new FadeTransition(Duration.millis(1000), buttonContainer);
         buttonContainerFadeIn.setFromValue(0.0);
         buttonContainerFadeIn.setToValue(1.0);
         buttonContainerFadeIn.play();
@@ -59,17 +58,17 @@ public class SettingsMenu {
         // Music volume slider
         volumeSlider.setMin(0);
         volumeSlider.setMax(1);
-        volumeSlider.setValue(SoundManager.getMusicVolume());
+        volumeSlider.setValue(SoundManager.get().getMusicVolume());
         volumeSlider.setMaxWidth(Utilities.W / 5);
         volumeSlider.setTranslateY(Utilities.H / 37);
 
         volumeSlider.valueProperty().addListener(new ChangeListener<Number>() {
             public void changed(ObservableValue<? extends Number> ov, Number old_val, Number new_val) {
-                SoundManager.updateMusicVolume((double) new_val);
-                SoundManager.updateEffectVolume(SoundManager.getMusicVolume() + Utilities.EFFECT_VOLUME_DELTA);
+                SoundManager.get().updateMusicVolume((double) new_val);
+                SoundManager.get().updateEffectVolume(SoundManager.get().getMusicVolume() + Utilities.EFFECT_VOLUME_DELTA);
             }
         });
-
+        
         root.getChildren().add(backgroundSettingsMenu);
         root.getChildren().add(buttonContainer);
         root.getChildren().add(volumeSlider);
@@ -78,14 +77,14 @@ public class SettingsMenu {
         returnBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent e) {
-                SceneManager.sceneSetter(new StartMenu().menuScene);
+                SceneManager.get().sceneSetter(new StartMenu().menuScene);
             }
         });
 
         returnBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
             @Override
             public void handle(MouseEvent e) {
-                buttonMusic.startEffect("res/songs/buttonSound.mp3");
+                SoundManager.get().startEffect("res/songs/buttonSound.mp3");
             }
         });
     }

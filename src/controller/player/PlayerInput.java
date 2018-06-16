@@ -5,27 +5,29 @@ import javafx.scene.input.KeyEvent;
 import model.player.Player;
 
 public class PlayerInput {
-    private static int repeat;
+    
+    private static final PlayerInput playerInput = new PlayerInput();
+    private int repeat;
 
-    public static void keyPressed(final KeyEvent event) {
+    public void keyPressed(final KeyEvent event) {
         final KeyCode key = event.getCode();
         
         if (key == KeyCode.W && getRepeat() == 0) {
-            Player.move(1);
+            Player.get().move(1);
             setRepeat(1);
         } else if (key == KeyCode.S && getRepeat() == 0) {
-            Player.move(2);
+            Player.get().move(2);
             setRepeat(1);
         } else if (key == KeyCode.A && getRepeat() == 0) {
-            Player.move(3);
+            Player.get().move(3);
             setRepeat(1);
         } else if (key == KeyCode.D && getRepeat() == 0) {
-            Player.move(4);
+            Player.get().move(4);
             setRepeat(1);
         }
     }
 
-    public static void keyReleased(final KeyEvent event) {
+    public void keyReleased(final KeyEvent event) {
         final KeyCode key = event.getCode();
 
         if (key == KeyCode.W || key == KeyCode.S || key == KeyCode.A || key == KeyCode.D) {
@@ -33,11 +35,15 @@ public class PlayerInput {
         }
     }
 
-    public static int getRepeat() {
+    public int getRepeat() {
         return repeat;
     }
 
-    public static void setRepeat(final int rpt) {
+    public void setRepeat(final int rpt) {
         repeat = rpt;
+    }
+    
+    public static PlayerInput get() {
+        return playerInput;
     }
 }

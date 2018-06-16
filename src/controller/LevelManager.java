@@ -2,33 +2,45 @@ package controller;
 
 import model.level.Level;
 import view.levels.LevelOne;
+import view.levels.LevelTwo;
 
 public class LevelManager {
+
+    private static final LevelManager levelManager = new LevelManager();
     private static int levelNumber = 1;
 
-    public static LevelOne levelOne = new LevelOne();
-    //public static LevelTwo levelTwo = new LevelTwo();
+    private LevelOne levelOne;
+    private LevelTwo levelTwo;
 
-    public static Level chooseLevel() {
+    public Level chooseLevel() {
         if (getLevelNumber() == 1) {
             return levelOne;
         }
         if (getLevelNumber() == 2) {
-            //return levelTwo;
+            return levelTwo;
         }
         return levelOne;
     }
 
-    public static int getLevelNumber() {
+    public Level restartLevel() {
+        if (getLevelNumber() == 1) {
+            return levelOne = new LevelOne();
+        }
+        if (getLevelNumber() == 2) {
+            return levelTwo = new LevelTwo();
+        }
+        return levelOne;
+    }
+
+    public int getLevelNumber() {
         return levelNumber;
     }
 
-    public static void setLevelNumber(int levelNumber) {
-        LevelManager.levelNumber = levelNumber;
+    public void setLevelNumber(int lvlNmb) {
+        levelNumber = lvlNmb;
     }
-    
-    public static void resetLevels() {
-        levelOne = new LevelOne();
-        //levelTwo = new LevelTwo();
+
+    public static LevelManager get() {
+        return levelManager;
     }
 }

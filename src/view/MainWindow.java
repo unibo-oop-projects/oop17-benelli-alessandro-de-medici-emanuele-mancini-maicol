@@ -13,7 +13,7 @@ public class MainWindow extends Application {
     @Override
     public void start(Stage stage) {
         this.defaultStage = stage;
-        SceneManager.setApplicationStage(this.defaultStage);
+        SceneManager.get().setApplicationStage(this.defaultStage);
 
         this.defaultStage.setTitle("Watch Your Way");
         this.defaultStage.setWidth(Utilities.W);

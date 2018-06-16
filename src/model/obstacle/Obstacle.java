@@ -11,6 +11,8 @@ import model.level.Level;
 import utilities.Utilities;
 
 public class Obstacle {
+
+    private static final Obstacle obstacle = new Obstacle();
     private static Map<Point, ImageView> obstaclePositions = new HashMap<Point, ImageView>();
     private ImageView setImage;
 
@@ -25,15 +27,19 @@ public class Obstacle {
         this.setImage = new ImageView(new Image(filePath));
         setObstacleDimensions(width, height);
         GridPane.setValignment(this.setImage, VPos.BOTTOM);
-        Level.getGrid().add(this.setImage, col, row);
+        Level.get().getGrid().add(this.setImage, col, row);
         obstaclePositions.put(new Point(col, row), this.setImage);
     }
 
-    public static Map<Point, ImageView> getObstaclePositions() {
+    public Map<Point, ImageView> getObstaclePositions() {
         return obstaclePositions;
     }
-    
-    public static void clearObstaclePositions() {
+
+    public void clearObstaclePositions() {
         obstaclePositions.clear();
+    }
+
+    public static Obstacle get() {
+        return obstacle;
     }
 }

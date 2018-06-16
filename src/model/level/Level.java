@@ -17,42 +17,33 @@ import javafx.scene.layout.RowConstraints;
 import model.obstacle.Obstacle;
 
 public class Level {
+    
+    private static final Level level = new Level();
     protected AnchorPane root;
     private static GridPane grid;
     protected Scene gameScene;
     protected ImageView background;
     protected String stepSoundPath;
-    protected SoundManager levelMusic = new SoundManager();
-    protected SoundManager levelStepSound = new SoundManager();
     protected String musicPath;
     protected static Obstacle obstacle = new Obstacle();
-    protected int mapBoundMinX;
-    protected int mapBoundMaxX;
-    protected int mapBoundMinY;
-    protected int mapBoundMaxY;
-    protected int charStartCol;
-    protected int charStartRow;
-    public int charFinishCol;
-    public int charFinishRow;
+    private int mapBoundMinX;
+    private int mapBoundMaxX;
+    private int mapBoundMinY;
+    private int mapBoundMaxY;
+    private int charStartCol;
+    private int charStartRow;
+    private int charFinishCol;
+    private int charFinishRow;
     private static List<Point> playableMap = new ArrayList<Point>();
     private static Point endPosition;
 
     public void setGame() {
+        System.out.println("L");
         this.root = new AnchorPane();
         this.gameScene = new Scene(this.root);
         grid = new GridPane();
         setGrid(21, 21);
-        setGridVisible(false);
-
-        AnchorPane.setLeftAnchor(grid, 0.0);
-        AnchorPane.setRightAnchor(grid, 0.0);
-        AnchorPane.setTopAnchor(grid, 0.0);
-        AnchorPane.setBottomAnchor(grid, 0.0);
-    }
-    
-    // Root
-    public void setRoot() {
-        this.root = new AnchorPane();
+        setGridVisible(true);
 
         AnchorPane.setLeftAnchor(grid, 0.0);
         AnchorPane.setRightAnchor(grid, 0.0);
@@ -63,16 +54,11 @@ public class Level {
     public AnchorPane getRoot() {
         return this.root;
     }
-    
-    // Scene
-    public void setGameScene() {
-        this.gameScene = new Scene(this.root);
-    }
 
     public Scene getGameScene() {
         return this.gameScene;
     }
-    
+
     // Grid
     public void setGrid(int numRow, int numCol) {
         for (int i = 0; i < numRow; i++) {
@@ -92,10 +78,10 @@ public class Level {
         grid.setGridLinesVisible(bool);
     }
 
-    public static GridPane getGrid() {
+    public GridPane getGrid() {
         return grid;
     }
-    
+
     // Background
     public void setBackground(String backgroundPath) {
         this.background = new ImageView(new Image(backgroundPath));
@@ -104,7 +90,7 @@ public class Level {
         this.background.fitHeightProperty().bind(this.root.heightProperty());
         this.background.preserveRatioProperty();
     }
-    
+
     // Map
     public void setMapBounds(int mapBoundMinX, int mapBoundMaxX, int mapBoundMinY, int mapBoundMaxY) {
         this.mapBoundMinX = mapBoundMinX;
@@ -119,24 +105,21 @@ public class Level {
                 playableMap.add(new Point(x, y));
             }
         }
+        playableMap.removeAll(Obstacle.get().getObstaclePositions().keySet());
     }
-    
-    public void modifyPlayableMap() {
-        playableMap.removeAll(Obstacle.getObstaclePositions().keySet());
-    }
-    
-    public static List<Point> getPlayableMap() {
+
+    public List<Point> getPlayableMap() {
         return playableMap;
     }
-    
-    public static void clearPlayableMap() {
+
+    public void clearPlayableMap() {
         playableMap.clear();
     }
 
     public void printPlayableMap() {
         System.out.println(playableMap.toString());
     }
-    
+
     // Bounds
     public void setCharStartFinish(int charStartCol, int charStartRow, int charFinishCol, int charFinishRow) {
         this.charStartCol = charStartCol;
@@ -145,8 +128,8 @@ public class Level {
         this.charFinishRow = charFinishRow;
         endPosition = new Point(this.charFinishCol, this.charFinishRow);
     }
-    
-    public static Point getEndPosition() {
+
+    public Point getEndPosition() {
         return endPosition;
     }
 
@@ -181,55 +164,40 @@ public class Level {
     public int getCharFinishRow() {
         return this.charFinishRow;
     }
-    
+
     // Sounds
     public void setStepSoundPath(String stepSoundPath) {
         this.stepSoundPath = stepSoundPath;
-    }
-
-    public String getStepSoundPath() {
-        return this.stepSoundPath;
-    }
-
-    public SoundManager getLevelStepSound() {
-        return this.levelStepSound;
     }
 
     public void setMusicPath(String musicPath) {
         this.musicPath = musicPath;
     }
 
-    public String getMusicPath() {
-        return this.musicPath;
+    public void playMusic() {
+        SoundManager.get().startMusic(musicPath);
     }
 
-    public void playMusic() {
-        // Background music
-        Thread thread = new Thread(new Runnable() {
-            @Override
-            public void run() {
-                levelMusic.startMusic(getMusicPath());
-            }
-        });
-        thread.start();
-    }
-    
     // Input
     protected void inputEvent() {
         getGameScene().setOnKeyPressed(new EventHandler<KeyEvent>() {
             @Override
             public void handle(KeyEvent event) {
-                getLevelStepSound().stopEffect();
-                PlayerInput.keyPressed(event);
-                getLevelStepSound().startEffect(getStepSoundPath());
+                SoundManager.get().stopEffect();
+                PlayerInput.get().keyPressed(event);
+                SoundManager.get().startEffect(stepSoundPath);
             }
         });
 
         getGameScene().setOnKeyReleased(new EventHandler<KeyEvent>() {
             @Override
             public void handle(KeyEvent event) {
-                PlayerInput.keyReleased(event);
+                PlayerInput.get().keyReleased(event);
             }
         });
+    }
+    
+    public static Level get() {
+        return level;
     }
 }

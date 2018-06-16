@@ -16,6 +16,7 @@ public class LevelOne extends Level {
             21, Utilities.W / 1.3, Utilities.H / 2, 0, 80000000);
 
     public LevelOne() {
+        System.out.println("L1");
         setStepSoundPath("res/songs/stepSound.wav");
         setMusicPath("res/songs/levelOneMusic.mp3");
         playMusic();
@@ -24,11 +25,10 @@ public class LevelOne extends Level {
 
         setMapBounds(8, 12, 10, 14);
         setCharStartFinish(10, 16, 10, 8);
-        setPlayableMap();        
 
         setBackground("file:res/levelOne/levelOne.png");
 
-        PlayerGraphic.playerSetup(charStartCol, charStartRow);
+        PlayerGraphic.get().playerSetup(getCharStartCol(), getCharStartRow());
 
         obstacle.addObstacleToGrid("file:res/obstacles/obstacleBarrel.png", 21, 14.61, 11, 14);
         obstacle.addObstacleToGrid("file:res/obstacles/obstacleBarrel.png", 21, 14.61, 12, 14);
@@ -37,15 +37,15 @@ public class LevelOne extends Level {
         obstacle.addObstacleToGrid("file:res/obstacles/obstacleBarrel.png", 21, 14.61, 8, 10);
         obstacle.addObstacleToGrid("file:res/obstacles/obstacleBarrel.png", 21, 14.61, 9, 10);
         
-        modifyPlayableMap();
+        setPlayableMap();        
         printPlayableMap();
         
         root.getChildren().add(background);
         movingShip.addOneDirectionImageToPane(root);
         movingFish.addFishImageToPane(root);
         movingWaterFlowers.addOneDirectionImageToPane(root);
-        Score.startScore();
-        Score.addScoreToPane(root);
+        Score.get().startScore();
+        Score.get().addScoreToPane(root);
         root.getChildren().add(getGrid());
 
         inputEvent();

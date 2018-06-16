@@ -18,30 +18,19 @@ import javafx.util.Duration;
 import javafx.animation.FadeTransition;
 import utilities.Utilities;
 import view.animations.CharAnimation;
-import view.animations.FireworksAnimation;
 import view.animations.FishAnimation;
 import view.animations.OneDirectionAnimation;
 import view.generic.Tutorial;
 
-/**
- * 
- * @author emanu
- *
- */
 public class StartMenu {
 
     private StackPane root = new StackPane();
     public Scene menuScene = new Scene(root);
 
-    private static ControllerImpl controller = new ControllerImpl();
-
     private Button startBtn = new Button("Play!");
     private Button settingsBtn = new Button("Settings");
     private Button quitBtn = new Button("Quit");
     private VBox buttonContainer = new VBox();
-
-    private SoundManager menuMusic = new SoundManager();
-    private SoundManager buttonMusic = new SoundManager();
 
     private ImageView backgroundStartMenu = new ImageView(new Image("file:res/images/backgroundStartMenu.png"));
 
@@ -57,14 +46,7 @@ public class StartMenu {
             Utilities.H / 10);
 
     public StartMenu() {
-        // Set song
-        Thread thread = new Thread(new Runnable() {
-            @Override
-            public void run() {
-                menuMusic.startMusic("res/songs/menuMusic.mp3");
-            }
-        });
-        thread.start();
+        SoundManager.get().startMusic("res/songs/menuMusic.mp3");
 
         // Set CSS
         menuScene.getStylesheets().add(getClass().getResource("styleStartMenu.css").toExternalForm());
@@ -114,8 +96,8 @@ public class StartMenu {
         startBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent e) {
-                menuMusic.stopMusic();
-                SceneManager.sceneSetter(new Tutorial().tutorialScene);
+                SoundManager.get().stopMusic();
+                SceneManager.get().sceneSetter(new Tutorial().tutorialScene);
             }
         });
 
@@ -123,7 +105,7 @@ public class StartMenu {
         settingsBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent e) {
-                SceneManager.sceneSetter(new SettingsMenu().settingsScene);
+                SceneManager.get().sceneSetter(new SettingsMenu().settingsScene);
             }
         });
 
@@ -131,26 +113,28 @@ public class StartMenu {
         quitBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent e) {
-                controller.quit();
+                ControllerImpl.get().quit();
             }
         });
 
         startBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
             @Override
             public void handle(MouseEvent e) {
-                buttonMusic.startEffect("res/songs/buttonSound.mp3");
+                SoundManager.get().startEffect("res/songs/buttonSound.mp3");
             }
         });
+        
         settingsBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
             @Override
             public void handle(MouseEvent e) {
-                buttonMusic.startEffect("res/songs/buttonSound.mp3");
+                SoundManager.get().startEffect("res/songs/buttonSound.mp3");
             }
         });
+        
         quitBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
             @Override
             public void handle(MouseEvent e) {
-                buttonMusic.startEffect("res/songs/buttonSound.mp3");
+                SoundManager.get().startEffect("res/songs/buttonSound.mp3");
             }
         });
     }

@@ -17,8 +17,10 @@ public class FishAnimation {
     private double fishX;
     private double fishY;
     private ImageView fishImage = new ImageView(new Image("file:res/fishAnimationFrame/fish_tiny.png"));
-    public static AnimationTimer fishTimer;
-    public static Animation fishAnimation;
+    private AnimationTimer fishTimer;
+    private Animation fishAnimation;
+    private Animation fishStaticAnimation;
+    private FadeTransition fishStaticFadeIn;
 
     public FishAnimation(int WTile, int HTile, double SouthLimit, double NorthLimit, double EastLimit,
             double WestLimit) {
@@ -90,7 +92,7 @@ public class FishAnimation {
     }
 
     private void setFishAnimationNoMove(double translateX, double tranlasteY) {
-        Animation fishStaticAnimation = new SpriteAnimation(fishImage, Duration.millis(1), 0, 8, 8, 0, 0, 26, 26);
+        fishStaticAnimation = new SpriteAnimation(fishImage, Duration.millis(1), 0, 8, 8, 0, 0, 26, 26);
         fishStaticAnimation.play();
         fishStaticAnimation = new SpriteAnimation(fishImage, Duration.millis(1500), Animation.INDEFINITE, 8, 8, 0, 0,
                 26, 26);
@@ -98,7 +100,7 @@ public class FishAnimation {
         fishImage.setTranslateX(translateX);
         fishImage.setTranslateY(tranlasteY);
         fishImage.setRotate(270);
-        FadeTransition fishStaticFadeIn = new FadeTransition(Duration.millis(3000), fishImage);
+        fishStaticFadeIn = new FadeTransition(Duration.millis(3000), fishImage);
         fishStaticFadeIn.setFromValue(0.0);
         fishStaticFadeIn.setToValue(1.0);
         fishStaticFadeIn.setCycleCount(Animation.INDEFINITE);

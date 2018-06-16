@@ -20,12 +20,12 @@ public class FireworksAnimation {
 
     private double fireworksX;
     private double fireworksY;
-    Random r = new Random();
+    private Random r = new Random();
     private double color;
     private ImageView fireworksImage = new ImageView(new Image("file:res/fireworksAnimationFrame/FireworksFrame.png"));
-    private  AnimationTimer FireworksTimer;
-    private  Animation fireworksAnimation;
-    ColorAdjust colorAdjust = new ColorAdjust();
+    private AnimationTimer FireworksTimer;
+    private Animation fireworksAnimation;
+    private ColorAdjust colorAdjust = new ColorAdjust();
 
     public FireworksAnimation(int WTile, int HTile, double startX, double startY, int duration) {
         setfireworksImageDimension(WTile, HTile);

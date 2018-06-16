@@ -23,21 +23,14 @@ public class GameOver {
     private StackPane root = new StackPane();
     public Scene gameOverScene = new Scene(root);
     private ImageView backgroundImg = new ImageView(new Image("file:res/images/gameOver.png"));
-    Button continueBtn = new Button("Restart");
-    VBox buttonContainer = new VBox();
-    private SoundManager gameStatusMusic = new SoundManager();
-    private SoundManager buttonMusic = new SoundManager();
+    private Button continueBtn = new Button("Restart");
+    private VBox buttonContainer = new VBox();
+    private FadeTransition buttonContainerFadeIn = new FadeTransition(Duration.millis(1500), buttonContainer);
 
     public GameOver() {
         // Background music
-        Thread thread = new Thread(new Runnable() {
-            @Override
-            public void run() {
-                gameStatusMusic.startEffect("res/songs/gameOverSound.mp3");
-            }
-        });
-        thread.start();
-        
+        SoundManager.get().startEffect("res/songs/gameOverSound.mp3");
+
         // Set CSS
         gameOverScene.getStylesheets().add(getClass().getResource("styleGameOver.css").toExternalForm());
         continueBtn.setId("continueBtn");
@@ -60,7 +53,6 @@ public class GameOver {
         buttonContainer.setSpacing(Utilities.H / 50);
 
         // Set button container fade
-        FadeTransition buttonContainerFadeIn = new FadeTransition(Duration.millis(1500), buttonContainer);
         buttonContainerFadeIn.setFromValue(0.0);
         buttonContainerFadeIn.setToValue(1.0);
         buttonContainerFadeIn.play();
@@ -73,16 +65,16 @@ public class GameOver {
         continueBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent e) {
-                LevelManager.resetLevels();
-                PlayerInput.setRepeat(0);
-                SceneManager.sceneSetter(LevelManager.chooseLevel().getGameScene());
+                LevelManager.get().restartLevel();
+                PlayerInput.get().setRepeat(0);
+                SceneManager.get().sceneSetter(LevelManager.get().chooseLevel().getGameScene());
             }
         });
 
         continueBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
             @Override
             public void handle(MouseEvent e) {
-                buttonMusic.startEffect("res/songs/buttonSound.mp3");
+                SoundManager.get().startEffect("res/songs/buttonSound.mp3");
             }
         });
     }

@@ -11,27 +11,25 @@ import utilities.Utilities;
 
 public class Score {
 
-    private static int score = 0;
+    private static final Score score = new Score();
+    private static int time;
     private static Text t = new Text();
     private static Timeline scoreTimer;
 
-    public Score() {
-    }
-
-    public static void startScore() {
+    public void startScore() {
         scoreTimer = new Timeline(new KeyFrame(Duration.seconds(1), new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent event) {
-                score++;
-                t.setText("Time: " + score);
+                time++;
+                t.setText("Time: " + time);
             }
         }));
         scoreTimer.setCycleCount(Timeline.INDEFINITE);
         scoreTimer.play();
     }
 
-    public static void addScoreToPane(Pane root) {
-        t.setText("Time: " + score);
+    public void addScoreToPane(Pane root) {
+        t.setText("Time: " + time);
         t.setStyle(String.format("-fx-font-size: %dpx;"
                 + " -fx-fill: #fea056;"
                 + " -fx-font-family: \"Impact\";"
@@ -44,11 +42,15 @@ public class Score {
         t.setTranslateX(Utilities.W / 42);
     }
 
-    public static void stopTimer() {
+    public void stopTimer() {
         scoreTimer.stop();
     }
     
-    public static void resetTimer() {
-        score = 0;
+    public void resetTimer() {
+        time = 0;
+    }
+
+    public static Score get() {
+        return score;
     }
 }

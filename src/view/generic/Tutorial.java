@@ -23,12 +23,11 @@ public class Tutorial {
     private StackPane root = new StackPane();
     public Scene tutorialScene = new Scene(root);
     private ImageView backgroundImg = new ImageView(new Image("file:res/images/tutorial.png"));
-    Button continueBtn = new Button("Continue");
-    VBox buttonContainer = new VBox();
-    private SoundManager buttonMusic = new SoundManager();
+    private Button continueBtn = new Button("Continue");
+    private VBox buttonContainer = new VBox();
+    private FadeTransition buttonContainerFadeIn = new FadeTransition(Duration.millis(1500), buttonContainer);
 
     public Tutorial() {
-        
         // Set CSS
         tutorialScene.getStylesheets().add(getClass().getResource("styleTutorial.css").toExternalForm());
         continueBtn.setId("continueBtn");
@@ -51,7 +50,6 @@ public class Tutorial {
         buttonContainer.setSpacing(Utilities.H / 50);
 
         // Set button container fade
-        FadeTransition buttonContainerFadeIn = new FadeTransition(Duration.millis(1500), buttonContainer);
         buttonContainerFadeIn.setFromValue(0.0);
         buttonContainerFadeIn.setToValue(1.0);
         buttonContainerFadeIn.play();
@@ -64,14 +62,15 @@ public class Tutorial {
         continueBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent e) {
-                SceneManager.sceneSetter(LevelManager.chooseLevel().getGameScene());
+                LevelManager.get().restartLevel();
+                SceneManager.get().sceneSetter(LevelManager.get().chooseLevel().getGameScene());
             }
         });
 
         continueBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
             @Override
             public void handle(MouseEvent e) {
-                buttonMusic.startEffect("res/songs/buttonSound.mp3");
+                SoundManager.get().startEffect("res/songs/buttonSound.mp3");
             }
         });
     }

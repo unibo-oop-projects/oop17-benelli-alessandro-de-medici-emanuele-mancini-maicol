@@ -7,33 +7,33 @@ import view.Score;
 public class LevelTwo extends Level {
 
     public LevelTwo() {
+        System.out.println("L2");
         setStepSoundPath("res/songs/stepSound.wav");
         setMusicPath("res/songs/levelOneMusic.mp3");
         playMusic();
 
         setGame();
 
-        setMapBounds(6, 14, 9, 12);
-        setCharStartFinish(10, 14, 10, 7);
-        setPlayableMap();        
+        setMapBounds(6, 14, 8, 11);
+        setCharStartFinish(10, 13, 10, 6);
 
         setBackground("file:res/levelTwo/levelTwo.png");
 
-        PlayerGraphic.playerSetup(charStartCol, charStartRow);
+        PlayerGraphic.get().playerSetup(getCharStartCol(), getCharStartRow());
 
-        obstacle.addObstacleToGrid("file:res/obstacles/obstacleFlower.png", 21, 14.61, 6, 9);
-        obstacle.addObstacleToGrid("file:res/obstacles/obstacleFlower.png", 21, 14.61, 7, 11);
-        obstacle.addObstacleToGrid("file:res/obstacles/obstacleBush.png", 21, 14.61, 9, 11);
-        obstacle.addObstacleToGrid("file:res/obstacles/obstacleRock.png", 21, 14.61, 9, 12);
-        obstacle.addObstacleToGrid("file:res/obstacles/obstacleBush.png", 21, 14.61, 12, 10);
-        obstacle.addObstacleToGrid("file:res/obstacles/obstacleRock.png", 21, 14.61, 12, 11);
-        
-        modifyPlayableMap();
+        obstacle.addObstacleToGrid("file:res/obstacles/obstacleFlowers.png", 21, 21, 6, 8);
+        obstacle.addObstacleToGrid("file:res/obstacles/obstacleFlowers.png", 21, 21, 7, 10);
+        obstacle.addObstacleToGrid("file:res/obstacles/obstacleBush.png", 21, 21, 9, 10);
+        obstacle.addObstacleToGrid("file:res/obstacles/obstacleRock.png", 21, 21, 9, 11);
+        obstacle.addObstacleToGrid("file:res/obstacles/obstacleBush.png", 21, 21, 12, 9);
+        obstacle.addObstacleToGrid("file:res/obstacles/obstacleRock.png", 21, 21, 12, 10);
+
+        setPlayableMap();
         printPlayableMap();
-        
+
         root.getChildren().add(background);
-        Score.startScore();
-        Score.addScoreToPane(root);
+        Score.get().startScore();
+        Score.get().addScoreToPane(root);
         root.getChildren().add(getGrid());
 
         inputEvent();

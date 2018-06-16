@@ -10,13 +10,8 @@ import utilities.Utilities;
 public class CharAnimation {
     // Image
     private ImageView charImage = new ImageView(new Image("file:res/charAnimationFrame/char.png"));
-    public static Animation charAnimation;
+    private Animation charAnimation;
 
-    /**
-     * 
-     * @param WTile
-     * @param HTile
-     */
     public CharAnimation(int WTile, int HTile, double translateX, double translateY) {
         setCharImageDimension(WTile, HTile);
         setCharAnimationNoMove(translateX, translateY);

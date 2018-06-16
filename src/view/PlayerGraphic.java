@@ -13,49 +13,54 @@ import view.animations.SpriteAnimation;
 
 public class PlayerGraphic {
 
+    private static final PlayerGraphic playerGraphic = new PlayerGraphic();
     public static final ImageView charFrames = new ImageView(new Image("file:res/charAnimationFrame/charMovement.png"));
     private static Animation character;
 
-    public static void charUp(double duration) {
+    public void charUp(double duration) {
         character = new SpriteAnimation(charFrames, Duration.millis(1), 0, 5, 6, 112, 288, 56, 96);
         character.play();
         character = new SpriteAnimation(charFrames, Duration.millis(duration), 1, 5, 6, 112, 288, 56, 96);
         character.play();
     }
 
-    public static void charDown(double duration) {
+    public void charDown(double duration) {
         character = new SpriteAnimation(charFrames, Duration.millis(1), 0, 5, 6, 112, 0, 56, 96);
         character.play();
         character = new SpriteAnimation(charFrames, Duration.millis(duration), 1, 5, 6, 112, 0, 56, 96);
         character.play();
     }
 
-    public static void charLeft(double duration) {
+    public void charLeft(double duration) {
         character = new SpriteAnimation(charFrames, Duration.millis(1), 0, 4, 6, 112, 96, 56, 96);
         character.play();
         character = new SpriteAnimation(charFrames, Duration.millis(duration), 1, 4, 6, 112, 96, 56, 96);
         character.play();
     }
 
-    public static void charRight(double duration) {
+    public void charRight(double duration) {
         character = new SpriteAnimation(charFrames, Duration.millis(1), 0, 4, 6, 112, 192, 56, 96);
         character.play();
         character = new SpriteAnimation(charFrames, Duration.millis(duration), 1, 4, 6, 112, 192, 56, 96);
         character.play();
     }
 
-    public static void playerSetup(int column, int row) {
+    public void playerSetup(int column, int row) {
         charFrames.setFitWidth((double) Utilities.W / 21.5);
         charFrames.setFitHeight((double) Utilities.H / 12);
-        Level.getGrid().add(charFrames, column, row);
+        Level.get().getGrid().add(charFrames, column, row);
         GridPane.setValignment(charFrames, VPos.BOTTOM);
 
-        Player.setCharacterX(GridPane.getColumnIndex(PlayerGraphic.charFrames));
-        Player.setCharacterY(GridPane.getRowIndex(PlayerGraphic.charFrames));
+        Player.get().setCharacterX(GridPane.getColumnIndex(charFrames));
+        Player.get().setCharacterY(GridPane.getRowIndex(charFrames));
         charDown(1);
     }
 
-    public static void stopAnimation() {
+    public void stopAnimation() {
         character.stop();
+    }
+
+    public static PlayerGraphic get() {
+        return playerGraphic;
     }
 }
