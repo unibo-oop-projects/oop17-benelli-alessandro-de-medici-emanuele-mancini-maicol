@@ -24,7 +24,7 @@ public class LevelComplete {
     private StackPane root = new StackPane();
     public Scene levelCompleteScene = new Scene(root);
     private ImageView backgroundImg = new ImageView(new Image("file:res/images/levelComplete.png"));
-    private Button continueBtn = new Button("Restart");
+    private Button continueBtn = new Button("Continue");
     private VBox buttonContainer = new VBox();
     private FadeTransition buttonContainerFadeIn = new FadeTransition(Duration.millis(1500), buttonContainer);
 
