@@ -19,9 +19,11 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.util.Duration;
 import utilities.Utilities;
+import view.PlayerGraphic;
 
 public class SettingsMenu {
-
+    
+    private static final SettingsMenu settingsMenu = new SettingsMenu();
     private StackPane root = new StackPane();
     public Scene settingsScene = new Scene(root);
     private Button returnBtn = new Button("Back to Menu");
@@ -77,7 +79,7 @@ public class SettingsMenu {
         returnBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent e) {
-                SceneManager.get().sceneSetter(new StartMenu().menuScene);
+                SceneManager.get().sceneSetter(StartMenu.get().menuScene);
             }
         });
 
@@ -87,5 +89,9 @@ public class SettingsMenu {
                 SoundManager.get().startEffect("res/songs/buttonSound.mp3");
             }
         });
+    }
+    
+    public static SettingsMenu get() {
+        return settingsMenu;
     }
 }

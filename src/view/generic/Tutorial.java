@@ -17,9 +17,11 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.util.Duration;
 import utilities.Utilities;
+import view.PlayerGraphic;
 
 public class Tutorial {
 
+    private static final Tutorial tutorial = new Tutorial();
     private StackPane root = new StackPane();
     public Scene tutorialScene = new Scene(root);
     private ImageView backgroundImg = new ImageView(new Image("file:res/images/tutorial.png"));
@@ -73,5 +75,9 @@ public class Tutorial {
                 SoundManager.get().startEffect("res/songs/buttonSound.mp3");
             }
         });
+    }
+    
+    public static Tutorial get() {
+        return tutorial;
     }
 }

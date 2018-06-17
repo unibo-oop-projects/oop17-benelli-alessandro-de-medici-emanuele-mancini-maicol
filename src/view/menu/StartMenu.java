@@ -17,12 +17,15 @@ import javafx.scene.layout.VBox;
 import javafx.util.Duration;
 import javafx.animation.FadeTransition;
 import utilities.Utilities;
+import view.PlayerGraphic;
 import view.animations.CharAnimation;
 import view.animations.FishAnimation;
 import view.animations.OneDirectionAnimation;
 import view.generic.Tutorial;
 
 public class StartMenu {
+    
+    private static final StartMenu startMenu = new StartMenu();
 
     private StackPane root = new StackPane();
     public Scene menuScene = new Scene(root);
@@ -97,7 +100,7 @@ public class StartMenu {
             @Override
             public void handle(ActionEvent e) {
                 SoundManager.get().stopMusic();
-                SceneManager.get().sceneSetter(new Tutorial().tutorialScene);
+                SceneManager.get().sceneSetter(Tutorial.get().tutorialScene);
             }
         });
 
@@ -105,7 +108,7 @@ public class StartMenu {
         settingsBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent e) {
-                SceneManager.get().sceneSetter(new SettingsMenu().settingsScene);
+                SceneManager.get().sceneSetter(SettingsMenu.get().settingsScene);
             }
         });
 
@@ -137,5 +140,9 @@ public class StartMenu {
                 SoundManager.get().startEffect("res/songs/buttonSound.mp3");
             }
         });
+    }
+    
+    public static StartMenu get() {
+        return startMenu;
     }
 }
