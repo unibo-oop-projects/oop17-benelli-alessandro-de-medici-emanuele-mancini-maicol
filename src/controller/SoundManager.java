@@ -7,80 +7,71 @@ import utilities.Utilities;
 
 public class SoundManager {
 
-    private static SoundManager soundManager;
-    private static MediaPlayer mediaPlayer;
-    private static MediaPlayer soundEffect;
-    private static boolean isPlaying = false;
-    private static double musicVolume = Utilities.MUSIC_VOLUME;
-    private static double effectVolume = Utilities.MUSIC_VOLUME + Utilities.EFFECT_VOLUME_DELTA;
+    private static final SoundManager SINGLETON = new SoundManager();
+    private Media music;
+    private Media effect;
+    private MediaPlayer musicPlayer;
+    private MediaPlayer effectPlayer;
+    private boolean isPlaying;
+    private double musicVolume = Utilities.MUSIC_VOLUME;
+    private double effectVolume = Utilities.MUSIC_VOLUME + Utilities.EFFECT_VOLUME_DELTA;
 
     public void startMusic(String string) {
-        if (!isPlaying) {
-            isPlaying = true;
-            String bip = string;
-            Media hit = new Media(Paths.get(bip).toUri().toString());
-            mediaPlayer = new MediaPlayer(hit);
-            mediaPlayer.setCycleCount(MediaPlayer.INDEFINITE);
+        if (!this.isPlaying) {
+            this.isPlaying = true;
+            this.music = new Media(Paths.get(string).toUri().toString());
+            this.musicPlayer = new MediaPlayer(this.music);
+            this.musicPlayer.setCycleCount(MediaPlayer.INDEFINITE);
             setMusicVolume();
-            mediaPlayer.play();
+            this.musicPlayer.play();
         }
     }
 
     public void startEffect(String string) {
-        String bip = string;
-        Media hit = new Media(Paths.get(bip).toUri().toString());
-        soundEffect = new MediaPlayer(hit);
+        this.effect = new Media(Paths.get(string).toUri().toString());
+        this.effectPlayer = new MediaPlayer(this.effect);
         setEffectVolume();
-        soundEffect.play();
+        this.effectPlayer.play();
     }
 
     public void stopMusic() {
-        setIsPlaying(false);
-        mediaPlayer.stop();
+        if (this.isPlaying) {
+            this.isPlaying = false;
+            this.musicPlayer.stop();
+        }
     }
 
     public void stopEffect() {
-        soundEffect.stop();
+        this.effectPlayer.stop();
     }
 
-    public boolean getIsPlaying() {
-        return isPlaying;
-    }
-    
-    public void setIsPlaying(boolean currentStatus) {
-        isPlaying = currentStatus;
-    }
-    
     public double getMusicVolume() {
-        return musicVolume;
+        return this.musicVolume;
     }
 
     public double getEffectVolume() {
-        return effectVolume;
+        return this.effectVolume;
     }
 
-    public void updateMusicVolume(double volume) {
-        musicVolume = volume;
+    public void updateMusicVolume(final double volume) {
+        this.musicVolume = volume;
         setMusicVolume();
     }
 
-    public void updateEffectVolume(double volume) {
-        effectVolume = volume;
+    public void updateEffectVolume(final double volume) {
+        this.effectVolume = volume;
         setEffectVolume();
     }
 
     private void setMusicVolume() {
-        mediaPlayer.setVolume(getMusicVolume());
+        this.musicPlayer.setVolume(getMusicVolume());
     }
 
     private void setEffectVolume() {
-        soundEffect.setVolume(getEffectVolume());
+        this.effectPlayer.setVolume(getEffectVolume());
     }
 
     public static SoundManager get() {
-        if (soundManager == null) {
-            soundManager = new SoundManager();
-        }
-        return soundManager;
+        return SINGLETON;
     }
 }

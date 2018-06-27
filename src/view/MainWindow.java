@@ -10,7 +10,6 @@ public class MainWindow extends Application {
 
     private Stage defaultStage;
 
-    @Override
     public void start(Stage stage) {
         this.defaultStage = stage;
         SceneManager.get().setApplicationStage(this.defaultStage);
@@ -20,7 +19,7 @@ public class MainWindow extends Application {
         this.defaultStage.setHeight(Utilities.H);
         this.defaultStage.centerOnScreen();
         this.defaultStage.setResizable(true);
-        this.defaultStage.setScene(new StartMenu().menuScene);
+        SceneManager.get().sceneSetter(StartMenu.get().menuScene);
         this.defaultStage.show();
     }
 }

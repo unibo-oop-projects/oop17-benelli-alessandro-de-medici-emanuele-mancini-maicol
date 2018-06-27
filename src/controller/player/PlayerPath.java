@@ -7,14 +7,13 @@ import java.util.Map;
 import controller.GameStatus;
 import controller.LevelManager;
 import javafx.scene.image.ImageView;
-import model.level.Level;
 import model.obstacle.Obstacle;
 import model.player.Player;
 
 public class PlayerPath {
 
-    private static final PlayerPath playerPath = new PlayerPath();
-    private static List<Point> playerPositions = new ArrayList<Point>();
+    private static final PlayerPath SINGLETON = new PlayerPath();
+    private List<Point> playerPositions = new ArrayList<Point>();
 
     public void savePath() {
         playerPositions.add(Player.get().getPlayerPosition());
@@ -27,22 +26,22 @@ public class PlayerPath {
             }
         }
 
-        if (Player.get().getPlayerPosition().equals(Level.get().getEndPosition())) {
+        if (Player.get().getPlayerPosition().equals(LevelManager.get().chooseLevel().getEndPosition())) {
             checkVictory();
         }
     }
-    
+
     public void checkVictory() {
-        if (playerPositions.containsAll(Level.get().getPlayableMap())) {
+        if (playerPositions.containsAll(LevelManager.get().chooseLevel().getPlayableMap())) {
             GameStatus.get().levelSuccess();
         } else {
             GameStatus.get().gameOver();
         }
     }
-    
+
     public boolean checkObstacle(final int x, final int y) {
         Point pnt = new Point(Player.get().getCharacterX() + x, Player.get().getCharacterY() + y);
-        
+
         for (Map.Entry<Point, ImageView> obstacle : Obstacle.get().getObstaclePositions().entrySet()) {
             if ((obstacle.getKey()).equals(pnt)) {
                 return true;
@@ -71,8 +70,8 @@ public class PlayerPath {
     public void printPlayerPath() {
         System.out.println(playerPositions.toString());
     }
-    
+
     public static PlayerPath get() {
-        return playerPath;
+        return SINGLETON;
     }
 }

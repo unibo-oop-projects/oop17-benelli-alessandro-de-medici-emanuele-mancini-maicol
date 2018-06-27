@@ -15,17 +15,16 @@ import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.RowConstraints;
 import model.obstacle.Obstacle;
+import view.Score;
 
 public class Level {
-    
-    private static final Level level = new Level();
     protected AnchorPane root;
-    private static GridPane grid;
+    public static GridPane grid;
     protected Scene gameScene;
     protected ImageView background;
     protected String stepSoundPath;
     protected String musicPath;
-    protected static Obstacle obstacle = new Obstacle();
+    protected Obstacle obstacle = new Obstacle();
     private int mapBoundMinX;
     private int mapBoundMaxX;
     private int mapBoundMinY;
@@ -34,21 +33,26 @@ public class Level {
     private int charStartRow;
     private int charFinishCol;
     private int charFinishRow;
-    private static List<Point> playableMap = new ArrayList<Point>();
-    private static Point endPosition;
-
-    public void setGame() {
-        System.out.println("L");
+    private List<Point> playableMap = new ArrayList<Point>();
+    private Point endPosition;
+    
+    public Level() {
         this.root = new AnchorPane();
         this.gameScene = new Scene(this.root);
         grid = new GridPane();
         setGrid(21, 21);
-        setGridVisible(true);
+        setGridVisible(false);
 
         AnchorPane.setLeftAnchor(grid, 0.0);
         AnchorPane.setRightAnchor(grid, 0.0);
         AnchorPane.setTopAnchor(grid, 0.0);
         AnchorPane.setBottomAnchor(grid, 0.0);
+    }
+
+    public void resetGrid() {
+        grid.getChildren().clear();
+        root.getChildren().remove(grid);
+        root.getChildren().remove(Score.get().getText());
     }
 
     public AnchorPane getRoot() {
@@ -183,9 +187,9 @@ public class Level {
         getGameScene().setOnKeyPressed(new EventHandler<KeyEvent>() {
             @Override
             public void handle(KeyEvent event) {
-                SoundManager.get().stopEffect();
+                //SoundManager.get().stopEffect();
                 PlayerInput.get().keyPressed(event);
-                SoundManager.get().startEffect(stepSoundPath);
+                //SoundManager.get().startEffect(stepSoundPath);
             }
         });
 
@@ -194,10 +198,7 @@ public class Level {
             public void handle(KeyEvent event) {
                 PlayerInput.get().keyReleased(event);
             }
-        });
+        });    
     }
-    
-    public static Level get() {
-        return level;
-    }
+
 }

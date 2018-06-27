@@ -13,7 +13,7 @@ import view.animations.SpriteAnimation;
 
 public class PlayerGraphic {
 
-    private static final PlayerGraphic playerGraphic = new PlayerGraphic();
+    private static final PlayerGraphic SINGLETON = new PlayerGraphic();
     public static final ImageView charFrames = new ImageView(new Image("file:res/charAnimationFrame/charMovement.png"));
     private static Animation character;
 
@@ -48,7 +48,7 @@ public class PlayerGraphic {
     public void playerSetup(int column, int row) {
         charFrames.setFitWidth((double) Utilities.W / 21.5);
         charFrames.setFitHeight((double) Utilities.H / 12);
-        Level.get().getGrid().add(charFrames, column, row);
+        Level.grid.add(charFrames, column, row);
         GridPane.setValignment(charFrames, VPos.BOTTOM);
 
         Player.get().setCharacterX(GridPane.getColumnIndex(charFrames));
@@ -61,6 +61,6 @@ public class PlayerGraphic {
     }
 
     public static PlayerGraphic get() {
-        return playerGraphic;
+        return SINGLETON;
     }
 }

@@ -19,20 +19,27 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.util.Duration;
 import utilities.Utilities;
-import view.PlayerGraphic;
 
 public class SettingsMenu {
-    
-    private static final SettingsMenu settingsMenu = new SettingsMenu();
-    private StackPane root = new StackPane();
-    public Scene settingsScene = new Scene(root);
-    private Button returnBtn = new Button("Back to Menu");
-    private VBox buttonContainer = new VBox();
-    private ImageView backgroundSettingsMenu = new ImageView(new Image("file:res/images/backgroundSettingsMenu.png"));
-    private Slider volumeSlider = new Slider();
-    private FadeTransition buttonContainerFadeIn = new FadeTransition(Duration.millis(1000), buttonContainer);
+
+    private static final SettingsMenu SINGLETON = new SettingsMenu();
+    private StackPane root;
+    public Scene settingsScene;
+    private Button returnBtn;
+    private VBox buttonContainer;
+    private ImageView backgroundSettingsMenu;
+    private Slider volumeSlider;
+    private FadeTransition buttonContainerFadeIn;
 
     public SettingsMenu() {
+        root = new StackPane();
+        settingsScene = new Scene(root);
+        returnBtn = new Button("Back to Menu");
+        buttonContainer = new VBox();
+        backgroundSettingsMenu = new ImageView(new Image("file:res/images/backgroundSettingsMenu.png"));
+        volumeSlider = new Slider();
+        buttonContainerFadeIn = new FadeTransition(Duration.millis(1000), buttonContainer);
+
         // Set CSS
         settingsScene.getStylesheets().add(getClass().getResource("styleSettings.css").toExternalForm());
         returnBtn.setId("returnBtn");
@@ -67,10 +74,11 @@ public class SettingsMenu {
         volumeSlider.valueProperty().addListener(new ChangeListener<Number>() {
             public void changed(ObservableValue<? extends Number> ov, Number old_val, Number new_val) {
                 SoundManager.get().updateMusicVolume((double) new_val);
-                SoundManager.get().updateEffectVolume(SoundManager.get().getMusicVolume() + Utilities.EFFECT_VOLUME_DELTA);
+                SoundManager.get()
+                        .updateEffectVolume(SoundManager.get().getMusicVolume() + Utilities.EFFECT_VOLUME_DELTA);
             }
         });
-        
+
         root.getChildren().add(backgroundSettingsMenu);
         root.getChildren().add(buttonContainer);
         root.getChildren().add(volumeSlider);
@@ -90,8 +98,8 @@ public class SettingsMenu {
             }
         });
     }
-    
+
     public static SettingsMenu get() {
-        return settingsMenu;
+        return SINGLETON;
     }
 }

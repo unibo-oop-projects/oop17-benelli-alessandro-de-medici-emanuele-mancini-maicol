@@ -17,38 +17,42 @@ import javafx.scene.layout.VBox;
 import javafx.util.Duration;
 import javafx.animation.FadeTransition;
 import utilities.Utilities;
-import view.PlayerGraphic;
 import view.animations.CharAnimation;
 import view.animations.FishAnimation;
 import view.animations.OneDirectionAnimation;
 import view.generic.Tutorial;
 
 public class StartMenu {
-    
-    private static final StartMenu startMenu = new StartMenu();
 
-    private StackPane root = new StackPane();
-    public Scene menuScene = new Scene(root);
-
-    private Button startBtn = new Button("Play!");
-    private Button settingsBtn = new Button("Settings");
-    private Button quitBtn = new Button("Quit");
-    private VBox buttonContainer = new VBox();
-
-    private ImageView backgroundStartMenu = new ImageView(new Image("file:res/images/backgroundStartMenu.png"));
-
-    private FishAnimation movingFish = new FishAnimation(42, 42, Utilities.H / 4, -Utilities.H / 6, Utilities.W / 3,
-            -Utilities.W / 3);
-    private FishAnimation noMovingFish = new FishAnimation(42, 42, Utilities.W / 4 + ((Utilities.W / 42) * 6),
-            Utilities.H / 9);
-
-    private OneDirectionAnimation movingLeaf = new OneDirectionAnimation("file:res/images/leaf.png", 84, 84,
-            -Utilities.W / 2 + (Utilities.W / (42) * 4), Utilities.H / 3, 215, 40000000);
-
-    private CharAnimation noMovingChar = new CharAnimation(42, 21, Utilities.W / 2 - Utilities.W / (42),
-            Utilities.H / 10);
+    private static final StartMenu SINGLETON = new StartMenu();
+    private StackPane root;
+    public Scene menuScene;
+    private Button startBtn;
+    private Button settingsBtn;
+    private Button quitBtn;
+    private VBox buttonContainer;
+    private FadeTransition buttonContainerFadeIn;
+    private ImageView backgroundStartMenu;
+    private FishAnimation movingFish;
+    private FishAnimation noMovingFish;
+    private OneDirectionAnimation movingLeaf;
+    private CharAnimation noMovingChar;
 
     public StartMenu() {
+        root = new StackPane();
+        menuScene = new Scene(root);
+        startBtn = new Button("Play!");
+        settingsBtn = new Button("Settings");
+        quitBtn = new Button("Quit");
+        buttonContainer = new VBox();
+        backgroundStartMenu = new ImageView(new Image("file:res/images/backgroundStartMenu.png"));
+        movingFish = new FishAnimation(42, 42, Utilities.H / 4, -Utilities.H / 6, Utilities.W / 3, -Utilities.W / 3);
+        noMovingFish = new FishAnimation(42, 42, Utilities.W / 4 + ((Utilities.W / 42) * 6), Utilities.H / 9);
+        movingLeaf = new OneDirectionAnimation("file:res/images/leaf.png", 84, 84,
+                -Utilities.W / 2 + (Utilities.W / (42) * 4), Utilities.H / 3, 215, 40000000);
+        noMovingChar = new CharAnimation(42, 21, Utilities.W / 2 - Utilities.W / (42), Utilities.H / 10);
+        buttonContainerFadeIn = new FadeTransition(Duration.millis(1500), buttonContainer);
+
         SoundManager.get().startMusic("res/songs/menuMusic.mp3");
 
         // Set CSS
@@ -81,7 +85,7 @@ public class StartMenu {
         buttonContainer.setSpacing(Utilities.H / 50);
 
         // Set button container fade
-        FadeTransition buttonContainerFadeIn = new FadeTransition(Duration.millis(1500), buttonContainer);
+
         buttonContainerFadeIn.setFromValue(0.0);
         buttonContainerFadeIn.setToValue(1.0);
         buttonContainerFadeIn.play();
@@ -126,14 +130,14 @@ public class StartMenu {
                 SoundManager.get().startEffect("res/songs/buttonSound.mp3");
             }
         });
-        
+
         settingsBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
             @Override
             public void handle(MouseEvent e) {
                 SoundManager.get().startEffect("res/songs/buttonSound.mp3");
             }
         });
-        
+
         quitBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
             @Override
             public void handle(MouseEvent e) {
@@ -142,7 +146,11 @@ public class StartMenu {
         });
     }
     
+    public void soundRestart() {
+        SoundManager.get().startMusic("res/songs/menuMusic.mp3");
+    }
+
     public static StartMenu get() {
-        return startMenu;
+        return SINGLETON;
     }
 }

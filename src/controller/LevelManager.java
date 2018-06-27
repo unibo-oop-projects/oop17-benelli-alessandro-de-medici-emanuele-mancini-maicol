@@ -6,41 +6,40 @@ import view.levels.LevelTwo;
 
 public class LevelManager {
 
-    private static final LevelManager levelManager = new LevelManager();
-    private static int levelNumber = 1;
-
-    private LevelOne levelOne;
-    private LevelTwo levelTwo;
+    private static final LevelManager SINGLETON = new LevelManager();
+    private int levelNumber = 1;
 
     public Level chooseLevel() {
         if (getLevelNumber() == 1) {
-            return levelOne;
+            return LevelOne.get();
         }
         if (getLevelNumber() == 2) {
-            return levelTwo;
+            return LevelTwo.get();
         }
-        return levelOne;
+        return LevelOne.get();
     }
 
-    public Level restartLevel() {
+    public Level resetLevel() {
         if (getLevelNumber() == 1) {
-            return levelOne = new LevelOne();
+            LevelOne.get().resetGrid();
+            LevelOne.get().resetLevelOne();
         }
         if (getLevelNumber() == 2) {
-            return levelTwo = new LevelTwo();
+            LevelTwo.get().resetGrid();
+            LevelTwo.get().resetLevelTwo();
         }
-        return levelOne;
+        return LevelOne.get();
     }
 
     public int getLevelNumber() {
-        return levelNumber;
+        return this.levelNumber;
     }
 
     public void setLevelNumber(int lvlNmb) {
-        levelNumber = lvlNmb;
+        this.levelNumber = lvlNmb;
     }
 
     public static LevelManager get() {
-        return levelManager;
+        return SINGLETON;
     }
 }

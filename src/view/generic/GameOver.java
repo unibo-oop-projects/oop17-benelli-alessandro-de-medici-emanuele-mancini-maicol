@@ -20,16 +20,21 @@ import javafx.util.Duration;
 import utilities.Utilities;
 
 public class GameOver {
-    private StackPane root = new StackPane();
-    public Scene gameOverScene = new Scene(root);
-    private ImageView backgroundImg = new ImageView(new Image("file:res/images/gameOver.png"));
-    private Button continueBtn = new Button("Restart");
-    private VBox buttonContainer = new VBox();
-    private FadeTransition buttonContainerFadeIn = new FadeTransition(Duration.millis(1500), buttonContainer);
+    private static final GameOver SINGLETON = new GameOver();
+    private StackPane root;
+    public Scene gameOverScene;
+    private ImageView backgroundImg;
+    private Button continueBtn;
+    private VBox buttonContainer;
+    private FadeTransition buttonContainerFadeIn;
 
     public GameOver() {
-        // Background music
-        SoundManager.get().startEffect("res/songs/gameOverSound.mp3");
+        root = new StackPane();
+        gameOverScene = new Scene(root);
+        backgroundImg = new ImageView(new Image("file:res/images/gameOver.png"));
+        continueBtn = new Button("Restart");
+        buttonContainer = new VBox();
+        buttonContainerFadeIn = new FadeTransition(Duration.millis(1500), buttonContainer);
 
         // Set CSS
         gameOverScene.getStylesheets().add(getClass().getResource("styleGameOver.css").toExternalForm());
@@ -65,7 +70,7 @@ public class GameOver {
         continueBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent e) {
-                LevelManager.get().restartLevel();
+                LevelManager.get().resetLevel();
                 PlayerInput.get().setRepeat(0);
                 SceneManager.get().sceneSetter(LevelManager.get().chooseLevel().getGameScene());
             }
@@ -77,5 +82,13 @@ public class GameOver {
                 SoundManager.get().startEffect("res/songs/buttonSound.mp3");
             }
         });
+    }
+
+    public void soundStart() {
+        SoundManager.get().startEffect("res/songs/gameOverSound.mp3");
+    }
+
+    public static GameOver get() {
+        return SINGLETON;
     }
 }

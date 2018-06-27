@@ -5,14 +5,12 @@ import java.util.Random;
 import javafx.animation.Animation;
 import javafx.animation.Animation.Status;
 import javafx.animation.AnimationTimer;
-import javafx.animation.FillTransition;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.scene.effect.ColorAdjust;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
-import javafx.scene.paint.Color;
 import javafx.util.Duration;
 import utilities.Utilities;
 

@@ -4,17 +4,17 @@ import java.awt.Point;
 import java.util.Map;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import model.level.Level;
 import model.obstacle.Obstacle;
 import view.PlayerGraphic;
+import controller.LevelManager;
 import controller.player.PlayerPath;
 import utilities.Utilities;
 
 public class Player {
 
-    private static final Player player = new Player();
-    private static Integer characterX;
-    private static Integer characterY;
+    private static final Player SINGLETON = new Player();
+    private Integer characterX;
+    private Integer characterY;
 
     public void move(final int direction) {
         switch (direction) {
@@ -50,13 +50,13 @@ public class Player {
     public void updatePlayerPosition(final int x, final int y) {
         if (!PlayerPath.get().checkBound(x, y) && !PlayerPath.get().checkObstacle(x, y)) {
             PlayerPath.get().savePath();
-            Level.get().getGrid().getChildren().remove(PlayerGraphic.charFrames);
-            Level.get().getGrid().add(new ImageView(
+            LevelManager.get().chooseLevel().getGrid().getChildren().remove(PlayerGraphic.charFrames);
+            LevelManager.get().chooseLevel().getGrid().add(new ImageView(
                     new Image("file:res/images/touchTile.png", Utilities.W / 22, Utilities.H / 22, false, false)),
                     getCharacterX(), getCharacterY());
             setCharacterX(getCharacterX() + x);
             setCharacterY(getCharacterY() + y);
-            Level.get().getGrid().add(PlayerGraphic.charFrames, getCharacterX(), getCharacterY());
+            LevelManager.get().chooseLevel().getGrid().add(PlayerGraphic.charFrames, getCharacterX(), getCharacterY());
             fixLayer();
             PlayerPath.get().checkPath();
         }
@@ -73,30 +73,30 @@ public class Player {
                     || (getCharacterX().equals((int) obstacle.getKey().getX() + Utilities.PLAYER_MOVEMENT_DELTA)
                             && getCharacterY()
                                     .equals((int) obstacle.getKey().getY() - Utilities.PLAYER_MOVEMENT_DELTA))) {
-                Level.get().getGrid().getChildren().remove(obstacle.getValue());
-                Level.get().getGrid().add(obstacle.getValue(), (int) obstacle.getKey().getX(),
+                LevelManager.get().chooseLevel().getGrid().getChildren().remove(obstacle.getValue());
+                LevelManager.get().chooseLevel().getGrid().add(obstacle.getValue(), (int) obstacle.getKey().getX(),
                         (int) obstacle.getKey().getY());
             }
         }
     }
 
     public Integer getCharacterX() {
-        return characterX;
+        return this.characterX;
     }
 
     public Integer getCharacterY() {
-        return characterY;
+        return this.characterY;
     }
 
     public void setCharacterX(final Integer x) {
-        characterX = x;
+        this.characterX = x;
     }
 
     public void setCharacterY(final Integer y) {
-        characterY = y;
+        this.characterY = y;
     }
-    
+
     public static Player get() {
-        return player;
+        return SINGLETON;
     }
 }

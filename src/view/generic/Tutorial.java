@@ -17,19 +17,25 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.util.Duration;
 import utilities.Utilities;
-import view.PlayerGraphic;
 
 public class Tutorial {
 
-    private static final Tutorial tutorial = new Tutorial();
-    private StackPane root = new StackPane();
-    public Scene tutorialScene = new Scene(root);
-    private ImageView backgroundImg = new ImageView(new Image("file:res/images/tutorial.png"));
-    private Button continueBtn = new Button("Continue");
-    private VBox buttonContainer = new VBox();
-    private FadeTransition buttonContainerFadeIn = new FadeTransition(Duration.millis(1500), buttonContainer);
+    private static final Tutorial SINGLETON = new Tutorial();
+    private StackPane root;
+    public Scene tutorialScene;
+    private ImageView backgroundImg;
+    private Button continueBtn;
+    private VBox buttonContainer;
+    private FadeTransition buttonContainerFadeIn;
 
     public Tutorial() {
+        root = new StackPane();
+        tutorialScene = new Scene(root);
+        backgroundImg = new ImageView(new Image("file:res/images/tutorial.png"));
+        continueBtn = new Button("Continue");
+        buttonContainer = new VBox();
+        buttonContainerFadeIn = new FadeTransition(Duration.millis(1500), buttonContainer);
+        
         // Set CSS
         tutorialScene.getStylesheets().add(getClass().getResource("styleTutorial.css").toExternalForm());
         continueBtn.setId("continueBtn");
@@ -64,7 +70,6 @@ public class Tutorial {
         continueBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent e) {
-                LevelManager.get().restartLevel();
                 SceneManager.get().sceneSetter(LevelManager.get().chooseLevel().getGameScene());
             }
         });
@@ -78,6 +83,6 @@ public class Tutorial {
     }
     
     public static Tutorial get() {
-        return tutorial;
+        return SINGLETON;
     }
 }

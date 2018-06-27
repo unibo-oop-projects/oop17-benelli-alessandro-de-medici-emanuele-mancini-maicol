@@ -6,7 +6,7 @@ import model.player.Player;
 
 public class PlayerInput {
     
-    private static final PlayerInput playerInput = new PlayerInput();
+    private static final PlayerInput SINGLETON = new PlayerInput();
     private int repeat;
 
     public void keyPressed(final KeyEvent event) {
@@ -44,6 +44,6 @@ public class PlayerInput {
     }
     
     public static PlayerInput get() {
-        return playerInput;
+        return SINGLETON;
     }
 }
