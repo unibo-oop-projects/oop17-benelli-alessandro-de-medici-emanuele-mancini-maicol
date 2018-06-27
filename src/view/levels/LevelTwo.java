@@ -25,9 +25,9 @@ public class LevelTwo extends Level {
         obstacle.addObstacleToGrid("file:res/obstacles/obstacleFlowers.png", 21, 21, 6, 8);
         obstacle.addObstacleToGrid("file:res/obstacles/obstacleFlowers.png", 21, 21, 7, 10);
         obstacle.addObstacleToGrid("file:res/obstacles/obstacleBush.png", 21, 21, 9, 10);
-        obstacle.addObstacleToGrid("file:res/obstacles/obstacleRock.png", 21, 21, 9, 11);
+        obstacle.addObstacleToGrid("file:res/obstacles/obstacleBranch.png", 21, 21, 9, 11);
         obstacle.addObstacleToGrid("file:res/obstacles/obstacleBush.png", 21, 21, 12, 9);
-        obstacle.addObstacleToGrid("file:res/obstacles/obstacleRock.png", 21, 21, 12, 10);
+        obstacle.addObstacleToGrid("file:res/obstacles/obstacleBranch.png", 21, 21, 12, 10);
 
         setPlayableMap();
 
@@ -47,9 +47,9 @@ public class LevelTwo extends Level {
         obstacle.addObstacleToGrid("file:res/obstacles/obstacleFlowers.png", 21, 21, 6, 8);
         obstacle.addObstacleToGrid("file:res/obstacles/obstacleFlowers.png", 21, 21, 7, 10);
         obstacle.addObstacleToGrid("file:res/obstacles/obstacleBush.png", 21, 21, 9, 10);
-        obstacle.addObstacleToGrid("file:res/obstacles/obstacleRock.png", 21, 21, 9, 11);
+        obstacle.addObstacleToGrid("file:res/obstacles/obstacleBranch.png", 21, 21, 9, 11);
         obstacle.addObstacleToGrid("file:res/obstacles/obstacleBush.png", 21, 21, 12, 9);
-        obstacle.addObstacleToGrid("file:res/obstacles/obstacleRock.png", 21, 21, 12, 10);
+        obstacle.addObstacleToGrid("file:res/obstacles/obstacleBranch.png", 21, 21, 12, 10);
 
         Score.get().startScore();
         Score.get().addScoreToPane(root);
