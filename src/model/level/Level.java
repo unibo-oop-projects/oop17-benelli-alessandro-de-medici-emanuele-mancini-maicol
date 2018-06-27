@@ -15,7 +15,6 @@ import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.RowConstraints;
 import model.obstacle.Obstacle;
-import utilities.Utilities;
 import view.Score;
 
 public class Level {

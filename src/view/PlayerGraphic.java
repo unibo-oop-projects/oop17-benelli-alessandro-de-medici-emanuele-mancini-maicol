@@ -14,38 +14,42 @@ import view.animations.SpriteAnimation;
 public class PlayerGraphic {
 
     private static final PlayerGraphic SINGLETON = new PlayerGraphic();
-    public static final ImageView charFrames = new ImageView(new Image("file:res/charAnimationFrame/charMovement.png"));
+    public ImageView charFrames;
     private static Animation character;
+    
+    public PlayerGraphic() {
+        charFrames = new ImageView(new Image("file:res/charAnimationFrame/charMovement.png"));
+    }
 
-    public void charUp(double duration) {
+    public void charUp(final double duration) {
         character = new SpriteAnimation(charFrames, Duration.millis(1), 0, 5, 6, 112, 288, 56, 96);
         character.play();
         character = new SpriteAnimation(charFrames, Duration.millis(duration), 1, 5, 6, 112, 288, 56, 96);
         character.play();
     }
 
-    public void charDown(double duration) {
+    public void charDown(final double duration) {
         character = new SpriteAnimation(charFrames, Duration.millis(1), 0, 5, 6, 112, 0, 56, 96);
         character.play();
         character = new SpriteAnimation(charFrames, Duration.millis(duration), 1, 5, 6, 112, 0, 56, 96);
         character.play();
     }
 
-    public void charLeft(double duration) {
+    public void charLeft(final double duration) {
         character = new SpriteAnimation(charFrames, Duration.millis(1), 0, 4, 6, 112, 96, 56, 96);
         character.play();
         character = new SpriteAnimation(charFrames, Duration.millis(duration), 1, 4, 6, 112, 96, 56, 96);
         character.play();
     }
 
-    public void charRight(double duration) {
+    public void charRight(final double duration) {
         character = new SpriteAnimation(charFrames, Duration.millis(1), 0, 4, 6, 112, 192, 56, 96);
         character.play();
         character = new SpriteAnimation(charFrames, Duration.millis(duration), 1, 4, 6, 112, 192, 56, 96);
         character.play();
     }
 
-    public void playerSetup(int column, int row) {
+    public void playerSetup(final int column, final int row) {
         charFrames.setFitWidth((double) Utilities.W / 21.5);
         charFrames.setFitHeight((double) Utilities.H / 12);
         Level.grid.add(charFrames, column, row);
@@ -58,6 +62,10 @@ public class PlayerGraphic {
 
     public void stopAnimation() {
         character.stop();
+    }
+    
+    public ImageView getCharFrames() {
+        return this.charFrames;
     }
 
     public static PlayerGraphic get() {

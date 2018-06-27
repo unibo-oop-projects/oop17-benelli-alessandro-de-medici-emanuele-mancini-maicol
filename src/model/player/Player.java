@@ -50,20 +50,20 @@ public class Player {
     public void updatePlayerPosition(final int x, final int y) {
         if (!PlayerPath.get().checkBound(x, y) && !PlayerPath.get().checkObstacle(x, y)) {
             PlayerPath.get().savePath();
-            LevelManager.get().chooseLevel().getGrid().getChildren().remove(PlayerGraphic.charFrames);
+            LevelManager.get().chooseLevel().getGrid().getChildren().remove(PlayerGraphic.get().getCharFrames());
             LevelManager.get().chooseLevel().getGrid()
                     .add(new ImageView(new Image(LevelManager.get().chooseLevel().getTilePath(), Utilities.W / 22,
                             Utilities.H / 22, false, false)), getCharacterX(), getCharacterY());
             setCharacterX(getCharacterX() + x);
             setCharacterY(getCharacterY() + y);
-            LevelManager.get().chooseLevel().getGrid().add(PlayerGraphic.charFrames, getCharacterX(), getCharacterY());
+            LevelManager.get().chooseLevel().getGrid().add(PlayerGraphic.get().getCharFrames(), getCharacterX(), getCharacterY());
             fixLayer();
             PlayerPath.get().checkPath();
         }
     }
 
     public void fixLayer() {
-        for (Map.Entry<Point, ImageView> obstacle : Obstacle.get().getObstaclePositions().entrySet()) {
+        for (final Map.Entry<Point, ImageView> obstacle : Obstacle.get().getObstaclePositions().entrySet()) {
             if ((getCharacterX().equals((int) obstacle.getKey().getX())
                     && getCharacterY().equals((int) obstacle.getKey().getY() - Utilities.PLAYER_MOVEMENT_DELTA))
                     || (getCharacterX().equals((int) obstacle.getKey().getX()) && getCharacterY()
