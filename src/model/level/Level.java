@@ -36,7 +36,7 @@ public class Level {
     private int charFinishRow;
     private List<Point> playableMap = new ArrayList<Point>();
     private Point endPosition;
-    
+
     public Level() {
         this.root = new AnchorPane();
         this.gameScene = new Scene(this.root);
@@ -91,11 +91,11 @@ public class Level {
     public void setTilePath(String tilePath) {
         this.tilePath = tilePath;
     }
-    
+
     public String getTilePath() {
         return this.tilePath;
     }
-    
+
     // Background
     public void setBackground(String backgroundPath) {
         this.background = new ImageView(new Image(backgroundPath));
@@ -195,20 +195,18 @@ public class Level {
     // Input
     protected void inputEvent() {
         getGameScene().setOnKeyPressed(new EventHandler<KeyEvent>() {
-            @Override
             public void handle(KeyEvent event) {
-                //SoundManager.get().stopEffect();
+                SoundManager.get().stopEffect();
                 PlayerInput.get().keyPressed(event);
-                //SoundManager.get().startEffect(stepSoundPath);
+                SoundManager.get().startEffect(stepSoundPath);
             }
         });
 
         getGameScene().setOnKeyReleased(new EventHandler<KeyEvent>() {
-            @Override
             public void handle(KeyEvent event) {
                 PlayerInput.get().keyReleased(event);
             }
-        });    
+        });
     }
 
 }

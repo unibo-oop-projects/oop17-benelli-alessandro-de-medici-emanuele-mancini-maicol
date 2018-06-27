@@ -8,18 +8,17 @@ import view.menu.StartMenu;
 
 public class MainWindow extends Application {
 
-    private Stage defaultStage;
-
     public void start(final Stage stage) {
-        this.defaultStage = stage;
-        SceneManager.get().setApplicationStage(this.defaultStage);
+        final Stage defaultStage = stage;
+        
+        SceneManager.get().setApplicationStage(defaultStage);
 
-        this.defaultStage.setTitle("Watch Your Way");
-        this.defaultStage.setWidth(Utilities.W);
-        this.defaultStage.setHeight(Utilities.H);
-        this.defaultStage.centerOnScreen();
-        this.defaultStage.setResizable(true);
+        defaultStage.setTitle("Watch Your Way");
+        defaultStage.setWidth(Utilities.W);
+        defaultStage.setHeight(Utilities.H);
+        defaultStage.centerOnScreen();
+        defaultStage.setResizable(true);
         SceneManager.get().sceneSetter(StartMenu.get().getScene());
-        this.defaultStage.show();
+        defaultStage.show();
     }
 }

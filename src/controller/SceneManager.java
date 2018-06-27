@@ -7,10 +7,9 @@ public class SceneManager {
 
     private static final SceneManager SINGLETON = new SceneManager();
     private Stage applicationStage;
-    private Scene currentScene;
 
-    public void sceneSetter(Scene scene) {
-        currentScene = scene;
+    public void sceneSetter(final Scene scene) {
+        final Scene currentScene = scene;
 
         getApplicationStage().setScene(currentScene);
     }
@@ -19,7 +18,7 @@ public class SceneManager {
         return applicationStage;
     }
 
-    public void setApplicationStage(Stage stage) {
+    public void setApplicationStage(final Stage stage) {
         applicationStage = stage;
     }
 

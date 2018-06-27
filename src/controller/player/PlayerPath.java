@@ -13,7 +13,7 @@ import model.player.Player;
 public class PlayerPath {
 
     private static final PlayerPath SINGLETON = new PlayerPath();
-    private List<Point> playerPositions = new ArrayList<Point>();
+    private final List<Point> playerPositions = new ArrayList<Point>();
 
     public void savePath() {
         playerPositions.add(Player.get().getPlayerPosition());
@@ -40,9 +40,9 @@ public class PlayerPath {
     }
 
     public boolean checkObstacle(final int x, final int y) {
-        Point pnt = new Point(Player.get().getCharacterX() + x, Player.get().getCharacterY() + y);
+        final Point pnt = new Point(Player.get().getCharacterX() + x, Player.get().getCharacterY() + y);
 
-        for (Map.Entry<Point, ImageView> obstacle : Obstacle.get().getObstaclePositions().entrySet()) {
+        for (final Map.Entry<Point, ImageView> obstacle : Obstacle.get().getObstaclePositions().entrySet()) {
             if ((obstacle.getKey()).equals(pnt)) {
                 return true;
             }
@@ -51,16 +51,15 @@ public class PlayerPath {
     }
 
     public boolean checkBound(final int x, final int y) {
-        if ((Player.get().getCharacterX() + x < LevelManager.get().chooseLevel().getMapBoundMinX()
+        return (Player.get().getCharacterX() + x < LevelManager.get().chooseLevel().getMapBoundMinX()
                 || Player.get().getCharacterX() + x > LevelManager.get().chooseLevel().getMapBoundMaxX()
                 || Player.get().getCharacterY() + y < LevelManager.get().chooseLevel().getMapBoundMinY()
                 || Player.get().getCharacterY() + y > LevelManager.get().chooseLevel().getMapBoundMaxY())
                 && !(Player.get().getCharacterX() + x == LevelManager.get().chooseLevel().getCharStartCol()
                 && Player.get().getCharacterY() + y <= LevelManager.get().chooseLevel().getCharStartRow()
-                && Player.get().getCharacterY() + y >= LevelManager.get().chooseLevel().getCharFinishRow())) {
-            return true;
-        }
-        return false;
+                && Player.get().getCharacterY() + y >= LevelManager.get().chooseLevel().getCharFinishRow())
+                    ? true
+                    : false;
     }
 
     public void clearPath() {
