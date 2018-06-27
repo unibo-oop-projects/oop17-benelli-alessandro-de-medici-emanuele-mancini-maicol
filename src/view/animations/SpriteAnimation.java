@@ -18,8 +18,10 @@ public class SpriteAnimation extends Transition {
 
     private int lastIndex;
 
-    public SpriteAnimation(ImageView imageView, Duration duration, int cycleCount, int count, int columns, int offsetX,
-            int offsetY, int width, int height) {
+    public SpriteAnimation(final ImageView imageView, final Duration duration, final int cycleCount, final int count,
+            final int columns, final int offsetX, final int offsetY, final int width, final int height) {
+        super();
+        
         this.imageView = imageView;
         this.count = count;
         this.columns = columns;
@@ -32,7 +34,7 @@ public class SpriteAnimation extends Transition {
         setInterpolator(Interpolator.LINEAR);
     }
 
-    protected void interpolate(double k) {
+    protected void interpolate(final double k) {
         final int index = Math.min((int) Math.floor(k * count), count - 1);
         if (index != lastIndex) {
             final int x = (index % columns) * width + offsetX;

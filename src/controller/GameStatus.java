@@ -19,7 +19,7 @@ public class GameStatus {
         Score.get().resetTimer(); // Prima di resettare, passare il valore a GameStatus
         SoundManager.get().stopMusic();
         GameOver.get().soundStart();
-        SceneManager.get().sceneSetter(new GameOver().gameOverScene);
+        SceneManager.get().sceneSetter(GameOver.get().getScene());
     }
 
     public void levelSuccess() {
@@ -31,7 +31,7 @@ public class GameStatus {
         LevelManager.get().setLevelNumber(LevelManager.get().getLevelNumber() + 1);
         SoundManager.get().stopMusic();
         LevelComplete.get().soundStart();
-        SceneManager.get().sceneSetter(new LevelComplete().levelCompleteScene);
+        SceneManager.get().sceneSetter(LevelComplete.get().getScene());
     }
 
     public void gameComplete() {

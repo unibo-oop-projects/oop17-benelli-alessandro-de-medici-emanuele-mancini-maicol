@@ -23,22 +23,16 @@ import utilities.Utilities;
 public class SettingsMenu {
 
     private static final SettingsMenu SINGLETON = new SettingsMenu();
-    private StackPane root;
-    public Scene settingsScene;
-    private Button returnBtn;
-    private VBox buttonContainer;
-    private ImageView backgroundSettingsMenu;
-    private Slider volumeSlider;
-    private FadeTransition buttonContainerFadeIn;
+    private final Scene settingsScene;
 
     public SettingsMenu() {
-        root = new StackPane();
+        final StackPane root = new StackPane();
         settingsScene = new Scene(root);
-        returnBtn = new Button("Back to Menu");
-        buttonContainer = new VBox();
-        backgroundSettingsMenu = new ImageView(new Image("file:res/images/backgroundSettingsMenu.png"));
-        volumeSlider = new Slider();
-        buttonContainerFadeIn = new FadeTransition(Duration.millis(1000), buttonContainer);
+        final Button returnBtn = new Button("Back to Menu");
+        final VBox buttonContainer = new VBox();
+        final ImageView backgroundSettingsMenu = new ImageView(new Image("file:res/images/backgroundSettingsMenu.png"));
+        final Slider volumeSlider = new Slider();
+        final FadeTransition buttonContainerFadeIn = new FadeTransition(Duration.millis(1000), buttonContainer);
 
         // Set CSS
         settingsScene.getStylesheets().add(getClass().getResource("styleSettings.css").toExternalForm());
@@ -72,7 +66,7 @@ public class SettingsMenu {
         volumeSlider.setTranslateY(Utilities.H / 37);
 
         volumeSlider.valueProperty().addListener(new ChangeListener<Number>() {
-            public void changed(ObservableValue<? extends Number> ov, Number old_val, Number new_val) {
+            public void changed(final ObservableValue<? extends Number> ov, final Number old_val, final Number new_val) {
                 SoundManager.get().updateMusicVolume((double) new_val);
                 SoundManager.get()
                         .updateEffectVolume(SoundManager.get().getMusicVolume() + Utilities.EFFECT_VOLUME_DELTA);
@@ -86,17 +80,21 @@ public class SettingsMenu {
         // returnBtn event
         returnBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override
-            public void handle(ActionEvent e) {
-                SceneManager.get().sceneSetter(StartMenu.get().menuScene);
+            public void handle(final ActionEvent e) {
+                SceneManager.get().sceneSetter(StartMenu.get().getScene());
             }
         });
 
         returnBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
             @Override
-            public void handle(MouseEvent e) {
+            public void handle(final MouseEvent e) {
                 SoundManager.get().startEffect("res/songs/buttonSound.mp3");
             }
         });
+    }
+
+    public Scene getScene() {
+        return settingsScene;
     }
 
     public static SettingsMenu get() {

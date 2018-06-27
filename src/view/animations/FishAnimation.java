@@ -13,42 +13,45 @@ import utilities.Utilities;
 
 public class FishAnimation {
 
-    private int directionFish = 0;
+    private int directionFish;
     private double fishX;
     private double fishY;
-    private ImageView fishImage = new ImageView(new Image("file:res/fishAnimationFrame/fish_tiny.png"));
-    private AnimationTimer fishTimer;
+    private ImageView fishImage;
     private Animation fishAnimation;
     private Animation fishStaticAnimation;
-    private FadeTransition fishStaticFadeIn;
 
-    public FishAnimation(int WTile, int HTile, double SouthLimit, double NorthLimit, double EastLimit,
-            double WestLimit) {
-        setFishImageDimension(WTile, HTile);
-        setFishAnimationFourDirection(SouthLimit, NorthLimit, EastLimit, WestLimit);
+
+    public FishAnimation(final int wTile, final int hTile, final double southLimit, final double northLimit,
+            final double eastLimit, final double westLimit) {
+        fishImage = new ImageView(new Image("file:res/fishAnimationFrame/fish_tiny.png"));
+        directionFish = 0;
+        setFishImageDimension(wTile, hTile);
+        setFishAnimationFourDirection(southLimit, northLimit, eastLimit, westLimit);
     }
 
-    public FishAnimation(int WTile, int HTile, double translateX, double tranlasteY) {
-        setFishImageDimension(WTile, HTile);
+    public FishAnimation(final int wTile, final int hTile, final double translateX, final double tranlasteY) {
+        fishImage = new ImageView(new Image("file:res/fishAnimationFrame/fish_tiny.png"));
+        directionFish = 0;
+        setFishImageDimension(wTile, hTile);
         setFishAnimationNoMove(translateX, tranlasteY);
     }
 
-    private void setFishImageDimension(int WTile, int HTile) {
-        fishImage.setFitWidth(Utilities.W / WTile);
-        fishImage.setFitHeight(Utilities.H / HTile);
+    private void setFishImageDimension(final int wTile,final  int hTile) {
+        fishImage.setFitWidth(Utilities.W / wTile);
+        fishImage.setFitHeight(Utilities.H / hTile);
     }
 
-    private void setFishAnimationFourDirection(double SouthLimit, double NorthLimit, double EastLimit,
-            double WestLimit) {
-        this.fishX = WestLimit;
-        this.fishY = NorthLimit;
+    private void setFishAnimationFourDirection(final double southLimit, final double northLimit, final double eastLimit,
+            final double westLimit) {
+        this.fishX = westLimit;
+        this.fishY = northLimit;
 
         fishAnimation = new SpriteAnimation(fishImage, Duration.millis(1), 0, 8, 8, 0, 0, 26, 28);
         fishAnimation.play();
         fishAnimation = new SpriteAnimation(fishImage, Duration.millis(1500), Animation.INDEFINITE, 8, 8, 0, 0, 26, 28);
         fishAnimation.play();
 
-        fishTimer = new AnimationTimer() {
+        final AnimationTimer fishTimer = new AnimationTimer() {
             @Override
             public void handle(long now) {
 
@@ -57,7 +60,7 @@ public class FishAnimation {
                     fishImage.setTranslateY(fishY);
                     fishImage.setTranslateX(fishX);
                     fishImage.setRotate(0);
-                    if (fishY >= (int) SouthLimit) {
+                    if (fishY >= (int) southLimit) {
                         directionFish = ThreadLocalRandom.current().nextInt(0, 4);
                     }
 
@@ -66,7 +69,7 @@ public class FishAnimation {
                     fishImage.setTranslateY(fishY);
                     fishImage.setTranslateX(fishX);
                     fishImage.setRotate(180);
-                    if (fishY <= (int) NorthLimit) {
+                    if (fishY <= (int) northLimit) {
                         directionFish = ThreadLocalRandom.current().nextInt(0, 4);
                     }
                 } else if (directionFish == 2) {
@@ -74,7 +77,7 @@ public class FishAnimation {
                     fishImage.setTranslateY(fishY);
                     fishImage.setTranslateX(fishX);
                     fishImage.setRotate(270);
-                    if (fishX >= (int) EastLimit) {
+                    if (fishX >= (int) eastLimit) {
                         directionFish = ThreadLocalRandom.current().nextInt(0, 4);
                     }
                 } else if (directionFish == 3) {
@@ -82,7 +85,7 @@ public class FishAnimation {
                     fishImage.setTranslateY(fishY);
                     fishImage.setTranslateX(fishX);
                     fishImage.setRotate(90);
-                    if (fishX <= (int) WestLimit) {
+                    if (fishX <= (int) westLimit) {
                         directionFish = ThreadLocalRandom.current().nextInt(0, 4);
                     }
                 }
@@ -91,7 +94,7 @@ public class FishAnimation {
         fishTimer.start();
     }
 
-    private void setFishAnimationNoMove(double translateX, double tranlasteY) {
+    private void setFishAnimationNoMove(final double translateX, final double tranlasteY) {
         fishStaticAnimation = new SpriteAnimation(fishImage, Duration.millis(1), 0, 8, 8, 0, 0, 26, 26);
         fishStaticAnimation.play();
         fishStaticAnimation = new SpriteAnimation(fishImage, Duration.millis(1500), Animation.INDEFINITE, 8, 8, 0, 0,
@@ -100,7 +103,7 @@ public class FishAnimation {
         fishImage.setTranslateX(translateX);
         fishImage.setTranslateY(tranlasteY);
         fishImage.setRotate(270);
-        fishStaticFadeIn = new FadeTransition(Duration.millis(3000), fishImage);
+        final FadeTransition fishStaticFadeIn = new FadeTransition(Duration.millis(3000), fishImage);
         fishStaticFadeIn.setFromValue(0.0);
         fishStaticFadeIn.setToValue(1.0);
         fishStaticFadeIn.setCycleCount(Animation.INDEFINITE);
@@ -108,7 +111,7 @@ public class FishAnimation {
         fishStaticFadeIn.play();
     }
 
-    public void addFishImageToPane(Pane root) {
+    public void addFishImageToPane(final Pane root) {
         root.getChildren().add(fishImage);
     }
 }

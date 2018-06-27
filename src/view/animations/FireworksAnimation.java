@@ -18,49 +18,54 @@ public class FireworksAnimation {
 
     private double fireworksX;
     private double fireworksY;
-    private Random r = new Random();
+    private final Random r;
     private double color;
-    private ImageView fireworksImage = new ImageView(new Image("file:res/fireworksAnimationFrame/FireworksFrame.png"));
-    private AnimationTimer FireworksTimer;
-    private Animation fireworksAnimation;
-    private ColorAdjust colorAdjust = new ColorAdjust();
+    private final ImageView fireworksImage;
+    private Animation fireworks;
+    private final ColorAdjust colorAdjust;
 
-    public FireworksAnimation(int WTile, int HTile, double startX, double startY, int duration) {
-        setfireworksImageDimension(WTile, HTile);
+    public FireworksAnimation(final int wTile, final int hTile, final double startX, final double startY,
+            final int duration) {
+        fireworksImage = new ImageView(new Image("file:res/fireworksAnimationFrame/FireworksFrame.png"));
+        r = new Random();
+        colorAdjust = new ColorAdjust();
+        setfireworksImageDimension(wTile, hTile);
         setfireworksAnimation(startX, startY, duration);
+
     }
 
-    private void setfireworksImageDimension(int WTile, int HTile) {
-        fireworksImage.setFitWidth(Utilities.W / WTile);
-        fireworksImage.setFitHeight(Utilities.H / HTile);
+    private void setfireworksImageDimension(final int wTile, final int hTile) {
+        fireworksImage.setFitWidth(Utilities.W / wTile);
+        fireworksImage.setFitHeight(Utilities.H / hTile);
     }
 
-    private void setfireworksAnimation(double startX, double startY, int duration) {
+    private void setfireworksAnimation(final double startX, final double startY, final int duration) {
         fireworksX = startX;
         fireworksY = startY;
-        fireworksAnimation = new SpriteAnimation(fireworksImage, Duration.millis(1), 0, 8, 8, 0, 0, 26, 28);
-        fireworksAnimation.play();
-        fireworksAnimation = new SpriteAnimation(fireworksImage, Duration.millis(duration), 1, 50, 5, 0, 0, 192, 192);
-        fireworksAnimation.play();
+        fireworks = new SpriteAnimation(fireworksImage, Duration.millis(1), 0, 8, 8, 0, 0, 26, 28);
+        fireworks.play();
+        fireworks = new SpriteAnimation(fireworksImage, Duration.millis(duration), 1, 50, 5, 0, 0, 192, 192);
+        fireworks.play();
 
-        fireworksAnimation.statusProperty().addListener(new ChangeListener<Status>() {
+        fireworks.statusProperty().addListener(new ChangeListener<Status>() {
             @Override
-            public void changed(ObservableValue<? extends Status> observableValue, Status oldValue, Status newValue) {
+            public void changed(final ObservableValue<? extends Status> observableValue, final Status oldValue,
+                    final Status newValue) {
                 if (newValue == Status.STOPPED) {
                     color = -1 + (1 - (-1)) * r.nextDouble();
                     fireworksY = startY;
                     fireworksImage.setTranslateY(fireworksY);
                     fireworksImage.setTranslateX(fireworksX);
-                    fireworksAnimation.play();
+                    fireworks.play();
                     colorAdjust.setHue(color);
                     fireworksImage.setEffect(colorAdjust);
                 }
             }
         });
 
-        FireworksTimer = new AnimationTimer() {
+        final AnimationTimer FireworksTimer = new AnimationTimer() {
             @Override
-            public void handle(long now) {
+            public void handle(final long now) {
                 fireworksY += 0.5;
                 fireworksImage.setTranslateY(fireworksY);
                 fireworksImage.setTranslateX(fireworksX);
@@ -71,7 +76,7 @@ public class FireworksAnimation {
         FireworksTimer.start();
     }
 
-    public void addfireworksImageToPane(Pane root) {
+    public void addfireworksImageToPane(final Pane root) {
         root.getChildren().add(fireworksImage);
     }
 }

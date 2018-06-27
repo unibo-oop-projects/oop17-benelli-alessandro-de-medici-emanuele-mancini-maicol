@@ -9,32 +9,32 @@ import utilities.Utilities;
 
 public class CharAnimation {
     // Image
-    private ImageView charImage = new ImageView(new Image("file:res/charAnimationFrame/char.png"));
-    private Animation charAnimation;
+    private final ImageView charImage;
+    private Animation charAnim;
 
-    public CharAnimation(int WTile, int HTile, double translateX, double translateY) {
-        setCharImageDimension(WTile, HTile);
+    public CharAnimation(final int wTile, final int hTile, final double translateX, final double translateY) {
+        charImage = new ImageView(new Image("file:res/charAnimationFrame/char.png"));
+        setCharImageDimension(wTile, hTile);
         setCharAnimationNoMove(translateX, translateY);
     }
 
-    private void setCharImageDimension(int WTile, int HTile) {
-        charImage.setFitWidth((double) Utilities.W / (WTile));
-        charImage.setFitHeight((double) Utilities.H / (HTile));
+    private void setCharImageDimension(final int wTile, final int hTile) {
+        charImage.setFitWidth((double) Utilities.W / (wTile));
+        charImage.setFitHeight((double) Utilities.H / (hTile));
     }
 
     // Animation
-    private void setCharAnimationNoMove(double translateX, double translateY) {
-        charAnimation = new SpriteAnimation(charImage, Duration.millis(1), 0, 4, 1, 0, 0, 28, 48);
-        charAnimation.play();
-        charAnimation = new SpriteAnimation(charImage, Duration.millis(10000), Animation.INDEFINITE, 4, 1, 0, 0, 28,
-                48);
-        charAnimation.play();
+    private void setCharAnimationNoMove(final double translateX, final double translateY) {
+        charAnim = new SpriteAnimation(charImage, Duration.millis(1), 0, 4, 1, 0, 0, 28, 48);
+        charAnim.play();
+        charAnim = new SpriteAnimation(charImage, Duration.millis(10000), Animation.INDEFINITE, 4, 1, 0, 0, 28, 48);
+        charAnim.play();
         // Set char position
         charImage.setTranslateX(translateX);
         charImage.setTranslateY(translateY);
     }
 
-    public void addCharImageToPane(StackPane root) {
+    public void addCharImageToPane(final StackPane root) {
         root.getChildren().add(charImage);
     }
 }

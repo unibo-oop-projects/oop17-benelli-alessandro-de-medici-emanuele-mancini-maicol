@@ -21,21 +21,16 @@ import utilities.Utilities;
 public class Tutorial {
 
     private static final Tutorial SINGLETON = new Tutorial();
-    private StackPane root;
-    public Scene tutorialScene;
-    private ImageView backgroundImg;
-    private Button continueBtn;
-    private VBox buttonContainer;
-    private FadeTransition buttonContainerFadeIn;
+    private final Scene tutorialScene;
 
     public Tutorial() {
-        root = new StackPane();
+        final StackPane root = new StackPane();
         tutorialScene = new Scene(root);
-        backgroundImg = new ImageView(new Image("file:res/images/tutorial.png"));
-        continueBtn = new Button("Continue");
-        buttonContainer = new VBox();
-        buttonContainerFadeIn = new FadeTransition(Duration.millis(1500), buttonContainer);
-        
+        final ImageView backgroundImg = new ImageView(new Image("file:res/images/tutorial.png"));
+        final Button continueBtn = new Button("Continue");
+        final VBox buttonContainer = new VBox();
+        final FadeTransition buttonContainerFadeIn = new FadeTransition(Duration.millis(1500), buttonContainer);
+
         // Set CSS
         tutorialScene.getStylesheets().add(getClass().getResource("styleTutorial.css").toExternalForm());
         continueBtn.setId("continueBtn");
@@ -69,19 +64,23 @@ public class Tutorial {
         // continueBtn event
         continueBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override
-            public void handle(ActionEvent e) {
+            public void handle(final ActionEvent e) {
                 SceneManager.get().sceneSetter(LevelManager.get().chooseLevel().getGameScene());
             }
         });
 
         continueBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
             @Override
-            public void handle(MouseEvent e) {
+            public void handle(final MouseEvent e) {
                 SoundManager.get().startEffect("res/songs/buttonSound.mp3");
             }
         });
     }
-    
+
+    public Scene getScene() {
+        return tutorialScene;
+    }
+
     public static Tutorial get() {
         return SINGLETON;
     }

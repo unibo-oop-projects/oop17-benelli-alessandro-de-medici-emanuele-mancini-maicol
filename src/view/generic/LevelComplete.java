@@ -21,28 +21,20 @@ import utilities.Utilities;
 import view.animations.FireworksAnimation;
 
 public class LevelComplete {
-    
+
     private static final LevelComplete SINGLETON = new LevelComplete();
-    private StackPane root;
-    public Scene levelCompleteScene;
-    private ImageView backgroundImg;
-    private Button continueBtn;
-    private VBox buttonContainer;
-    private FadeTransition buttonContainerFadeIn;
-    private FireworksAnimation firework1;
-    private FireworksAnimation firework2;
-    private FireworksAnimation firework3;
+    private final Scene levelCompleteScene;
 
     public LevelComplete() {
-        root = new StackPane();
+        final StackPane root = new StackPane();
         levelCompleteScene = new Scene(root);
-        backgroundImg = new ImageView(new Image("file:res/images/levelComplete.png"));
-        continueBtn = new Button("Continue");
-        buttonContainer = new VBox();
-        buttonContainerFadeIn = new FadeTransition(Duration.millis(1500), buttonContainer);
-        firework1 = new FireworksAnimation(5, 5, -Utilities.W / 4, -Utilities.H / 3, 1200);
-        firework2 = new FireworksAnimation(7, 7, -Utilities.W / 4, Utilities.H / 5, 1500);
-        firework3 = new FireworksAnimation(10, 10, Utilities.W / 4, -Utilities.H / 6, 1700);
+        final ImageView backgroundImg = new ImageView(new Image("file:res/images/levelComplete.png"));
+        final Button continueBtn = new Button("Continue");
+        final VBox buttonContainer = new VBox();
+        final FadeTransition buttonContainerFadeIn = new FadeTransition(Duration.millis(1500), buttonContainer);
+        final FireworksAnimation firework1 = new FireworksAnimation(5, 5, -Utilities.W / 4, -Utilities.H / 3, 1200);
+        final FireworksAnimation firework2 = new FireworksAnimation(7, 7, -Utilities.W / 4, Utilities.H / 5, 1500);
+        final FireworksAnimation firework3 = new FireworksAnimation(10, 10, Utilities.W / 4, -Utilities.H / 6, 1700);
 
         // Set CSS
         levelCompleteScene.getStylesheets().add(getClass().getResource("styleLevelComplete.css").toExternalForm());
@@ -80,7 +72,7 @@ public class LevelComplete {
         // continueBtn event
         continueBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override
-            public void handle(ActionEvent e) {
+            public void handle(final ActionEvent e) {
                 LevelManager.get().resetLevel();
                 PlayerInput.get().setRepeat(0);
                 SceneManager.get().sceneSetter(LevelManager.get().chooseLevel().getGameScene());
@@ -89,7 +81,7 @@ public class LevelComplete {
 
         continueBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
             @Override
-            public void handle(MouseEvent e) {
+            public void handle(final MouseEvent e) {
                 SoundManager.get().startEffect("res/songs/buttonSound.mp3");
             }
         });
@@ -97,6 +89,10 @@ public class LevelComplete {
 
     public void soundStart() {
         SoundManager.get().startEffect("res/songs/levelComplete.mp3");
+    }
+
+    public Scene getScene() {
+        return levelCompleteScene;
     }
 
     public static LevelComplete get() {

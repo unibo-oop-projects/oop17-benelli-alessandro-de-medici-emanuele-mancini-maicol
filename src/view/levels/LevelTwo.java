@@ -7,9 +7,16 @@ import view.Score;
 public class LevelTwo extends Level {
     
     private static final LevelTwo SINGLETON = new LevelTwo();
+    private final String obstacleFlowersPath;
+    private final String obstacleBushPath;
+    private final String obstacleBranchPath;
     
     public LevelTwo() {
         super();
+        
+        obstacleFlowersPath = "file:res/obstacles/obstacleFlowers.png";
+        obstacleBushPath = "file:res/obstacles/obstacleBush.png";
+        obstacleBranchPath = "file:res/obstacles/obstacleBranch.png";
 
         setStepSoundPath("res/songs/stepSound.wav");
         setMusicPath("res/songs/levelOneMusic.mp3");
@@ -23,12 +30,12 @@ public class LevelTwo extends Level {
 
         PlayerGraphic.get().playerSetup(getCharStartCol(), getCharStartRow());
 
-        obstacle.addObstacleToGrid("file:res/obstacles/obstacleFlowers.png", 21, 21, 6, 8);
-        obstacle.addObstacleToGrid("file:res/obstacles/obstacleFlowers.png", 21, 21, 7, 10);
-        obstacle.addObstacleToGrid("file:res/obstacles/obstacleBush.png", 21, 21, 9, 10);
-        obstacle.addObstacleToGrid("file:res/obstacles/obstacleBranch.png", 21, 21, 9, 11);
-        obstacle.addObstacleToGrid("file:res/obstacles/obstacleBush.png", 21, 21, 12, 9);
-        obstacle.addObstacleToGrid("file:res/obstacles/obstacleBranch.png", 21, 21, 12, 10);
+        obstacle.addObstacleToGrid(obstacleFlowersPath, 21, 21, 6, 8);
+        obstacle.addObstacleToGrid(obstacleFlowersPath, 21, 21, 7, 10);
+        obstacle.addObstacleToGrid(obstacleBushPath, 21, 21, 9, 10);
+        obstacle.addObstacleToGrid(obstacleBranchPath, 21, 21, 9, 11);
+        obstacle.addObstacleToGrid(obstacleBushPath, 21, 21, 12, 9);
+        obstacle.addObstacleToGrid(obstacleBranchPath, 21, 21, 12, 10);
 
         setPlayableMap();
 
@@ -45,12 +52,12 @@ public class LevelTwo extends Level {
 
         PlayerGraphic.get().playerSetup(getCharStartCol(), getCharStartRow());
 
-        obstacle.addObstacleToGrid("file:res/obstacles/obstacleFlowers.png", 21, 21, 6, 8);
-        obstacle.addObstacleToGrid("file:res/obstacles/obstacleFlowers.png", 21, 21, 7, 10);
-        obstacle.addObstacleToGrid("file:res/obstacles/obstacleBush.png", 21, 21, 9, 10);
-        obstacle.addObstacleToGrid("file:res/obstacles/obstacleBranch.png", 21, 21, 9, 11);
-        obstacle.addObstacleToGrid("file:res/obstacles/obstacleBush.png", 21, 21, 12, 9);
-        obstacle.addObstacleToGrid("file:res/obstacles/obstacleBranch.png", 21, 21, 12, 10);
+        obstacle.addObstacleToGrid(obstacleFlowersPath, 21, 21, 6, 8);
+        obstacle.addObstacleToGrid(obstacleFlowersPath, 21, 21, 7, 10);
+        obstacle.addObstacleToGrid(obstacleBushPath, 21, 21, 9, 10);
+        obstacle.addObstacleToGrid(obstacleBranchPath, 21, 21, 9, 11);
+        obstacle.addObstacleToGrid(obstacleBushPath, 21, 21, 12, 9);
+        obstacle.addObstacleToGrid(obstacleBranchPath, 21, 21, 12, 10);
 
         Score.get().startScore();
         Score.get().addScoreToPane(root);

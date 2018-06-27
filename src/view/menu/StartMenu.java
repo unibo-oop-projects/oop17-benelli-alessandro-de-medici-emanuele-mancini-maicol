@@ -25,33 +25,25 @@ import view.generic.Tutorial;
 public class StartMenu {
 
     private static final StartMenu SINGLETON = new StartMenu();
-    private StackPane root;
-    public Scene menuScene;
-    private Button startBtn;
-    private Button settingsBtn;
-    private Button quitBtn;
-    private VBox buttonContainer;
-    private FadeTransition buttonContainerFadeIn;
-    private ImageView backgroundStartMenu;
-    private FishAnimation movingFish;
-    private FishAnimation noMovingFish;
-    private OneDirectionAnimation movingLeaf;
-    private CharAnimation noMovingChar;
+    private final Scene menuScene;
 
     public StartMenu() {
-        root = new StackPane();
+        final StackPane root = new StackPane();
         menuScene = new Scene(root);
-        startBtn = new Button("Play!");
-        settingsBtn = new Button("Settings");
-        quitBtn = new Button("Quit");
-        buttonContainer = new VBox();
-        backgroundStartMenu = new ImageView(new Image("file:res/images/backgroundStartMenu.png"));
-        movingFish = new FishAnimation(42, 42, Utilities.H / 4, -Utilities.H / 6, Utilities.W / 3, -Utilities.W / 3);
-        noMovingFish = new FishAnimation(42, 42, Utilities.W / 4 + ((Utilities.W / 42) * 6), Utilities.H / 9);
-        movingLeaf = new OneDirectionAnimation("file:res/images/leaf.png", 84, 84,
+        final Button startBtn = new Button("Play!");
+        final Button settingsBtn = new Button("Settings");
+        final Button quitBtn = new Button("Quit");
+        final VBox buttonContainer = new VBox();
+        final FadeTransition buttonContainerFadeIn = new FadeTransition(Duration.millis(1500), buttonContainer);
+        final ImageView backgroundStartMenu = new ImageView(new Image("file:res/images/backgroundStartMenu.png"));
+        final FishAnimation movingFish = new FishAnimation(42, 42, Utilities.H / 4, -Utilities.H / 6, Utilities.W / 3,
+                -Utilities.W / 3);
+        final FishAnimation noMovingFish = new FishAnimation(42, 42, Utilities.W / 4 + ((Utilities.W / 42) * 6),
+                Utilities.H / 9);
+        final OneDirectionAnimation movingLeaf = new OneDirectionAnimation("file:res/images/leaf.png", 84, 84,
                 -Utilities.W / 2 + (Utilities.W / (42) * 4), Utilities.H / 3, 215, 40000000);
-        noMovingChar = new CharAnimation(42, 21, Utilities.W / 2 - Utilities.W / (42), Utilities.H / 10);
-        buttonContainerFadeIn = new FadeTransition(Duration.millis(1500), buttonContainer);
+        final CharAnimation noMovingChar = new CharAnimation(42, 21, Utilities.W / 2 - Utilities.W / (42),
+                Utilities.H / 10);
 
         SoundManager.get().startMusic("res/songs/menuMusic.mp3");
 
@@ -102,52 +94,56 @@ public class StartMenu {
         // startBtn event
         startBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override
-            public void handle(ActionEvent e) {
+            public void handle(final ActionEvent e) {
                 SoundManager.get().stopMusic();
-                SceneManager.get().sceneSetter(Tutorial.get().tutorialScene);
+                SceneManager.get().sceneSetter(Tutorial.get().getScene());
             }
         });
 
         // settingsBtn event
         settingsBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override
-            public void handle(ActionEvent e) {
-                SceneManager.get().sceneSetter(SettingsMenu.get().settingsScene);
+            public void handle(final ActionEvent e) {
+                SceneManager.get().sceneSetter(SettingsMenu.get().getScene());
             }
         });
 
         // quitBtn event
         quitBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override
-            public void handle(ActionEvent e) {
+            public void handle(final ActionEvent e) {
                 ControllerImpl.get().quit();
             }
         });
 
         startBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
             @Override
-            public void handle(MouseEvent e) {
+            public void handle(final MouseEvent e) {
                 SoundManager.get().startEffect("res/songs/buttonSound.mp3");
             }
         });
 
         settingsBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
             @Override
-            public void handle(MouseEvent e) {
+            public void handle(final MouseEvent e) {
                 SoundManager.get().startEffect("res/songs/buttonSound.mp3");
             }
         });
 
         quitBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
             @Override
-            public void handle(MouseEvent e) {
+            public void handle(final MouseEvent e) {
                 SoundManager.get().startEffect("res/songs/buttonSound.mp3");
             }
         });
     }
-    
+
     public void soundRestart() {
         SoundManager.get().startMusic("res/songs/menuMusic.mp3");
+    }
+
+    public Scene getScene() {
+        return menuScene;
     }
 
     public static StartMenu get() {

@@ -10,7 +10,7 @@ public class MainWindow extends Application {
 
     private Stage defaultStage;
 
-    public void start(Stage stage) {
+    public void start(final Stage stage) {
         this.defaultStage = stage;
         SceneManager.get().setApplicationStage(this.defaultStage);
 
@@ -19,7 +19,7 @@ public class MainWindow extends Application {
         this.defaultStage.setHeight(Utilities.H);
         this.defaultStage.centerOnScreen();
         this.defaultStage.setResizable(true);
-        SceneManager.get().sceneSetter(StartMenu.get().menuScene);
+        SceneManager.get().sceneSetter(StartMenu.get().getScene());
         this.defaultStage.show();
     }
 }

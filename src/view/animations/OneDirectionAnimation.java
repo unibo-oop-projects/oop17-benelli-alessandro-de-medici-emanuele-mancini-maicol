@@ -8,37 +8,39 @@ import utilities.Utilities;
 
 public class OneDirectionAnimation {
 
-    private int directionimage = 0;
-    private long lastUpdate = 0;
+    private int directionimage;
+    private long lastUpdate;
     private double imageX;
     private double imageY;
-    private ImageView setImage;
+    private final ImageView setImage;
 
     // Set image
-    public OneDirectionAnimation(String filePath, double WTile, double HTile, double translateX, double translateY,
-            double rotateAngle, double animationSpeed) {
+    public OneDirectionAnimation(final String filePath, final double wTile, final double hTile, final double translateX,
+            final double translateY, final double rotateAngle, final double animationSpeed) {
         this.setImage = new ImageView(new Image(filePath));
-        setOneDirectionImageDimension(WTile, HTile);
+        directionimage = 0;
+        lastUpdate = 0;
+        setOneDirectionImageDimension(wTile, hTile);
         setOneDirectionAnimation(translateX, translateY, rotateAngle, animationSpeed);
     }
 
     // Set dimensions
-    private void setOneDirectionImageDimension(double WTile, double HTile) {
-        setImage.setFitWidth(Utilities.W / WTile);
-        setImage.setFitHeight(Utilities.H / HTile);
+    private void setOneDirectionImageDimension(final double wTile, final double hTile) {
+        setImage.setFitWidth(Utilities.W / wTile);
+        setImage.setFitHeight(Utilities.H / hTile);
     }
 
     // Animation
-    private void setOneDirectionAnimation(double translateX, double translateY, double rotateAngle,
-            double animationSpeed) {
+    private void setOneDirectionAnimation(final double translateX, final double translateY, final double rotateAngle,
+            final double animationSpeed) {
         this.imageX = translateX;
         this.imageY = translateY;
         setImage.setTranslateX(translateX);
         setImage.setTranslateY(translateY);
         setImage.setRotate(rotateAngle);
-        AnimationTimer image = new AnimationTimer() {
+        final AnimationTimer image = new AnimationTimer() {
             @Override
-            public void handle(long now) {
+            public void handle(final long now) {
                 if (now - lastUpdate >= animationSpeed) {
 
                     if (directionimage == 0) {
@@ -59,15 +61,13 @@ public class OneDirectionAnimation {
                             directionimage = 0;
                         }
                     }
-
                 }
-
             }
         };
         image.start();
     }
 
-    public void addOneDirectionImageToPane(Pane root) {
+    public void addOneDirectionImageToPane(final Pane root) {
         root.getChildren().add(setImage);
     }
 }
