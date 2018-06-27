@@ -19,6 +19,7 @@ public class LevelTwo extends Level {
         setCharStartFinish(10, 13, 10, 6);
 
         setBackground("file:res/levelTwo/levelTwo.png");
+        setTilePath("file:res/images/touchTile2.png");
 
         PlayerGraphic.get().playerSetup(getCharStartCol(), getCharStartRow());
 
