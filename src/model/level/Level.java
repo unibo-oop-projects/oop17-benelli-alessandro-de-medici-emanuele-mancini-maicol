@@ -15,6 +15,7 @@ import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.RowConstraints;
 import model.obstacle.Obstacle;
+import utilities.Utilities;
 import view.Score;
 
 public class Level {
@@ -22,6 +23,7 @@ public class Level {
     public static GridPane grid;
     protected Scene gameScene;
     protected ImageView background;
+    private String tilePath;
     protected String stepSoundPath;
     protected String musicPath;
     protected Obstacle obstacle = new Obstacle();
@@ -86,6 +88,15 @@ public class Level {
         return grid;
     }
 
+    // Tile
+    public void setTilePath(String tilePath) {
+        this.tilePath = tilePath;
+    }
+    
+    public String getTilePath() {
+        return this.tilePath;
+    }
+    
     // Background
     public void setBackground(String backgroundPath) {
         this.background = new ImageView(new Image(backgroundPath));

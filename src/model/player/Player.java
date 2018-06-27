@@ -51,9 +51,9 @@ public class Player {
         if (!PlayerPath.get().checkBound(x, y) && !PlayerPath.get().checkObstacle(x, y)) {
             PlayerPath.get().savePath();
             LevelManager.get().chooseLevel().getGrid().getChildren().remove(PlayerGraphic.charFrames);
-            LevelManager.get().chooseLevel().getGrid().add(new ImageView(
-                    new Image("file:res/images/touchTile.png", Utilities.W / 22, Utilities.H / 22, false, false)),
-                    getCharacterX(), getCharacterY());
+            LevelManager.get().chooseLevel().getGrid()
+                    .add(new ImageView(new Image(LevelManager.get().chooseLevel().getTilePath(), Utilities.W / 22,
+                            Utilities.H / 22, false, false)), getCharacterX(), getCharacterY());
             setCharacterX(getCharacterX() + x);
             setCharacterY(getCharacterY() + y);
             LevelManager.get().chooseLevel().getGrid().add(PlayerGraphic.charFrames, getCharacterX(), getCharacterY());

@@ -31,6 +31,7 @@ public class LevelOne extends Level {
         setCharStartFinish(10, 16, 10, 8);
 
         setBackground("file:res/levelOne/levelOne.png");
+        setTilePath("file:res/images/touchTile.png");
 
         PlayerGraphic.get().playerSetup(getCharStartCol(), getCharStartRow());
 
