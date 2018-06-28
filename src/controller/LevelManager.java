@@ -35,7 +35,7 @@ public class LevelManager {
         return this.levelNumber;
     }
 
-    public void setLevelNumber(int lvlNmb) {
+    public void setLevelNumber(final int lvlNmb) {
         this.levelNumber = lvlNmb;
     }
 

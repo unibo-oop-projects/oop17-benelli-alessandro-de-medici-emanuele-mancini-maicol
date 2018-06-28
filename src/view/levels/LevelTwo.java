@@ -5,15 +5,17 @@ import view.PlayerGraphic;
 import view.Score;
 
 public class LevelTwo extends Level {
-    
+
     private static final LevelTwo SINGLETON = new LevelTwo();
     private final String obstacleFlowersPath;
     private final String obstacleBushPath;
     private final String obstacleBranchPath;
-    
+
     public LevelTwo() {
         super();
-        
+
+        this.grid = Level.get().getGrid();
+
         obstacleFlowersPath = "file:res/obstacles/obstacleFlowers.png";
         obstacleBushPath = "file:res/obstacles/obstacleBush.png";
         obstacleBranchPath = "file:res/obstacles/obstacleBranch.png";
@@ -42,7 +44,6 @@ public class LevelTwo extends Level {
         root.getChildren().add(background);
         Score.get().startScore();
         Score.get().addScoreToPane(root);
-        root.getChildren().add(getGrid());
 
         inputEvent();
     }
