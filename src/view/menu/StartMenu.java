@@ -45,7 +45,7 @@ public class StartMenu {
         final CharAnimation noMovingChar = new CharAnimation(42, 21, Utilities.W / 2 - Utilities.W / (42),
                 Utilities.H / 10);
 
-        SoundManager.get().startMusic("res/songs/menuMusic.mp3");
+        SoundManager.get().startMusic("res/songs/menuMusic.mp3", 1);
 
         // Set CSS
         menuScene.getStylesheets().add(getClass().getResource("styleStartMenu.css").toExternalForm());
@@ -139,7 +139,7 @@ public class StartMenu {
     }
 
     public void soundRestart() {
-        SoundManager.get().startMusic("res/songs/menuMusic.mp3");
+        SoundManager.get().startMusic("res/songs/menuMusic.mp3", 1);
     }
 
     public Scene getScene() {

@@ -65,6 +65,7 @@ public class GameOver {
         continueBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(final ActionEvent e) {
+                SoundManager.get().stopMusic();
                 LevelManager.get().resetLevel();
                 PlayerInput.get().setRepeat(0);
                 SceneManager.get().sceneSetter(LevelManager.get().chooseLevel().getGameScene());
@@ -80,7 +81,7 @@ public class GameOver {
     }
 
     public void soundStart() {
-        SoundManager.get().startEffect("res/songs/gameOverSound.mp3");
+        SoundManager.get().startMusic("res/songs/gameOverSound.mp3", 0);
     }
 
     public Scene getScene() {

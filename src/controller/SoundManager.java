@@ -14,12 +14,14 @@ public class SoundManager {
     private double musicVolume = Utilities.MUSIC_VOLUME;
     private double effectVolume = Utilities.MUSIC_VOLUME + Utilities.EFFECT_VOLUME_DELTA;
 
-    public void startMusic(final String string) {
+    public void startMusic(final String string, final int repeat) {
         if (!this.isPlaying) {
             this.isPlaying = true;
             final Media music = new Media(Paths.get(string).toUri().toString());
             this.musicPlayer = new MediaPlayer(music);
-            this.musicPlayer.setCycleCount(MediaPlayer.INDEFINITE);
+            if (repeat == 1) {
+                this.musicPlayer.setCycleCount(MediaPlayer.INDEFINITE);
+            }
             setMusicVolume();
             this.musicPlayer.play();
         }

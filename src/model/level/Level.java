@@ -58,7 +58,7 @@ public class Level {
             grid.getColumnConstraints().add(column);
         }
 
-        grid.setGridLinesVisible(true);
+        grid.setGridLinesVisible(false);
 
         AnchorPane.setLeftAnchor(grid, 0.0);
         AnchorPane.setRightAnchor(grid, 0.0);
@@ -180,6 +180,10 @@ public class Level {
     }
 
     // Sounds
+    public String getStepSoundPath() {
+        return stepSoundPath;
+    }
+    
     public void setStepSoundPath(final String stepSoundPath) {
         this.stepSoundPath = stepSoundPath;
     }
@@ -189,16 +193,14 @@ public class Level {
     }
 
     public void playMusic() {
-        SoundManager.get().startMusic(musicPath);
+        SoundManager.get().startMusic(musicPath, 1);
     }
 
     // Input
     protected void inputEvent() {
         getGameScene().setOnKeyPressed(new EventHandler<KeyEvent>() {
             public void handle(final KeyEvent event) {
-                SoundManager.get().stopEffect();
                 PlayerInput.get().keyPressed(event);
-                SoundManager.get().startEffect(stepSoundPath);
             }
         });
 
