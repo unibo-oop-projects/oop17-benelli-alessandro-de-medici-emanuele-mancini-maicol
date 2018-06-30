@@ -2,6 +2,7 @@ package controller;
 
 import model.level.Level;
 import view.levels.LevelOne;
+import view.levels.LevelThree;
 import view.levels.LevelTwo;
 
 public class LevelManager {
@@ -16,6 +17,9 @@ public class LevelManager {
         if (getLevelNumber() == 2) {
             return LevelTwo.get();
         }
+        if (getLevelNumber() == 3) {
+            return LevelThree.get();
+        }
         return LevelOne.get();
     }
 
@@ -27,6 +31,10 @@ public class LevelManager {
         if (getLevelNumber() == 2) {
             LevelTwo.get().resetGrid();
             LevelTwo.get().resetLevelTwo();
+        }
+        if (getLevelNumber() == 3) {
+            LevelThree.get().resetGrid();
+            LevelThree.get().resetLevelThree();
         }
         return LevelOne.get();
     }

@@ -21,7 +21,7 @@ public class Obstacle {
         setImage.setFitWidth((double) Utilities.W / width);
         setImage.setFitHeight((double) Utilities.H / height);
         GridPane.setValignment(setImage, VPos.BOTTOM);
-        Level.get().getGrid().add(setImage, col, row);
+        Level.getGrid().add(setImage, col, row);
         obstaclePositions.put(new Point(col, row), setImage);
     }
 

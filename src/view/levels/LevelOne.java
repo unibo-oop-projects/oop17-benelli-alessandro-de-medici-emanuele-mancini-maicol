@@ -15,8 +15,6 @@ public class LevelOne extends Level {
     public LevelOne() {
         super();
 
-        this.grid = Level.get().getGrid();
-
         final OneDirectionAnimation movingShip = new OneDirectionAnimation("file:res/images/ship.png", 3.5, 3.5,
                 Utilities.W / 2 - Utilities.W / 7, +Utilities.H / 12, 0, 20000000);
         final FishAnimation movingFish = new FishAnimation(36, 36, Utilities.H / 1.5, Utilities.H / 6, Utilities.W / 4,

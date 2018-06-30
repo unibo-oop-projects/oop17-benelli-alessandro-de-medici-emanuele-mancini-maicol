@@ -1,5 +1,6 @@
 package view.levels;
 
+import javafx.scene.layout.GridPane;
 import model.level.Level;
 import utilities.Utilities;
 import view.PlayerGraphic;
@@ -9,6 +10,7 @@ import view.animations.OneDirectionAnimation;
 public class LevelTwo extends Level {
 
     private static final LevelTwo SINGLETON = new LevelTwo();
+    protected GridPane grid;
     private final String obstacleFlowersPath;
     private final String obstacleBushPath;
     private final String obstacleBranchPath;
@@ -18,8 +20,6 @@ public class LevelTwo extends Level {
 
         final OneDirectionAnimation movingShip = new OneDirectionAnimation("file:res/images/ship.png", 3.5, 3.5,
                 Utilities.W / 2.4, Utilities.H / 1.4, 0, 20000000);
-
-        this.grid = Level.get().getGrid();
 
         obstacleFlowersPath = "file:res/obstacles/obstacleFlowers.png";
         obstacleBushPath = "file:res/obstacles/obstacleBush.png";

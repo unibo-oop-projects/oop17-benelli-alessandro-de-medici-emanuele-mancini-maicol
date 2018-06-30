@@ -19,10 +19,9 @@ import view.Score;
 
 public class Level {
 
-    public static final Level SINGLETON = new Level();
     protected AnchorPane root;
     protected Scene gameScene;
-    protected GridPane grid = new GridPane();
+    public static GridPane grid;
     protected ImageView background;
     private String tilePath;
     protected String stepSoundPath;
@@ -42,6 +41,7 @@ public class Level {
     public Level() {
         this.root = new AnchorPane();
         this.gameScene = new Scene(this.root);
+        grid = new GridPane();
 
         final int numRow = 21;
         final int numCol = 21;
@@ -58,7 +58,7 @@ public class Level {
             grid.getColumnConstraints().add(column);
         }
 
-        grid.setGridLinesVisible(false);
+        grid.setGridLinesVisible(true);
 
         AnchorPane.setLeftAnchor(grid, 0.0);
         AnchorPane.setRightAnchor(grid, 0.0);
@@ -68,7 +68,7 @@ public class Level {
 
     public void resetGrid() {
         grid.getChildren().clear();
-        // root.getChildren().remove(grid);
+        root.getChildren().remove(grid);
         root.getChildren().remove(Score.get().getText());
     }
 
@@ -81,7 +81,7 @@ public class Level {
     }
 
     // Grid
-    public GridPane getGrid() {
+    public static GridPane getGrid() {
         return grid;
     }
 
@@ -208,9 +208,4 @@ public class Level {
             }
         });
     }
-
-    public static Level get() {
-        return SINGLETON;
-    }
-
 }
