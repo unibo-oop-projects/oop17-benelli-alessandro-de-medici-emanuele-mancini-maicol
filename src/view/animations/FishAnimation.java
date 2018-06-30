@@ -16,10 +16,7 @@ public class FishAnimation {
     private int directionFish;
     private double fishX;
     private double fishY;
-    private ImageView fishImage;
-    private Animation fishAnimation;
-    private Animation fishStaticAnimation;
-
+    private final ImageView fishImage;
 
     public FishAnimation(final int wTile, final int hTile, final double southLimit, final double northLimit,
             final double eastLimit, final double westLimit) {
@@ -46,14 +43,14 @@ public class FishAnimation {
         this.fishX = westLimit;
         this.fishY = northLimit;
 
-        fishAnimation = new SpriteAnimation(fishImage, Duration.millis(1), 0, 8, 8, 0, 0, 26, 28);
+        Animation fishAnimation = new SpriteAnimation(fishImage, Duration.millis(1), 0, 8, 8, 0, 0, 26, 28);
         fishAnimation.play();
         fishAnimation = new SpriteAnimation(fishImage, Duration.millis(1500), Animation.INDEFINITE, 8, 8, 0, 0, 26, 28);
         fishAnimation.play();
 
         final AnimationTimer fishTimer = new AnimationTimer() {
             @Override
-            public void handle(long now) {
+            public void handle(final long now) {
 
                 if (directionFish == 0) {
                     fishY += 0.7;
@@ -95,7 +92,7 @@ public class FishAnimation {
     }
 
     private void setFishAnimationNoMove(final double translateX, final double tranlasteY) {
-        fishStaticAnimation = new SpriteAnimation(fishImage, Duration.millis(1), 0, 8, 8, 0, 0, 26, 26);
+        Animation fishStaticAnimation = new SpriteAnimation(fishImage, Duration.millis(1), 0, 8, 8, 0, 0, 26, 26);
         fishStaticAnimation.play();
         fishStaticAnimation = new SpriteAnimation(fishImage, Duration.millis(1500), Animation.INDEFINITE, 8, 8, 0, 0,
                 26, 26);

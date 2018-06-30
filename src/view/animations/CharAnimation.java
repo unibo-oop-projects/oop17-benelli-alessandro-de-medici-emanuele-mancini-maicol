@@ -10,7 +10,6 @@ import utilities.Utilities;
 public class CharAnimation {
     // Image
     private final ImageView charImage;
-    private Animation charAnim;
 
     public CharAnimation(final int wTile, final int hTile, final double translateX, final double translateY) {
         charImage = new ImageView(new Image("file:res/charAnimationFrame/char.png"));
@@ -25,7 +24,7 @@ public class CharAnimation {
 
     // Animation
     private void setCharAnimationNoMove(final double translateX, final double translateY) {
-        charAnim = new SpriteAnimation(charImage, Duration.millis(1), 0, 4, 1, 0, 0, 28, 48);
+        Animation charAnim = new SpriteAnimation(charImage, Duration.millis(1), 0, 4, 1, 0, 0, 28, 48);
         charAnim.play();
         charAnim = new SpriteAnimation(charImage, Duration.millis(10000), Animation.INDEFINITE, 4, 1, 0, 0, 28, 48);
         charAnim.play();

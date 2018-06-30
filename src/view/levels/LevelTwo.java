@@ -1,19 +1,24 @@
 package view.levels;
 
 import model.level.Level;
+import utilities.Utilities;
 import view.PlayerGraphic;
 import view.Score;
+import view.animations.OneDirectionAnimation;
 
 public class LevelTwo extends Level {
-    
+
     private static final LevelTwo SINGLETON = new LevelTwo();
     private final String obstacleFlowersPath;
     private final String obstacleBushPath;
     private final String obstacleBranchPath;
-    
+
     public LevelTwo() {
         super();
-        
+
+        final OneDirectionAnimation movingShip = new OneDirectionAnimation("file:res/images/ship.png", 3.5, 3.5,
+                Utilities.W / 2.4, Utilities.H / 1.4, 0, 20000000);
+
         obstacleFlowersPath = "file:res/obstacles/obstacleFlowers.png";
         obstacleBushPath = "file:res/obstacles/obstacleBush.png";
         obstacleBranchPath = "file:res/obstacles/obstacleBranch.png";
@@ -40,6 +45,7 @@ public class LevelTwo extends Level {
         setPlayableMap();
 
         root.getChildren().add(background);
+        movingShip.addOneDirectionImageToPane(root);
         Score.get().startScore();
         Score.get().addScoreToPane(root);
         root.getChildren().add(getGrid());
