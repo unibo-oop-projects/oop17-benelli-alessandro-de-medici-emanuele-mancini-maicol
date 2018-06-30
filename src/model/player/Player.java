@@ -57,12 +57,12 @@ public class Player {
             setCharacterX(getCharacterX() + x);
             setCharacterY(getCharacterY() + y);
             LevelManager.get().chooseLevel().getGrid().add(PlayerGraphic.get().getCharFrames(), getCharacterX(), getCharacterY());
-            fixLayer();
+            updateObstacleLayer();
             PlayerPath.get().checkPath();
         }
     }
 
-    public void fixLayer() {
+    public void updateObstacleLayer() {
         for (final Map.Entry<Point, ImageView> obstacle : Obstacle.get().getObstaclePositions().entrySet()) {
             if ((getCharacterX().equals((int) obstacle.getKey().getX())
                     && getCharacterY().equals((int) obstacle.getKey().getY() - Utilities.PLAYER_MOVEMENT_DELTA))

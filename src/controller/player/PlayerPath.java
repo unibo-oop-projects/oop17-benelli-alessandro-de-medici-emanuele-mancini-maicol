@@ -66,8 +66,8 @@ public class PlayerPath {
         playerPositions.clear();
     }
 
-    public void printPlayerPath() {
-        System.out.println(playerPositions.toString());
+    public void getPlayerPath() {
+        playerPositions.toString();
     }
 
     public static PlayerPath get() {
