@@ -15,7 +15,7 @@ public class LevelThree extends Level {
         obstacleBarrelPath = "file:res/obstacles/obstacleBarrel.png";
 
         setStepSoundPath("res/songs/stepSound.wav");
-        setMusicPath("res/songs/levelOneMusic.mp3");
+        setMusicPath("res/songs/levelThreeMusic.mp3");
         playMusic();
 
         setMapBounds(5, 15, 8, 11);
