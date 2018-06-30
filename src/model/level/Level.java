@@ -58,7 +58,7 @@ public class Level {
             grid.getColumnConstraints().add(column);
         }
 
-        grid.setGridLinesVisible(true);
+        grid.setGridLinesVisible(false);
 
         AnchorPane.setLeftAnchor(grid, 0.0);
         AnchorPane.setRightAnchor(grid, 0.0);
