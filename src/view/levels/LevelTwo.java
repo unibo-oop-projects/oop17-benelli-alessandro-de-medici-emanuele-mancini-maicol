@@ -19,6 +19,8 @@ public class LevelTwo extends Level {
         final OneDirectionAnimation movingShip = new OneDirectionAnimation("file:res/images/ship.png", 3.5, 3.5,
                 Utilities.W / 2.4, Utilities.H / 1.4, 0, 20000000);
 
+        this.grid = Level.get().getGrid();
+
         obstacleFlowersPath = "file:res/obstacles/obstacleFlowers.png";
         obstacleBushPath = "file:res/obstacles/obstacleBush.png";
         obstacleBranchPath = "file:res/obstacles/obstacleBranch.png";
@@ -48,7 +50,6 @@ public class LevelTwo extends Level {
         movingShip.addOneDirectionImageToPane(root);
         Score.get().startScore();
         Score.get().addScoreToPane(root);
-        root.getChildren().add(getGrid());
 
         inputEvent();
     }

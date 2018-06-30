@@ -52,7 +52,7 @@ public class PlayerGraphic {
     public void playerSetup(final int column, final int row) {
         charFrames.setFitWidth((double) Utilities.W / 21.5);
         charFrames.setFitHeight((double) Utilities.H / 12);
-        Level.grid.add(charFrames, column, row);
+        Level.get().getGrid().add(charFrames, column, row);
         GridPane.setValignment(charFrames, VPos.BOTTOM);
 
         Player.get().setCharacterX(GridPane.getColumnIndex(charFrames));
