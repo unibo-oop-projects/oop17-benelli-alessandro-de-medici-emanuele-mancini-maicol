@@ -52,12 +52,12 @@ public class LevelThree extends Level {
 
         PlayerGraphic.get().playerSetup(getCharStartCol(), getCharStartRow());
 
-        obstacle.addObstacleToGrid(obstacleBranchPath, 21, 14.61, 7, 11);
-        obstacle.addObstacleToGrid(obstacleBranchPath, 21, 14.61, 13, 11);
-        obstacle.addObstacleToGrid(obstacleBranchPath, 21, 14.61, 10, 9);
-        obstacle.addObstacleToGrid(obstacleBushPath, 21, 14.61, 13, 9);
-        obstacle.addObstacleToGrid(obstacleBushPath, 21, 14.61, 14, 9);
-        obstacle.addObstacleToGrid(obstacleBinPath, 21, 14.61, 9, 8);
+        obstacle.addObstacleToGrid(obstacleBushPath, 21, 21, 7, 11);
+        obstacle.addObstacleToGrid(obstacleBranchPath, 21, 21, 13, 11);
+        obstacle.addObstacleToGrid(obstacleBranchPath, 21, 21, 10, 9);
+        obstacle.addObstacleToGrid(obstacleBushPath, 21, 21, 13, 9);
+        obstacle.addObstacleToGrid(obstacleBranchPath, 21, 21, 14, 9);
+        obstacle.addObstacleToGrid(obstacleBinPath, 21, 11.5, 9, 8);
 
         Score.get().startScore();
         Score.get().addScoreToPane(root);
