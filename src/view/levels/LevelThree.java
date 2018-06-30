@@ -7,31 +7,35 @@ import view.Score;
 public class LevelThree extends Level {
 
     private static final LevelThree SINGLETON = new LevelThree();
-    private final String obstacleBarrelPath;
+    private final String obstacleBinPath;
+    private final String obstacleBushPath;
+    private final String obstacleBranchPath;
 
     public LevelThree() {
         super();
 
-        obstacleBarrelPath = "file:res/obstacles/obstacleBarrel.png";
+        obstacleBinPath = "file:res/obstacles/obstacleBinSnow.png";
+        obstacleBushPath = "file:res/obstacles/obstacleBushSnow.png";
+        obstacleBranchPath = "file:res/obstacles/obstacleBranchSnow.png";
 
         setStepSoundPath("res/songs/stepSound.wav");
-        setMusicPath("res/songs/levelOneMusic.mp3");
+        setMusicPath("res/songs/levelThreeMusic.mp3");
         playMusic();
 
         setMapBounds(5, 15, 8, 11);
-        setCharStartFinish(10, 14, 10, 5);
+        setCharStartFinish(10, 14, 10, 6);
 
         setBackground("file:res/levelThree/levelThree.png");
         setTilePath("file:res/images/touchTile3.png");
 
         PlayerGraphic.get().playerSetup(getCharStartCol(), getCharStartRow());
 
-        obstacle.addObstacleToGrid(obstacleBarrelPath, 21, 14.61, 7, 11);
-        obstacle.addObstacleToGrid(obstacleBarrelPath, 21, 14.61, 13, 11);
-        obstacle.addObstacleToGrid(obstacleBarrelPath, 21, 14.61, 10, 9);
-        obstacle.addObstacleToGrid(obstacleBarrelPath, 21, 14.61, 13, 9);
-        obstacle.addObstacleToGrid(obstacleBarrelPath, 21, 14.61, 14, 9);
-        obstacle.addObstacleToGrid(obstacleBarrelPath, 21, 14.61, 9, 8);
+        obstacle.addObstacleToGrid(obstacleBushPath, 21, 21, 7, 11);
+        obstacle.addObstacleToGrid(obstacleBranchPath, 21, 21, 13, 11);
+        obstacle.addObstacleToGrid(obstacleBranchPath, 21, 21, 10, 9);
+        obstacle.addObstacleToGrid(obstacleBushPath, 21, 21, 13, 9);
+        obstacle.addObstacleToGrid(obstacleBranchPath, 21, 21, 14, 9);
+        obstacle.addObstacleToGrid(obstacleBinPath, 21, 11.5, 9, 8);
 
         setPlayableMap();
 
@@ -48,12 +52,12 @@ public class LevelThree extends Level {
 
         PlayerGraphic.get().playerSetup(getCharStartCol(), getCharStartRow());
 
-        obstacle.addObstacleToGrid(obstacleBarrelPath, 21, 14.61, 7, 11);
-        obstacle.addObstacleToGrid(obstacleBarrelPath, 21, 14.61, 13, 11);
-        obstacle.addObstacleToGrid(obstacleBarrelPath, 21, 14.61, 10, 9);
-        obstacle.addObstacleToGrid(obstacleBarrelPath, 21, 14.61, 13, 9);
-        obstacle.addObstacleToGrid(obstacleBarrelPath, 21, 14.61, 14, 9);
-        obstacle.addObstacleToGrid(obstacleBarrelPath, 21, 14.61, 9, 8);
+        obstacle.addObstacleToGrid(obstacleBranchPath, 21, 14.61, 7, 11);
+        obstacle.addObstacleToGrid(obstacleBranchPath, 21, 14.61, 13, 11);
+        obstacle.addObstacleToGrid(obstacleBranchPath, 21, 14.61, 10, 9);
+        obstacle.addObstacleToGrid(obstacleBushPath, 21, 14.61, 13, 9);
+        obstacle.addObstacleToGrid(obstacleBushPath, 21, 14.61, 14, 9);
+        obstacle.addObstacleToGrid(obstacleBinPath, 21, 14.61, 9, 8);
 
         Score.get().startScore();
         Score.get().addScoreToPane(root);
