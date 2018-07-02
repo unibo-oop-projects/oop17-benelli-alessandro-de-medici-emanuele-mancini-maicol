@@ -16,7 +16,7 @@ public class GameStatus {
         Obstacle.get().clearObstaclePositions();
         LevelManager.get().setLevelNumber(1);
         Score.get().stopTimer();
-        Score.get().resetTimer(); // Prima di resettare, passare il valore a GameStatus
+        Score.get().resetTimer(); // Prima di resettare, passare il valore a GameOver
         SoundManager.get().stopMusic();
         GameOver.get().soundStart();
         SceneManager.get().sceneSetter(GameOver.get().getScene());

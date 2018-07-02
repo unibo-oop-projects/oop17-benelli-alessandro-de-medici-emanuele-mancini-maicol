@@ -14,10 +14,10 @@ public class SoundManager {
     private double musicVolume = Utilities.MUSIC_VOLUME;
     private double effectVolume = Utilities.MUSIC_VOLUME + Utilities.EFFECT_VOLUME_DELTA;
 
-    public void startMusic(final String string, final int repeat) {
+    public void startMusic(final String path, final int repeat) {
         if (!this.isPlaying) {
             this.isPlaying = true;
-            final Media music = new Media(Paths.get(string).toUri().toString());
+            final Media music = new Media(Paths.get(path).toUri().toString());
             this.musicPlayer = new MediaPlayer(music);
             if (repeat == 1) {
                 this.musicPlayer.setCycleCount(MediaPlayer.INDEFINITE);
@@ -27,8 +27,8 @@ public class SoundManager {
         }
     }
 
-    public void startEffect(final String string) {
-        final Media effect = new Media(Paths.get(string).toUri().toString());
+    public void startEffect(final String path) {
+        final Media effect = new Media(Paths.get(path).toUri().toString());
         this.effectPlayer = new MediaPlayer(effect);
         setEffectVolume();
         this.effectPlayer.play();

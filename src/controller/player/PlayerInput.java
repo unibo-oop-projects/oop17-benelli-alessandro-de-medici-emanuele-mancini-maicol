@@ -50,7 +50,7 @@ public class PlayerInput {
     }
 
     public void stepSound() {
-        SoundManager.get().stopEffect();
+        //SoundManager.get().stopEffect(); // ToDo: modificare durata effetto passo
         SoundManager.get().startEffect(LevelManager.get().chooseLevel().getStepSoundPath());
     }
 
