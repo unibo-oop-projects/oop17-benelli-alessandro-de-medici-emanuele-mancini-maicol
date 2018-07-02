@@ -1,6 +1,7 @@
 package controller;
 
 import model.level.Level;
+import utilities.Utilities;
 import view.levels.LevelOne;
 import view.levels.LevelThree;
 import view.levels.LevelTwo;
@@ -8,7 +9,7 @@ import view.levels.LevelTwo;
 public class LevelManager {
 
     private static final LevelManager SINGLETON = new LevelManager();
-    private int levelNumber = 1;
+    private int levelNumber = Utilities.FIRST_LEVEL;
 
     public Level chooseLevel() {
         if (getLevelNumber() == 1) {
@@ -43,8 +44,12 @@ public class LevelManager {
         return this.levelNumber;
     }
 
-    public void setLevelNumber(final int lvlNmb) {
-        this.levelNumber = lvlNmb;
+    public void nextLevel() {
+        this.levelNumber++;
+    }
+    
+    public void resetLevelNumber() {
+        this.levelNumber = 1;
     }
 
     public static LevelManager get() {

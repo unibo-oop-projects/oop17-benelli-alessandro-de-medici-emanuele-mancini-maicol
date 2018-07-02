@@ -17,7 +17,7 @@ public class GameStatus {
         Score.get().stopTimer();
         Score.get().resetTimer(); // Prima di resettare, passare il valore a GameOver
         SoundManager.get().stopMusic();
-        LevelManager.get().setLevelNumber(1);
+        LevelManager.get().resetLevelNumber();
         GameOver.get().soundStart();
         SceneManager.get().sceneSetter(GameOver.get().getScene());
     }
@@ -36,7 +36,7 @@ public class GameStatus {
         LevelManager.get().chooseLevel().resetGrid();
         Score.get().stopTimer();
         SoundManager.get().stopMusic();
-        LevelManager.get().setLevelNumber(LevelManager.get().getLevelNumber() + 1);
+        LevelManager.get().nextLevel();
         LevelComplete.get().soundStart();
         SceneManager.get().sceneSetter(LevelComplete.get().getScene());
     }
@@ -48,7 +48,7 @@ public class GameStatus {
         Score.get().stopTimer();
         SoundManager.get().stopMusic();
         LevelManager.get().chooseLevel().resetGrid();
-        LevelManager.get().setLevelNumber(1);
+        LevelManager.get().resetLevelNumber();
     }
 
     public static GameStatus get() {
