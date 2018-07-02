@@ -19,4 +19,8 @@ public class Utilities {
     public static final int PLAYER_ANIMATION_DURATION_X = 400;
 
     public static final int PLAYER_ANIMATION_DURATION_Y = 600;
+    
+    public static final int FIRST_LEVEL = 1;
+    
+    public static final int TOTAL_LEVELS = 3;
 }
