@@ -10,7 +10,6 @@ import view.animations.OneDirectionAnimation;
 public class LevelTwo extends Level {
 
     private static final LevelTwo SINGLETON = new LevelTwo();
-    protected GridPane grid;
     private final String obstacleFlowersPath;
     private final String obstacleBushPath;
     private final String obstacleBranchPath;
@@ -50,6 +49,7 @@ public class LevelTwo extends Level {
         movingShip.addOneDirectionImageToPane(root);
         Score.get().startScore();
         Score.get().addScoreToPane(root);
+        root.getChildren().add(getGrid());
 
         inputEvent();
     }
