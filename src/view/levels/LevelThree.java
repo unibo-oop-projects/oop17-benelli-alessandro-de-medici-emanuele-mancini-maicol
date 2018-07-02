@@ -1,8 +1,10 @@
 package view.levels;
 
 import model.level.Level;
+import utilities.Utilities;
 import view.PlayerGraphic;
 import view.Score;
+import view.animations.FishAnimation;
 
 public class LevelThree extends Level {
 
@@ -13,6 +15,8 @@ public class LevelThree extends Level {
 
     public LevelThree() {
         super();
+        
+        final FishAnimation noMovingFish = new FishAnimation(30, 30, Utilities.W / 3.5, Utilities.H / 3.5);
 
         obstacleBinPath = "file:res/obstacles/obstacleBinSnow.png";
         obstacleBushPath = "file:res/obstacles/obstacleBushSnow.png";
@@ -40,6 +44,7 @@ public class LevelThree extends Level {
         setPlayableMap();
 
         root.getChildren().add(background);
+        noMovingFish.addFishImageToPane(root);
         Score.get().startScore();
         Score.get().addScoreToPane(root);
         root.getChildren().add(getGrid());
