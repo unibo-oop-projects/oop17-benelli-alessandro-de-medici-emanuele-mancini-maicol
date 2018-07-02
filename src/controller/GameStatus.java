@@ -16,8 +16,9 @@ public class GameStatus {
         Obstacle.get().clearObstaclePositions();
         Score.get().stopTimer();
         Score.get().resetTimer(); // Prima di resettare, passare il valore a GameOver
-        SoundManager.get().stopMusic();
         LevelManager.get().resetLevelNumber();
+        SoundManager.get().stopMusic();
+        SoundManager.get().stopEffect();
         GameOver.get().soundStart();
         SceneManager.get().sceneSetter(GameOver.get().getScene());
     }
@@ -35,8 +36,9 @@ public class GameStatus {
         Obstacle.get().clearObstaclePositions();
         LevelManager.get().chooseLevel().resetGrid();
         Score.get().stopTimer();
-        SoundManager.get().stopMusic();
         LevelManager.get().nextLevel();
+        SoundManager.get().stopMusic();
+        SoundManager.get().stopEffect();
         LevelComplete.get().soundStart();
         SceneManager.get().sceneSetter(LevelComplete.get().getScene());
     }
@@ -45,10 +47,10 @@ public class GameStatus {
         System.out.println("Game completed!");
         PlayerPath.get().clearPath();
         Obstacle.get().clearObstaclePositions();
-        Score.get().stopTimer();
-        SoundManager.get().stopMusic();
         LevelManager.get().chooseLevel().resetGrid();
+        Score.get().stopTimer();
         LevelManager.get().resetLevelNumber();
+        SoundManager.get().stopMusic();
     }
 
     public static GameStatus get() {
