@@ -4,6 +4,7 @@ import model.level.Level;
 import utilities.Utilities;
 import view.PlayerGraphic;
 import view.Score;
+import view.animations.MovingDownAnimation;
 import view.animations.OneDirectionAnimation;
 
 public class LevelTwo extends Level {
@@ -18,6 +19,14 @@ public class LevelTwo extends Level {
 
         final OneDirectionAnimation movingShip = new OneDirectionAnimation("file:res/images/ship.png", 3.5, 3.5,
                 Utilities.W / 2.4, Utilities.H / 1.4, 0, 20000000);
+        final OneDirectionAnimation movingWaterFlowers = new OneDirectionAnimation("file:res/images/waterFlowers.png",
+                21, 21, Utilities.W / 3.5, Utilities.H / 1.15, 0, 80000000);
+        final MovingDownAnimation movingLeafOrange1 = new MovingDownAnimation(21, 21, Utilities.W / 5.5,
+                Utilities.H / 4, 3000, 120);
+        final MovingDownAnimation movingLeafOrange2 = new MovingDownAnimation(21, 21, Utilities.W / 1.2,
+                Utilities.H / 8, 4000, 120);
+        final MovingDownAnimation movingLeafOrange3 = new MovingDownAnimation(21, 21, Utilities.W / 1.15,
+                Utilities.H / 1.4, 4500, 120);
 
         obstacleFlowersPath = "file:res/obstacles/obstacleFlowers.png";
         obstacleBushPath = "file:res/obstacles/obstacleBush.png";
@@ -46,6 +55,10 @@ public class LevelTwo extends Level {
 
         root.getChildren().add(background);
         movingShip.addOneDirectionImageToPane(root);
+        movingWaterFlowers.addOneDirectionImageToPane(root);
+        movingLeafOrange1.addMovingDownImageToPane(root);
+        movingLeafOrange2.addMovingDownImageToPane(root);
+        movingLeafOrange3.addMovingDownImageToPane(root);
         Score.get().startScore();
         Score.get().addScoreToPane(root);
         root.getChildren().add(getGrid());

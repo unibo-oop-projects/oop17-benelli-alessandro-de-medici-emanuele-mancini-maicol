@@ -20,14 +20,14 @@ public class FishAnimation {
 
     public FishAnimation(final int wTile, final int hTile, final double southLimit, final double northLimit,
             final double eastLimit, final double westLimit) {
-        fishImage = new ImageView(new Image("file:res/fishAnimationFrame/fish_tiny.png"));
+        fishImage = new ImageView(new Image("file:res/fishAnimationFrame/fishFrame.png"));
         directionFish = 0;
         setFishImageDimension(wTile, hTile);
         setFishAnimationFourDirection(southLimit, northLimit, eastLimit, westLimit);
     }
 
     public FishAnimation(final int wTile, final int hTile, final double translateX, final double tranlasteY) {
-        fishImage = new ImageView(new Image("file:res/fishAnimationFrame/fish_tiny.png"));
+        fishImage = new ImageView(new Image("file:res/fishAnimationFrame/fishFrame.png"));
         directionFish = 0;
         setFishImageDimension(wTile, hTile);
         setFishAnimationNoMove(translateX, tranlasteY);
