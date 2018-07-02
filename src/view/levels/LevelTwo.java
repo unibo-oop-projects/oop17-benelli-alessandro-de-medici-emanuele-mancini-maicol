@@ -1,6 +1,5 @@
 package view.levels;
 
-import javafx.scene.layout.GridPane;
 import model.level.Level;
 import utilities.Utilities;
 import view.PlayerGraphic;
