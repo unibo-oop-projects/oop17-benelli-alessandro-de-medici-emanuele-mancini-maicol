@@ -1,14 +1,11 @@
 package view.animations;
 
-import java.util.Random;
-
 import javafx.animation.Animation;
 import javafx.animation.Animation.Status;
 import javafx.animation.AnimationTimer;
 import javafx.animation.FadeTransition;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
-import javafx.event.ActionEvent;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
@@ -19,15 +16,12 @@ public class MovingDownAnimation {
 
     private double movingDownX;
     private double movingDownY;
-    private final Random r;
     private final ImageView movingDownImage;
-    private Animation movingDown;
     private int directionimage;
 
     public MovingDownAnimation(final int wTile, final int hTile, final double startX, final double startY,
             final int duration, final double rotateAngle) {
         movingDownImage = new ImageView(new Image("file:res/images/leafOrange.png"));
-        r = new Random();
         setMovingDownImageDimension(wTile, hTile);
         setMovingDownAnimation(startX, startY, duration, rotateAngle);
     }
@@ -45,7 +39,6 @@ public class MovingDownAnimation {
         final FadeTransition movingDownFadeOut = new FadeTransition(Duration.millis(duration), movingDownImage);
         movingDownFadeOut.setFromValue(1.0);
         movingDownFadeOut.setToValue(0.0);
-
         movingDownFadeOut.statusProperty().addListener(new ChangeListener<Status>() {
             @Override
             public void changed(final ObservableValue<? extends Status> observableValue, final Status oldValue,

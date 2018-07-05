@@ -65,9 +65,9 @@ public class LevelComplete {
         // Set Window
         root.getChildren().add(backgroundImg);
         root.getChildren().add(buttonContainer);
-        firework1.addfireworksImageToPane(root);
-        firework2.addfireworksImageToPane(root);
-        firework3.addfireworksImageToPane(root);
+        firework1.addFireworksImageToPane(root);
+        firework2.addFireworksImageToPane(root);
+        firework3.addFireworksImageToPane(root);
 
         // continueBtn event
         continueBtn.setOnAction(new EventHandler<ActionEvent>() {

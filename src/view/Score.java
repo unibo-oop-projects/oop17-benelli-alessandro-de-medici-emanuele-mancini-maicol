@@ -22,7 +22,7 @@ public class Score {
             this.isRunning = true;
             scoreTimer = new Timeline(new KeyFrame(Duration.seconds(1), new EventHandler<ActionEvent>() {
                 @Override
-                public void handle(ActionEvent event) {
+                public void handle(final ActionEvent event) {
                     time++;
                     text.setText("Time: " + time);
                 }
@@ -32,7 +32,7 @@ public class Score {
         }
     }
 
-    public void addScoreToPane(Pane root) {
+    public void addScoreToPane(final Pane root) {
         text.setText("Time: " + time);
         text.setStyle(String.format("-fx-font-size: %dpx;" + " -fx-fill: #fea056;" + " -fx-font-family: \"Impact\";"
                 + " -fx-stroke: #323232;\n" + " -fx-stroke-width: 2px;", (int) (Utilities.H / 24)));

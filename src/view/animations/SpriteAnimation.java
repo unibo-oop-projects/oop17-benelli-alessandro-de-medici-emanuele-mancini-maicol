@@ -21,7 +21,7 @@ public class SpriteAnimation extends Transition {
     public SpriteAnimation(final ImageView imageView, final Duration duration, final int cycleCount, final int count,
             final int columns, final int offsetX, final int offsetY, final int width, final int height) {
         super();
-        
+
         this.imageView = imageView;
         this.count = count;
         this.columns = columns;

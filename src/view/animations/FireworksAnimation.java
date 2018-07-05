@@ -29,17 +29,17 @@ public class FireworksAnimation {
         fireworksImage = new ImageView(new Image("file:res/fireworksAnimationFrame/FireworksFrame.png"));
         r = new Random();
         colorAdjust = new ColorAdjust();
-        setfireworksImageDimension(wTile, hTile);
-        setfireworksAnimation(startX, startY, duration);
+        setFireworksImageDimension(wTile, hTile);
+        setFireworksAnimation(startX, startY, duration);
 
     }
 
-    private void setfireworksImageDimension(final int wTile, final int hTile) {
+    private void setFireworksImageDimension(final int wTile, final int hTile) {
         fireworksImage.setFitWidth(Utilities.W / wTile);
         fireworksImage.setFitHeight(Utilities.H / hTile);
     }
 
-    private void setfireworksAnimation(final double startX, final double startY, final int duration) {
+    private void setFireworksAnimation(final double startX, final double startY, final int duration) {
         fireworksX = startX;
         fireworksY = startY;
         fireworks = new SpriteAnimation(fireworksImage, Duration.millis(1), 0, 8, 8, 0, 0, 26, 28);
@@ -76,7 +76,7 @@ public class FireworksAnimation {
         FireworksTimer.start();
     }
 
-    public void addfireworksImageToPane(final Pane root) {
+    public void addFireworksImageToPane(final Pane root) {
         root.getChildren().add(fireworksImage);
     }
 }

@@ -8,7 +8,6 @@ import javafx.util.Duration;
 import utilities.Utilities;
 
 public class CharAnimation {
-    // Image
     private final ImageView charImage;
 
     public CharAnimation(final int wTile, final int hTile, final double translateX, final double translateY) {
@@ -22,13 +21,11 @@ public class CharAnimation {
         charImage.setFitHeight((double) Utilities.H / (hTile));
     }
 
-    // Animation
     private void setCharAnimationNoMove(final double translateX, final double translateY) {
         Animation charAnim = new SpriteAnimation(charImage, Duration.millis(1), 0, 4, 1, 0, 0, 28, 48);
         charAnim.play();
         charAnim = new SpriteAnimation(charImage, Duration.millis(10000), Animation.INDEFINITE, 4, 1, 0, 0, 28, 48);
         charAnim.play();
-        // Set char position
         charImage.setTranslateX(translateX);
         charImage.setTranslateY(translateY);
     }
