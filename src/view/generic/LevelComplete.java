@@ -4,6 +4,7 @@ import controller.LevelManager;
 import controller.SceneManager;
 import controller.SoundManager;
 import controller.player.PlayerInput;
+import controller.player.PlayerPath;
 import javafx.animation.FadeTransition;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
@@ -17,8 +18,11 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.util.Duration;
+import model.obstacle.Obstacle;
 import utilities.Utilities;
+import view.Score;
 import view.animations.FireworksAnimation;
+import view.menu.StartMenu;
 
 public class LevelComplete {
 
@@ -41,7 +45,7 @@ public class LevelComplete {
         levelCompleteScene.getStylesheets().add(getClass().getResource("styleLevelComplete.css").toExternalForm());
         continueBtn.setId("continueBtn");
         menuBtn.setId("menuBtn");
-        
+
         // Set background dimensions
         backgroundImg.fitWidthProperty().bind(root.widthProperty());
         backgroundImg.fitHeightProperty().bind(root.heightProperty());
@@ -73,6 +77,29 @@ public class LevelComplete {
         firework1.addFireworksImageToPane(root);
         firework2.addFireworksImageToPane(root);
         firework3.addFireworksImageToPane(root);
+
+        // menuBtn event
+        menuBtn.setOnAction(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(final ActionEvent e) {
+                PlayerPath.get().clearPath();
+                Obstacle.get().clearObstaclePositions();
+                Score.get().stopTimer();
+                Score.get().resetTimer();
+                LevelManager.get().resetLevelNumber();
+                SoundManager.get().stopMusic();
+                LevelManager.get().resetLevel();
+                PlayerInput.get().setRepeat(0);
+                SceneManager.get().sceneSetter(StartMenu.get().getScene());
+            }
+        });
+
+        menuBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
+            @Override
+            public void handle(final MouseEvent e) {
+                SoundManager.get().startEffect("res/songs/buttonSound.mp3");
+            }
+        });
 
         // continueBtn event
         continueBtn.setOnAction(new EventHandler<ActionEvent>() {
