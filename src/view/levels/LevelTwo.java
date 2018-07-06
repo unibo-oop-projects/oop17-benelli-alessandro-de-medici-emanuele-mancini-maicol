@@ -22,11 +22,11 @@ public class LevelTwo extends Level {
         final OneDirectionAnimation movingWaterFlowers = new OneDirectionAnimation("file:res/images/waterFlowers.png",
                 21, 21, Utilities.W / 3.5, Utilities.H / 1.15, 0, 80000000);
         final MovingDownAnimation movingLeafOrange1 = new MovingDownAnimation(21, 21, Utilities.W / 5.5,
-                Utilities.H / 4, 3000, 120);
+                Utilities.H / 4, 3000, 120, "file:res/images/leafOrange.png");
         final MovingDownAnimation movingLeafOrange2 = new MovingDownAnimation(21, 21, Utilities.W / 1.2,
-                Utilities.H / 8, 4000, 120);
+                Utilities.H / 8, 4000, 120, "file:res/images/leafOrange.png");
         final MovingDownAnimation movingLeafOrange3 = new MovingDownAnimation(21, 21, Utilities.W / 1.15,
-                Utilities.H / 1.4, 4500, 120);
+                Utilities.H / 1.4, 4500, 120, "file:res/images/leafOrange.png");
 
         obstacleFlowersPath = "file:res/obstacles/obstacleFlowers.png";
         obstacleBushPath = "file:res/obstacles/obstacleBush.png";

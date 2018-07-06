@@ -19,7 +19,7 @@ public class LevelFour extends Level {
         obstacleWhiteBlackBallsPath = "file:res/obstacles/obstacleWhiteBlackBalls.png";
 
         setStepSoundPath("res/songs/stepSound.wav");
-        setMusicPath("res/songs/levelThreeMusic.mp3");
+        setMusicPath("res/songs/levelFourMusic.mp3");
         playMusic();
 
         setMapBounds(5, 15, 11, 15);
@@ -62,7 +62,7 @@ public class LevelFour extends Level {
         obstacle.addObstacleToGrid(obstacleRedYellowBallsPath, 21, 21, 15, 12);
         obstacle.addObstacleToGrid(obstacleWhiteBlackBallsPath, 21, 21, 11, 11);
         obstacle.addObstacleToGrid(obstacleOrangeBlueBallsPath, 21, 21, 15, 11);
-        
+
         Score.get().startScore();
         Score.get().addScoreToPane(root);
 
