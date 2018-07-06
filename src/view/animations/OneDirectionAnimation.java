@@ -11,28 +11,15 @@ public class OneDirectionAnimation {
     private int directionimage;
     private long lastUpdate;
     private double imageX;
-    private double imageY;
+    private final double imageY;
     private final ImageView setImage;
 
-    // Set image
     public OneDirectionAnimation(final String filePath, final double wTile, final double hTile, final double translateX,
             final double translateY, final double rotateAngle, final double animationSpeed) {
         this.setImage = new ImageView(new Image(filePath));
         directionimage = 0;
         lastUpdate = 0;
         setOneDirectionImageDimension(wTile, hTile);
-        setOneDirectionAnimation(translateX, translateY, rotateAngle, animationSpeed);
-    }
-
-    // Set dimensions
-    private void setOneDirectionImageDimension(final double wTile, final double hTile) {
-        setImage.setFitWidth(Utilities.W / wTile);
-        setImage.setFitHeight(Utilities.H / hTile);
-    }
-
-    // Animation
-    private void setOneDirectionAnimation(final double translateX, final double translateY, final double rotateAngle,
-            final double animationSpeed) {
         this.imageX = translateX;
         this.imageY = translateY;
         setImage.setTranslateX(translateX);
@@ -65,6 +52,11 @@ public class OneDirectionAnimation {
             }
         };
         image.start();
+    }
+
+    private void setOneDirectionImageDimension(final double wTile, final double hTile) {
+        setImage.setFitWidth(Utilities.W / wTile);
+        setImage.setFitHeight(Utilities.H / hTile);
     }
 
     public void addOneDirectionImageToPane(final Pane root) {

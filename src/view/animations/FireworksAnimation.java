@@ -18,11 +18,12 @@ public class FireworksAnimation {
 
     private double fireworksX;
     private double fireworksY;
-    private final Random r;
     private double color;
+    private final Random r;
     private final ImageView fireworksImage;
-    private Animation fireworks;
     private final ColorAdjust colorAdjust;
+    private final AnimationTimer fireworksTimer;
+    private Animation fireworks;
 
     public FireworksAnimation(final int wTile, final int hTile, final double startX, final double startY,
             final int duration) {
@@ -30,8 +31,17 @@ public class FireworksAnimation {
         r = new Random();
         colorAdjust = new ColorAdjust();
         setFireworksImageDimension(wTile, hTile);
-        setFireworksAnimation(startX, startY, duration);
 
+        fireworksTimer = new AnimationTimer() {
+            @Override
+            public void handle(final long now) {
+                fireworksY += 0.5;
+                fireworksImage.setTranslateY(fireworksY);
+                fireworksImage.setTranslateX(fireworksX);
+                fireworksImage.setRotate(0);
+            }
+        };
+        setFireworksAnimation(startX, startY, duration);
     }
 
     private void setFireworksImageDimension(final int wTile, final int hTile) {
@@ -42,6 +52,7 @@ public class FireworksAnimation {
     private void setFireworksAnimation(final double startX, final double startY, final int duration) {
         fireworksX = startX;
         fireworksY = startY;
+        
         fireworks = new SpriteAnimation(fireworksImage, Duration.millis(1), 0, 8, 8, 0, 0, 26, 28);
         fireworks.play();
         fireworks = new SpriteAnimation(fireworksImage, Duration.millis(duration), 1, 50, 5, 0, 0, 192, 192);
@@ -62,18 +73,7 @@ public class FireworksAnimation {
                 }
             }
         });
-
-        final AnimationTimer FireworksTimer = new AnimationTimer() {
-            @Override
-            public void handle(final long now) {
-                fireworksY += 0.5;
-                fireworksImage.setTranslateY(fireworksY);
-                fireworksImage.setTranslateX(fireworksX);
-                fireworksImage.setRotate(0);
-            }
-        };
-
-        FireworksTimer.start();
+        fireworksTimer.start();
     }
 
     public void addFireworksImageToPane(final Pane root) {

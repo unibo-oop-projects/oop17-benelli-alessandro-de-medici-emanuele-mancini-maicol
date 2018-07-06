@@ -20,33 +20,12 @@ public class FishAnimation {
 
     public FishAnimation(final int wTile, final int hTile, final double southLimit, final double northLimit,
             final double eastLimit, final double westLimit) {
+        fishX = westLimit;
+        fishY = northLimit;
+
         fishImage = new ImageView(new Image("file:res/fishAnimationFrame/fishFrame.png"));
         directionFish = 0;
         setFishImageDimension(wTile, hTile);
-        setFishAnimationFourDirection(southLimit, northLimit, eastLimit, westLimit);
-    }
-
-    public FishAnimation(final int wTile, final int hTile, final double translateX, final double tranlasteY) {
-        fishImage = new ImageView(new Image("file:res/fishAnimationFrame/fishFrame.png"));
-        directionFish = 0;
-        setFishImageDimension(wTile, hTile);
-        setFishAnimationNoMove(translateX, tranlasteY);
-    }
-
-    private void setFishImageDimension(final int wTile,final  int hTile) {
-        fishImage.setFitWidth(Utilities.W / wTile);
-        fishImage.setFitHeight(Utilities.H / hTile);
-    }
-
-    private void setFishAnimationFourDirection(final double southLimit, final double northLimit, final double eastLimit,
-            final double westLimit) {
-        this.fishX = westLimit;
-        this.fishY = northLimit;
-
-        Animation fishAnimation = new SpriteAnimation(fishImage, Duration.millis(1), 0, 8, 8, 0, 0, 26, 28);
-        fishAnimation.play();
-        fishAnimation = new SpriteAnimation(fishImage, Duration.millis(1500), Animation.INDEFINITE, 8, 8, 0, 0, 26, 28);
-        fishAnimation.play();
 
         final AnimationTimer fishTimer = new AnimationTimer() {
             @Override
@@ -88,7 +67,20 @@ public class FishAnimation {
                 }
             }
         };
+
+        Animation fishAnimation = new SpriteAnimation(fishImage, Duration.millis(1), 0, 8, 8, 0, 0, 26, 28);
+        fishAnimation.play();
+        fishAnimation = new SpriteAnimation(fishImage, Duration.millis(1500), Animation.INDEFINITE, 8, 8, 0, 0, 26, 28);
+        fishAnimation.play();
+
         fishTimer.start();
+    }
+
+    public FishAnimation(final int wTile, final int hTile, final double translateX, final double tranlasteY) {
+        fishImage = new ImageView(new Image("file:res/fishAnimationFrame/fishFrame.png"));
+        directionFish = 0;
+        setFishImageDimension(wTile, hTile);
+        setFishAnimationNoMove(translateX, tranlasteY);
     }
 
     private void setFishAnimationNoMove(final double translateX, final double tranlasteY) {
@@ -97,15 +89,22 @@ public class FishAnimation {
         fishStaticAnimation = new SpriteAnimation(fishImage, Duration.millis(1500), Animation.INDEFINITE, 8, 8, 0, 0,
                 26, 26);
         fishStaticAnimation.play();
+
         fishImage.setTranslateX(translateX);
         fishImage.setTranslateY(tranlasteY);
         fishImage.setRotate(270);
+
         final FadeTransition fishStaticFadeIn = new FadeTransition(Duration.millis(3000), fishImage);
         fishStaticFadeIn.setFromValue(0.0);
         fishStaticFadeIn.setToValue(1.0);
         fishStaticFadeIn.setCycleCount(Animation.INDEFINITE);
         fishStaticFadeIn.setAutoReverse(true);
         fishStaticFadeIn.play();
+    }
+
+    private void setFishImageDimension(final int wTile, final int hTile) {
+        fishImage.setFitWidth(Utilities.W / wTile);
+        fishImage.setFitHeight(Utilities.H / hTile);
     }
 
     public void addFishImageToPane(final Pane root) {
