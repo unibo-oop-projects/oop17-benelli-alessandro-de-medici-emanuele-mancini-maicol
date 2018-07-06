@@ -14,8 +14,8 @@ import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
-import javafx.scene.layout.VBox;
 import javafx.util.Duration;
 import utilities.Utilities;
 import view.animations.FireworksAnimation;
@@ -30,7 +30,8 @@ public class LevelComplete {
         levelCompleteScene = new Scene(root);
         final ImageView backgroundImg = new ImageView(new Image("file:res/images/levelComplete.png"));
         final Button continueBtn = new Button("Continue");
-        final VBox buttonContainer = new VBox();
+        final Button menuBtn = new Button("Back to menu");
+        final HBox buttonContainer = new HBox();
         final FadeTransition buttonContainerFadeIn = new FadeTransition(Duration.millis(1500), buttonContainer);
         final FireworksAnimation firework1 = new FireworksAnimation(5, 5, -Utilities.W / 4, -Utilities.H / 3, 1200);
         final FireworksAnimation firework2 = new FireworksAnimation(7, 7, -Utilities.W / 4, Utilities.H / 5, 1500);
@@ -39,23 +40,27 @@ public class LevelComplete {
         // Set CSS
         levelCompleteScene.getStylesheets().add(getClass().getResource("styleLevelComplete.css").toExternalForm());
         continueBtn.setId("continueBtn");
-
+        menuBtn.setId("menuBtn");
+        
         // Set background dimensions
         backgroundImg.fitWidthProperty().bind(root.widthProperty());
         backgroundImg.fitHeightProperty().bind(root.heightProperty());
 
         // Set button dimensions
-        continueBtn.setPrefWidth(Utilities.W / 4);
+        continueBtn.setPrefWidth(Utilities.W / 3);
         continueBtn.setPrefHeight(Utilities.H / 28);
         continueBtn.setStyle(String.format("-fx-font-size: %dpx;", (int) (Utilities.H / 28)));
+        menuBtn.setPrefWidth(Utilities.W / 3);
+        menuBtn.setPrefHeight(Utilities.H / 28);
+        menuBtn.setStyle(String.format("-fx-font-size: %dpx;", (int) (Utilities.H / 28)));
 
         // Insert button
-        buttonContainer.getChildren().add(continueBtn);
+        buttonContainer.getChildren().addAll(menuBtn, continueBtn);
 
         // Set buttons container settings
-        buttonContainer.setAlignment(Pos.BOTTOM_RIGHT);
-        buttonContainer.setPadding(new Insets(0, Utilities.H / 84, Utilities.H / 84, 0));
-        buttonContainer.setSpacing(Utilities.H / 50);
+        buttonContainer.setAlignment(Pos.BOTTOM_CENTER);
+        buttonContainer.setPadding(new Insets(0, Utilities.H / 84, Utilities.H / 84, Utilities.H / 84));
+        buttonContainer.setSpacing(Utilities.H / 3);
 
         // Set button container fade
         buttonContainerFadeIn.setFromValue(0.0);

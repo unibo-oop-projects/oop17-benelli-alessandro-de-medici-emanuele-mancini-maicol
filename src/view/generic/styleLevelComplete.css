@@ -1,18 +1,18 @@
-#continueBtn {
+#continueBtn, #menuBtn {
     -fx-font-family: "Impact";
     -fx-background-radius: 20;
     -fx-background-color: #fea056;
     -fx-effect: dropshadow( gaussian , rgba(255,255,255,0.3) , 5,0,0,1 ); 
 }
 
-#continueBtn:hover {
+#continueBtn:hover, #menuBtn:hover {
     -fx-background-radius: 20;
     -fx-background-color:  #ef823e;
     -fx-effect: dropshadow( gaussian , rgba(255,255,255,0.3) , 15,0,0,1 ); 
 
 }
 
-#continueBtn:pressed {
+#continueBtn:pressed, #menuBtn:pressed {
     -fx-background-radius: 20;
     -fx-background-color: #903b12;
     -fx-effect: dropshadow( gaussian , rgba(255,255,255,0.3) , 5,0,0,1 ); 
