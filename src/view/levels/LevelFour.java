@@ -1,11 +1,12 @@
 package view.levels;
 
-import javafx.scene.media.Media;
-import javafx.scene.media.MediaPlayer;
-import javafx.scene.media.MediaView;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import model.level.Level;
+import utilities.Utilities;
 import view.PlayerGraphic;
 import view.Score;
+import view.animations.MovingUpAnimation;
 
 public class LevelFour extends Level {
 
@@ -16,7 +17,12 @@ public class LevelFour extends Level {
 
     public LevelFour() {
         super();
-        
+
+        final MovingUpAnimation smoke1 = new MovingUpAnimation(35, 35, (Utilities.W / 21) * 6.2, Utilities.H / 4, 2500, 0,
+                "file:res/images/smoke.png");
+        final MovingUpAnimation smoke2 = new MovingUpAnimation(35, 35, (Utilities.W / 21) * 15.7, (Utilities.H / 21) * 5.6, 3000, 0,
+                "file:res/images/smoke.png");
+
         obstacleOrangeBlueBallsPath = "file:res/obstacles/obstacleOrangeBlueBalls.png";
         obstacleRedYellowBallsPath = "file:res/obstacles/obstacleRedYellowBalls.png";
         obstacleWhiteBlackBallsPath = "file:res/obstacles/obstacleWhiteBlackBalls.png";
@@ -29,6 +35,14 @@ public class LevelFour extends Level {
 
         setBackground("file:res/levelFour/levelFour.png");
         setTilePath("file:res/images/touchTile4.png");
+
+        final ImageView imageTV = new ImageView(new Image("file:res/images/imageTV.gif"));
+
+        imageTV.fitWidthProperty().setValue((Utilities.W / 21) * 2.2);
+        imageTV.fitHeightProperty().setValue((Utilities.H / 21) * 2.2);
+        imageTV.preserveRatioProperty();
+        imageTV.setTranslateX((Utilities.W / 21) * 11);
+        imageTV.setTranslateY((Utilities.H / 21) * 1);
 
         PlayerGraphic.get().playerSetup(getCharStartCol(), getCharStartRow());
 
@@ -43,7 +57,10 @@ public class LevelFour extends Level {
 
         setPlayableMap();
 
+        root.getChildren().add(imageTV);
         root.getChildren().add(background);
+        smoke1.addMovingUpImageToPane(root);
+        smoke2.addMovingUpImageToPane(root);
         Score.get().startScore();
         Score.get().addScoreToPane(root);
         root.getChildren().add(getGrid());

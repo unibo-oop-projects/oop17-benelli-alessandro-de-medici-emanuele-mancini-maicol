@@ -69,7 +69,6 @@ public class MovingDownAnimation {
 
                     if (movingDownY > startY + 30 && movingDownFadeOut.getStatus() != Animation.Status.RUNNING) {
                         movingDownFadeOut.play();
-                        movingDownFadeOut.getOnFinished();
                     }
                 }
             }
@@ -129,7 +128,6 @@ public class MovingDownAnimation {
                     if (movingDownY > startMovingDownY + 50
                             && movingDownFadeOut.getStatus() != Animation.Status.RUNNING) {
                         movingDownFadeOut.play();
-                        movingDownFadeOut.getOnFinished();
                     }
                 }
             }
