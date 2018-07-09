@@ -65,6 +65,7 @@ public class Tutorial {
         continueBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(final ActionEvent e) {
+                LevelManager.get().chooseLevel().playMusic();
                 SceneManager.get().sceneSetter(LevelManager.get().chooseLevel().getGameScene());
             }
         });

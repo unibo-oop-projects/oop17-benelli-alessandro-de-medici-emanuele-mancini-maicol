@@ -28,7 +28,7 @@ public class LevelComplete {
 
     private static final LevelComplete SINGLETON = new LevelComplete();
     private final Scene levelCompleteScene;
-    final FadeTransition buttonContainerFadeIn;
+    private final FadeTransition buttonContainerFadeIn;
 
     public LevelComplete() {
         final StackPane root = new StackPane();
@@ -91,6 +91,7 @@ public class LevelComplete {
                 SoundManager.get().stopMusic();
                 LevelManager.get().resetLevel();
                 PlayerInput.get().setRepeat(0);
+                StartMenu.get().soundRestart();
                 SceneManager.get().sceneSetter(StartMenu.get().getScene());
             }
         });
@@ -109,6 +110,7 @@ public class LevelComplete {
                 SoundManager.get().stopMusic();
                 LevelManager.get().resetLevel();
                 PlayerInput.get().setRepeat(0);
+                LevelManager.get().chooseLevel().playMusic();
                 SceneManager.get().sceneSetter(LevelManager.get().chooseLevel().getGameScene());
             }
         });
