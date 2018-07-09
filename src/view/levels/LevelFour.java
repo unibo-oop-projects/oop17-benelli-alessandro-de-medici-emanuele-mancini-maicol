@@ -27,9 +27,6 @@ public class LevelFour extends Level {
         obstacleRedYellowBallsPath = "file:res/obstacles/obstacleRedYellowBalls.png";
         obstacleWhiteBlackBallsPath = "file:res/obstacles/obstacleWhiteBlackBalls.png";
 
-        setStepSoundPath("res/songs/stepSound.wav");
-        setMusicPath("res/songs/levelFourMusic.mp3");
-
         setMapBounds(5, 15, 11, 15);
         setCharStartFinish(10, 15, 10, 9);
 
