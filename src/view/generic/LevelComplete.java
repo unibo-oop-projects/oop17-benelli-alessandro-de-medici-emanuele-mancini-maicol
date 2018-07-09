@@ -28,6 +28,7 @@ public class LevelComplete {
 
     private static final LevelComplete SINGLETON = new LevelComplete();
     private final Scene levelCompleteScene;
+    final FadeTransition buttonContainerFadeIn;
 
     public LevelComplete() {
         final StackPane root = new StackPane();
@@ -36,7 +37,7 @@ public class LevelComplete {
         final Button continueBtn = new Button("Continue");
         final Button menuBtn = new Button("Back to menu");
         final HBox buttonContainer = new HBox();
-        final FadeTransition buttonContainerFadeIn = new FadeTransition(Duration.millis(1500), buttonContainer);
+        buttonContainerFadeIn = new FadeTransition(Duration.millis(1500), buttonContainer);
         final FireworksAnimation firework1 = new FireworksAnimation(5, 5, -Utilities.W / 4, -Utilities.H / 3, 1200);
         final FireworksAnimation firework2 = new FireworksAnimation(7, 7, -Utilities.W / 4, Utilities.H / 5, 1500);
         final FireworksAnimation firework3 = new FireworksAnimation(10, 10, Utilities.W / 4, -Utilities.H / 6, 1700);
@@ -118,6 +119,10 @@ public class LevelComplete {
                 SoundManager.get().startEffect("res/songs/buttonSound.mp3");
             }
         });
+    }
+    
+    public void fadeStart() {
+        buttonContainerFadeIn.play();
     }
 
     public void soundStart() {

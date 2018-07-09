@@ -20,6 +20,7 @@ public class GameStatus {
         SoundManager.get().stopMusic();
         SoundManager.get().stopEffect();
         GameOver.get().soundStart();
+        GameOver.get().fadeStart();
         SceneManager.get().sceneSetter(GameOver.get().getScene());
     }
 
@@ -40,6 +41,7 @@ public class GameStatus {
         SoundManager.get().stopMusic();
         SoundManager.get().stopEffect();
         LevelComplete.get().soundStart();
+        LevelComplete.get().fadeStart();
         SceneManager.get().sceneSetter(LevelComplete.get().getScene());
     }
     

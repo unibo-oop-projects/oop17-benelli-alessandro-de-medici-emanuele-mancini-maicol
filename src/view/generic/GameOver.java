@@ -26,6 +26,7 @@ import view.menu.StartMenu;
 public class GameOver {
     private static final GameOver SINGLETON = new GameOver();
     private final Scene gameOverScene;
+    private final FadeTransition buttonContainerFadeIn;
 
     public GameOver() {
         final StackPane root = new StackPane();
@@ -34,7 +35,7 @@ public class GameOver {
         final Button restartBtn = new Button("Restart");
         final Button menuBtn = new Button("Back to menu");
         final HBox buttonContainer = new HBox();
-        final FadeTransition buttonContainerFadeIn = new FadeTransition(Duration.millis(1500), buttonContainer);
+        buttonContainerFadeIn = new FadeTransition(Duration.millis(1500), buttonContainer);
 
         // Set CSS
         gameOverScene.getStylesheets().add(getClass().getResource("styleGameOver.css").toExternalForm());
@@ -110,6 +111,10 @@ public class GameOver {
                 SoundManager.get().startEffect("res/songs/buttonSound.mp3");
             }
         });
+    }
+    
+    public void fadeStart() {
+        buttonContainerFadeIn.play();
     }
 
     public void soundStart() {
