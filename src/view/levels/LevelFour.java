@@ -6,6 +6,7 @@ import model.level.Level;
 import utilities.Utilities;
 import view.PlayerGraphic;
 import view.Score;
+import view.animations.CatAnimation;
 import view.animations.MovingUpAnimation;
 
 public class LevelFour extends Level {
@@ -18,10 +19,12 @@ public class LevelFour extends Level {
     public LevelFour() {
         super();
 
-        final MovingUpAnimation smoke1 = new MovingUpAnimation(35, 35, (Utilities.W / 21) * 6.2, Utilities.H / 4, 2500, 0,
-                "file:res/images/smoke.png");
-        final MovingUpAnimation smoke2 = new MovingUpAnimation(35, 35, (Utilities.W / 21) * 15.7, (Utilities.H / 21) * 5.6, 3000, 0,
-                "file:res/images/smoke.png");
+        final MovingUpAnimation smoke1 = new MovingUpAnimation(35, 35, (Utilities.W / 21) * 6.2, Utilities.H / 4, 2500,
+                0, "file:res/images/smoke.png");
+        final MovingUpAnimation smoke2 = new MovingUpAnimation(35, 35, (Utilities.W / 21) * 15.7,
+                (Utilities.H / 21) * 5.6, 3000, 0, "file:res/images/smoke.png");
+        final CatAnimation cat = new CatAnimation(21, 21, (Utilities.W / 21) * 3, (Utilities.H / 21) * 15,
+                "file:res/catAnimationFrame/spriteCat.png");
 
         obstacleOrangeBlueBallsPath = "file:res/obstacles/obstacleOrangeBlueBalls.png";
         obstacleRedYellowBallsPath = "file:res/obstacles/obstacleRedYellowBalls.png";
@@ -58,6 +61,7 @@ public class LevelFour extends Level {
         root.getChildren().add(background);
         smoke1.addMovingUpImageToPane(root);
         smoke2.addMovingUpImageToPane(root);
+        cat.addCatImageToPane(root);
         Score.get().startScore();
         Score.get().addScoreToPane(root);
         root.getChildren().add(getGrid());
