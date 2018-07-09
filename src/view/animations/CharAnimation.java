@@ -3,15 +3,15 @@ package view.animations;
 import javafx.animation.Animation;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.StackPane;
+import javafx.scene.layout.Pane;
 import javafx.util.Duration;
 import utilities.Utilities;
 
 public class CharAnimation {
     private final ImageView charImage;
 
-    public CharAnimation(final int wTile, final int hTile, final double translateX, final double translateY) {
-        charImage = new ImageView(new Image("file:res/charAnimationFrame/char.png"));
+    public CharAnimation(final int wTile, final int hTile, final double translateX, final double translateY, final String string) {
+        charImage = new ImageView(new Image(string));
         setCharImageDimension(wTile, hTile);
         setCharAnimationNoMove(translateX, translateY);
     }
@@ -30,7 +30,7 @@ public class CharAnimation {
         charImage.setTranslateY(translateY);
     }
 
-    public void addCharImageToPane(final StackPane root) {
+    public void addCharImageToPane(final Pane root) {
         root.getChildren().add(charImage);
     }
 }

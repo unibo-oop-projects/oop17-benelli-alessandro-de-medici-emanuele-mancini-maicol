@@ -43,7 +43,7 @@ public class StartMenu {
         final OneDirectionAnimation movingLeaf = new OneDirectionAnimation("file:res/images/leaf.png", 84, 84,
                 -Utilities.W / 2 + (Utilities.W / (42) * 4), Utilities.H / 3, 215, 40000000);
         final CharAnimation noMovingChar = new CharAnimation(42, 21, Utilities.W / 2 - Utilities.W / (42),
-                Utilities.H / 10);
+                Utilities.H / 10, "file:res/charAnimationFrame/char.png");
 
         SoundManager.get().startMusic("res/songs/menuMusic.mp3", 1);
 
@@ -76,13 +76,10 @@ public class StartMenu {
         buttonContainer.setPadding(new Insets(0, 0, Utilities.H / 5, 0));
         buttonContainer.setSpacing(Utilities.H / 50);
 
-        // Set button container fade
-
         buttonContainerFadeIn.setFromValue(0.0);
         buttonContainerFadeIn.setToValue(1.0);
         buttonContainerFadeIn.play();
 
-        // Add elements in stackpane
         root.getChildren().add(backgroundStartMenu);
         noMovingFish.addFishImageToPane(root);
         movingFish.addFishImageToPane(root);
@@ -90,8 +87,6 @@ public class StartMenu {
         movingLeaf.addOneDirectionImageToPane(root);
         root.getChildren().add(buttonContainer);
 
-        // Button events
-        // startBtn event
         startBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(final ActionEvent e) {

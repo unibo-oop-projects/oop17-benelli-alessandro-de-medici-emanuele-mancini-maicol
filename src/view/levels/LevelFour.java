@@ -1,5 +1,8 @@
 package view.levels;
 
+import javafx.scene.media.Media;
+import javafx.scene.media.MediaPlayer;
+import javafx.scene.media.MediaView;
 import model.level.Level;
 import view.PlayerGraphic;
 import view.Score;
@@ -13,7 +16,7 @@ public class LevelFour extends Level {
 
     public LevelFour() {
         super();
-
+        
         obstacleOrangeBlueBallsPath = "file:res/obstacles/obstacleOrangeBlueBalls.png";
         obstacleRedYellowBallsPath = "file:res/obstacles/obstacleRedYellowBalls.png";
         obstacleWhiteBlackBallsPath = "file:res/obstacles/obstacleWhiteBlackBalls.png";
