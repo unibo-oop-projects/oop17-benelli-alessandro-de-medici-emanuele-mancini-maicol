@@ -23,7 +23,6 @@ public class LevelFour extends Level {
 
         setStepSoundPath("res/songs/stepSound.wav");
         setMusicPath("res/songs/levelFourMusic.mp3");
-        playMusic();
 
         setMapBounds(5, 15, 11, 15);
         setCharStartFinish(10, 15, 10, 9);
@@ -53,8 +52,6 @@ public class LevelFour extends Level {
     }
 
     public void resetLevelFour() {
-        playMusic();
-
         PlayerGraphic.get().playerSetup(getCharStartCol(), getCharStartRow());
 
         obstacle.addObstacleToGrid(obstacleOrangeBlueBallsPath, 21, 21, 7, 14);

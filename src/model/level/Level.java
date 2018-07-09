@@ -193,7 +193,7 @@ public class Level {
     }
 
     public void playMusic() {
-        SoundManager.get().startMusic(musicPath, 1);
+        SoundManager.get().startMusic(musicPath, true);
     }
 
     // Input

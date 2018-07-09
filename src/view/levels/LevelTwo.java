@@ -34,7 +34,6 @@ public class LevelTwo extends Level {
 
         setStepSoundPath("res/songs/stepSound.wav");
         setMusicPath("res/songs/levelTwoMusic.mp3");
-        playMusic();
 
         setMapBounds(6, 14, 8, 11);
         setCharStartFinish(10, 13, 10, 6);
@@ -67,8 +66,6 @@ public class LevelTwo extends Level {
     }
 
     public void resetLevelTwo() {
-        playMusic();
-
         PlayerGraphic.get().playerSetup(getCharStartCol(), getCharStartRow());
 
         obstacle.addObstacleToGrid(obstacleFlowersPath, 21, 21, 6, 8);

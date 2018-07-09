@@ -46,7 +46,6 @@ public class LevelThree extends Level {
 
         setStepSoundPath("res/songs/stepSound.wav");
         setMusicPath("res/songs/levelThreeMusic.mp3");
-        playMusic();
 
         setMapBounds(5, 15, 8, 11);
         setCharStartFinish(10, 14, 10, 6);
@@ -95,8 +94,6 @@ public class LevelThree extends Level {
     }
 
     public void resetLevelThree() {
-        playMusic();
-
         PlayerGraphic.get().playerSetup(getCharStartCol(), getCharStartRow());
 
         obstacle.addObstacleToGrid(obstacleBushPath, 21, 21, 7, 11);

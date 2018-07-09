@@ -83,6 +83,7 @@ public class GameOver {
                 SoundManager.get().stopMusic();
                 LevelManager.get().resetLevel();
                 PlayerInput.get().setRepeat(0);
+                StartMenu.get().soundRestart();
                 SceneManager.get().sceneSetter(StartMenu.get().getScene());
             }
         });
@@ -101,6 +102,7 @@ public class GameOver {
                 SoundManager.get().stopMusic();
                 LevelManager.get().resetLevel();
                 PlayerInput.get().setRepeat(0);
+                LevelManager.get().chooseLevel().playMusic();
                 SceneManager.get().sceneSetter(LevelManager.get().chooseLevel().getGameScene());
             }
         });
@@ -118,7 +120,7 @@ public class GameOver {
     }
 
     public void soundStart() {
-        SoundManager.get().startMusic("res/songs/gameOverSound.mp3", 0);
+        SoundManager.get().startMusic("res/songs/gameOverSound.mp3", false);
     }
 
     public Scene getScene() {

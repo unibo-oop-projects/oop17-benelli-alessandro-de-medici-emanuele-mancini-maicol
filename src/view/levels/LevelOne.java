@@ -25,7 +25,6 @@ public class LevelOne extends Level {
 
         setStepSoundPath("res/songs/stepSound.wav");
         setMusicPath("res/songs/levelOneMusic.mp3");
-        playMusic();
 
         setMapBounds(8, 12, 10, 14);
         setCharStartFinish(10, 16, 10, 8);
@@ -56,8 +55,6 @@ public class LevelOne extends Level {
     }
 
     public void resetLevelOne() {
-        playMusic();
-
         PlayerGraphic.get().playerSetup(getCharStartCol(), getCharStartRow());
 
         obstacle.addObstacleToGrid(obstacleBarrelPath, 21, 14.61, 11, 14);

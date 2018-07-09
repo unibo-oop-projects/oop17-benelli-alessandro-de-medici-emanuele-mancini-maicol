@@ -14,15 +14,23 @@ public class LevelManager {
 
     public Level chooseLevel() {
         if (getLevelNumber() == 1) {
+            LevelOne.get().setStepSoundPath("res/songs/stepSound.wav");
+            LevelOne.get().setMusicPath("res/songs/levelOneMusic.mp3");
             return LevelOne.get();
         }
         if (getLevelNumber() == 2) {
+            LevelTwo.get().setStepSoundPath("res/songs/stepSound.wav");
+            LevelTwo.get().setMusicPath("res/songs/levelTwoMusic.mp3");
             return LevelTwo.get();
         }
         if (getLevelNumber() == 3) {
+            LevelThree.get().setStepSoundPath("res/songs/stepSound.wav");
+            LevelThree.get().setMusicPath("res/songs/levelThreeMusic.mp3");
             return LevelThree.get();
         }
         if (getLevelNumber() == 4) {
+            LevelFour.get().setStepSoundPath("res/songs/stepSound.wav");
+            LevelFour.get().setMusicPath("res/songs/levelFourMusic.mp3");
             return LevelFour.get();
         }
         return LevelOne.get();
