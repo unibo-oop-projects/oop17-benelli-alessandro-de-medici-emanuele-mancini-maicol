@@ -1,5 +1,6 @@
 package view.levels;
 
+import controller.SoundManager;
 import model.level.Level;
 import utilities.Utilities;
 import view.PlayerGraphic;
@@ -56,8 +57,6 @@ public class LevelOne extends Level {
     }
 
     public void resetLevelOne() {
-        playMusic();
-
         PlayerGraphic.get().playerSetup(getCharStartCol(), getCharStartRow());
 
         obstacle.addObstacleToGrid(obstacleBarrelPath, 21, 14.61, 11, 14);
@@ -71,6 +70,10 @@ public class LevelOne extends Level {
         Score.get().addScoreToPane(root);
 
         root.getChildren().add(getGrid());
+    }
+    
+    public void restartMusic() {
+        SoundManager.get().startMusic("res/songs/levelOneMusic.mp3", 1);
     }
 
     public static LevelOne get() {
