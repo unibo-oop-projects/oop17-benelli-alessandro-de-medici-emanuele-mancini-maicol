@@ -44,7 +44,7 @@ public class LevelThree extends Level {
         final MovingDownAnimation snowBall19 = new MovingDownAnimation(28, 28, 1900, 0, snowBallPath);
         final MovingDownAnimation snowBall20 = new MovingDownAnimation(28, 28, 1950, 0, snowBallPath);
 
-        setStepSoundPath("res/songs/stepSound.wav");
+        setStepSoundPath("res/songs/stepSnow.mp3");
         setMusicPath("res/songs/levelThreeMusic.mp3");
 
         setMapBounds(5, 15, 8, 11);
