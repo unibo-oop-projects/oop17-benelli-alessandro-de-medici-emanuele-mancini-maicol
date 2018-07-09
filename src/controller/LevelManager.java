@@ -24,7 +24,7 @@ public class LevelManager {
             return LevelTwo.get();
         }
         if (getLevelNumber() == 3) {
-            LevelThree.get().setStepSoundPath("res/songs/stepSnow.mp3");
+            LevelThree.get().setStepSoundPath("res/songs/stepSnow.wav");
             LevelThree.get().setMusicPath("res/songs/levelThreeMusic.mp3");
             return LevelThree.get();
         }
