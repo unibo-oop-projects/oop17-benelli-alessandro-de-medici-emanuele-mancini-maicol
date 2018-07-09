@@ -128,7 +128,7 @@ public class LevelComplete {
     }
 
     public void soundStart() {
-        SoundManager.get().startMusic("res/songs/levelComplete.mp3", 0);
+        SoundManager.get().startMusic("res/songs/levelComplete.mp3", false);
     }
 
     public Scene getScene() {

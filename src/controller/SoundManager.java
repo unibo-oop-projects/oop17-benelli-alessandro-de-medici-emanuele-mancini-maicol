@@ -12,14 +12,13 @@ public class SoundManager {
     private MediaPlayer effectPlayer;
     private boolean isPlaying;
     private double musicVolume = Utilities.MUSIC_VOLUME;
-    private double effectVolume = Utilities.MUSIC_VOLUME + Utilities.EFFECT_VOLUME_DELTA;
 
-    public void startMusic(final String path, final int repeat) {
+    public void startMusic(final String path, final boolean repeat) {
         if (!this.isPlaying) {
             this.isPlaying = true;
             final Media music = new Media(Paths.get(path).toUri().toString());
             this.musicPlayer = new MediaPlayer(music);
-            if (repeat == 1) {
+            if (repeat) {
                 this.musicPlayer.setCycleCount(MediaPlayer.INDEFINITE);
             }
             setMusicVolume();
@@ -49,18 +48,9 @@ public class SoundManager {
         return this.musicVolume;
     }
 
-    public double getEffectVolume() {
-        return this.effectVolume;
-    }
-
     public void updateMusicVolume(final double volume) {
         this.musicVolume = volume;
         setMusicVolume();
-    }
-
-    public void updateEffectVolume(final double volume) {
-        this.effectVolume = volume;
-        setEffectVolume();
     }
 
     private void setMusicVolume() {
@@ -68,7 +58,11 @@ public class SoundManager {
     }
 
     private void setEffectVolume() {
-        this.effectPlayer.setVolume(getEffectVolume());
+        if (getMusicVolume() == 0) {
+            this.effectPlayer.setVolume(0);
+        } else {
+            this.effectPlayer.setVolume(getMusicVolume() + Utilities.EFFECT_VOLUME_DELTA);
+        }
     }
 
     public static SoundManager get() {
