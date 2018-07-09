@@ -23,9 +23,6 @@ public class LevelOne extends Level {
                 21, 21, Utilities.W / 1.3, Utilities.H / 2, 0, 80000000);
         obstacleBarrelPath = "file:res/obstacles/obstacleBarrel.png";
 
-        setStepSoundPath("res/songs/stepSound.wav");
-        setMusicPath("res/songs/levelOneMusic.mp3");
-
         setMapBounds(8, 12, 10, 14);
         setCharStartFinish(10, 16, 10, 8);
 

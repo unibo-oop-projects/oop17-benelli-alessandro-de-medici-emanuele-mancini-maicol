@@ -1,8 +1,10 @@
 package controller;
 
+import java.io.IOException;
 import java.nio.file.Paths;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
+import utilities.UserPreferences;
 import utilities.Utilities;
 
 public class SoundManager {
@@ -62,6 +64,28 @@ public class SoundManager {
             this.effectPlayer.setVolume(0);
         } else {
             this.effectPlayer.setVolume(getMusicVolume() + Utilities.EFFECT_VOLUME_DELTA);
+        }
+    }
+
+    public void loadVolume() {
+        String ret = null;
+
+        try {
+            ret = UserPreferences.get().loadProperty("sound_volume");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        if (ret != null) {
+            this.musicVolume = Double.parseDouble(ret);
+        }
+    }
+
+    public void saveVolume() {
+        try {
+            UserPreferences.get().saveProperty("sound_volume", this.musicVolume);
+        } catch (IOException e) {
+            e.printStackTrace();
         }
     }
 

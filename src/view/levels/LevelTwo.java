@@ -32,9 +32,6 @@ public class LevelTwo extends Level {
         obstacleBushPath = "file:res/obstacles/obstacleBush.png";
         obstacleBranchPath = "file:res/obstacles/obstacleBranch.png";
 
-        setStepSoundPath("res/songs/stepSound.wav");
-        setMusicPath("res/songs/levelTwoMusic.mp3");
-
         setMapBounds(6, 14, 8, 11);
         setCharStartFinish(10, 13, 10, 6);
 
