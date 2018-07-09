@@ -1,6 +1,5 @@
 package view.levels;
 
-import controller.SoundManager;
 import model.level.Level;
 import view.PlayerGraphic;
 import view.Score;
@@ -21,7 +20,6 @@ public class LevelFour extends Level {
 
         setStepSoundPath("res/songs/stepSound.wav");
         setMusicPath("res/songs/levelFourMusic.mp3");
-        playMusic();
 
         setMapBounds(5, 15, 11, 15);
         setCharStartFinish(10, 15, 10, 9);
@@ -66,10 +64,6 @@ public class LevelFour extends Level {
         Score.get().addScoreToPane(root);
 
         root.getChildren().add(getGrid());
-    }
-    
-    public void restartMusic() {
-        SoundManager.get().startMusic("res/songs/levelFourMusic.mp3", 1);
     }
 
     public static LevelFour get() {
