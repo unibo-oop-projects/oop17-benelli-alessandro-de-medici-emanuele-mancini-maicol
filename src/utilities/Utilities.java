@@ -22,5 +22,5 @@ public class Utilities {
     
     public static final int FIRST_LEVEL = 1;
     
-    public static final int TOTAL_LEVELS = 4;
+    public static final int TOTAL_LEVELS = 5;
 }

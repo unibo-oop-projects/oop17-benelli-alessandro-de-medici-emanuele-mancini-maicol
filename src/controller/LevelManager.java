@@ -2,6 +2,7 @@ package controller;
 
 import model.level.Level;
 import utilities.Utilities;
+import view.levels.LevelFive;
 import view.levels.LevelFour;
 import view.levels.LevelOne;
 import view.levels.LevelThree;
@@ -10,7 +11,7 @@ import view.levels.LevelTwo;
 public class LevelManager {
 
     private static final LevelManager SINGLETON = new LevelManager();
-    private int levelNumber = Utilities.FIRST_LEVEL;
+    private int levelNumber = 5;
 
     public Level chooseLevel() {
         if (getLevelNumber() == 1) {
@@ -33,6 +34,11 @@ public class LevelManager {
             LevelFour.get().setMusicPath("res/songs/levelFourMusic.mp3");
             return LevelFour.get();
         }
+        if (getLevelNumber() == 5) {
+            LevelFive.get().setStepSoundPath("res/songs/stepSound.wav");
+            LevelFive.get().setMusicPath("res/songs/levelOneMusic.mp3");
+            return LevelFive.get();
+        }
         return LevelOne.get();
     }
 
@@ -52,6 +58,10 @@ public class LevelManager {
         if (getLevelNumber() == 4) {
             LevelFour.get().resetGrid();
             LevelFour.get().resetLevelFour();
+        }
+        if (getLevelNumber() == 5) {
+            LevelFive.get().resetGrid();
+            LevelFive.get().resetLevelFive();
         }
         return LevelOne.get();
     }
