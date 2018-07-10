@@ -68,8 +68,7 @@ public class SettingsMenu {
         volumeSlider.valueProperty().addListener(new ChangeListener<Number>() {
             public void changed(final ObservableValue<? extends Number> ov, final Number old_val,
                     final Number new_val) {
-                SoundManager.get().updateMusicVolume((double) new_val);
-                SoundManager.get().saveVolume();
+                SoundManager.get().updateMusicVolume(new_val.doubleValue());
             }
         });
 

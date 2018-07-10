@@ -34,12 +34,12 @@ public class UserPreferences {
         return properties.getProperty(key);
     }
 
-    public void saveProperty(final String key, final double value) throws IOException {
+    public void saveProperty(final String key, final String value) throws IOException {
         checkFile();
 
         final Properties properties = new Properties();
 
-        properties.setProperty(key, String.valueOf(value));
+        properties.setProperty(key, value);
 
         try {
             final FileOutputStream fileOutputStream = new FileOutputStream(FILE);
@@ -52,9 +52,9 @@ public class UserPreferences {
 
     private void checkFile() throws IOException {
         if (!FILE.exists()) {
-            final File dir = new File(HOME + SEPARATOR + APP_DIRECTORY);
-            if (!dir.exists()) {
-                final boolean ret = dir.mkdir();
+            final File parent = new File(HOME + SEPARATOR + APP_DIRECTORY);
+            if (!parent.exists()) {
+                final boolean ret = parent.mkdir();
                 if (ret) {
                     createFile();
                 }
@@ -68,7 +68,7 @@ public class UserPreferences {
         try {
             FILE.createNewFile();
         } catch (IOException e) {
-            throw new IOException("An error occurred during the creation of the user's folder");
+            throw new IOException("An error occurred during the creation of the user settings' file");
         }
     }
 
