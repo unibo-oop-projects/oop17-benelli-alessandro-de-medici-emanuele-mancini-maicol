@@ -52,8 +52,8 @@ public class FireworksAnimation {
     private void setFireworksAnimation(final double startX, final double startY, final int duration) {
         fireworksX = startX;
         fireworksY = startY;
-        
-        fireworks = new SpriteAnimation(fireworksImage, Duration.millis(1), 0, 8, 8, 0, 0, 26, 28);
+
+        fireworks = new SpriteAnimation(fireworksImage, Duration.millis(1), 1, 50, 5, 0, 0, 192, 192);
         fireworks.play();
         fireworks = new SpriteAnimation(fireworksImage, Duration.millis(duration), 1, 50, 5, 0, 0, 192, 192);
         fireworks.play();

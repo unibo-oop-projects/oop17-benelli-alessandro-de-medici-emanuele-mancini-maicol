@@ -74,7 +74,7 @@ public class MovingUpAnimation {
         movingUpX = startX;
         movingUpY = startY;
         movingUpImage.setRotate(rotateAngle);
-        
+
         final FadeTransition movingUpFadeIn = new FadeTransition(Duration.millis(1000), movingUpImage);
         movingUpFadeIn.setFromValue(0.0);
         movingUpFadeIn.setToValue(1.0);
