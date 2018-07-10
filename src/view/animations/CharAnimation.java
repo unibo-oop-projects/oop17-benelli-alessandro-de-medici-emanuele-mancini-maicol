@@ -10,7 +10,8 @@ import utilities.Utilities;
 public class CharAnimation {
     private final ImageView charImage;
 
-    public CharAnimation(final int wTile, final int hTile, final double translateX, final double translateY, final String string) {
+    public CharAnimation(final int wTile, final int hTile, final double translateX, final double translateY,
+            final String string) {
         charImage = new ImageView(new Image(string));
         setCharImageDimension(wTile, hTile);
         setCharAnimationNoMove(translateX, translateY);

@@ -107,7 +107,7 @@ public class GameOver {
             }
         });
     }
-    
+
     public void fadeStart() {
         buttonContainerFadeIn.play();
     }

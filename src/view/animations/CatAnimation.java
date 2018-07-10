@@ -10,7 +10,8 @@ import utilities.Utilities;
 public class CatAnimation {
     private final ImageView catImage;
 
-    public CatAnimation(final int wTile, final int hTile, final double translateX, final double translateY, final String string) {
+    public CatAnimation(final int wTile, final int hTile, final double translateX, final double translateY,
+            final String string) {
         catImage = new ImageView(new Image(string));
         setCatImageDimension(wTile, hTile);
         setCatAnimationNoMove(translateX, translateY);
