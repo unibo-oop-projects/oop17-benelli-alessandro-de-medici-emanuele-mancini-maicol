@@ -4,7 +4,6 @@ import controller.LevelManager;
 import controller.SceneManager;
 import controller.SoundManager;
 import controller.player.PlayerInput;
-import controller.player.PlayerPath;
 import javafx.animation.FadeTransition;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
@@ -18,7 +17,6 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.util.Duration;
-import model.obstacle.Obstacle;
 import utilities.Utilities;
 import view.Score;
 import view.animations.FireworksAnimation;
@@ -83,9 +81,6 @@ public class LevelComplete {
         menuBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(final ActionEvent e) {
-                PlayerPath.get().clearPath();
-                Obstacle.get().clearObstaclePositions();
-                Score.get().stopTimer();
                 Score.get().resetTimer();
                 LevelManager.get().resetLevelNumber();
                 SoundManager.get().stopMusic();
