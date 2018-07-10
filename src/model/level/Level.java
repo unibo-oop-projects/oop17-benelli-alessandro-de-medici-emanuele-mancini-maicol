@@ -21,7 +21,7 @@ public class Level {
 
     protected AnchorPane root;
     protected Scene gameScene;
-    public static GridPane grid;
+    private final GridPane grid;
     protected ImageView background;
     private String tilePath;
     protected String stepSoundPath;
@@ -81,7 +81,7 @@ public class Level {
     }
 
     // Grid
-    public static GridPane getGrid() {
+    public GridPane getGrid() {
         return grid;
     }
 

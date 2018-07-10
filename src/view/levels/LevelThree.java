@@ -50,14 +50,14 @@ public class LevelThree extends Level {
         setBackground("file:res/levelThree/levelThree.png");
         setTilePath("file:res/images/touchTile3.png");
 
-        PlayerGraphic.get().playerSetup(getCharStartCol(), getCharStartRow());
+        PlayerGraphic.get().playerSetup(getCharStartCol(), getCharStartRow(), getGrid());
 
-        obstacle.addObstacleToGrid(obstacleBushPath, 21, 21, 7, 11);
-        obstacle.addObstacleToGrid(obstacleBranchPath, 21, 21, 13, 11);
-        obstacle.addObstacleToGrid(obstacleBranchPath, 21, 21, 10, 9);
-        obstacle.addObstacleToGrid(obstacleBushPath, 21, 21, 13, 9);
-        obstacle.addObstacleToGrid(obstacleBranchPath, 21, 21, 14, 9);
-        obstacle.addObstacleToGrid(obstacleBinPath, 21, 11.5, 9, 8);
+        obstacle.addObstacleToGrid(obstacleBushPath, 21, 21, 7, 11, getGrid());
+        obstacle.addObstacleToGrid(obstacleBranchPath, 21, 21, 13, 11, getGrid());
+        obstacle.addObstacleToGrid(obstacleBranchPath, 21, 21, 10, 9, getGrid());
+        obstacle.addObstacleToGrid(obstacleBushPath, 21, 21, 13, 9, getGrid());
+        obstacle.addObstacleToGrid(obstacleBranchPath, 21, 21, 14, 9, getGrid());
+        obstacle.addObstacleToGrid(obstacleBinPath, 21, 11.5, 9, 8, getGrid());
 
         setPlayableMap();
 
@@ -91,14 +91,14 @@ public class LevelThree extends Level {
     }
 
     public void resetLevelThree() {
-        PlayerGraphic.get().playerSetup(getCharStartCol(), getCharStartRow());
+        PlayerGraphic.get().playerSetup(getCharStartCol(), getCharStartRow(), getGrid());
 
-        obstacle.addObstacleToGrid(obstacleBushPath, 21, 21, 7, 11);
-        obstacle.addObstacleToGrid(obstacleBranchPath, 21, 21, 13, 11);
-        obstacle.addObstacleToGrid(obstacleBranchPath, 21, 21, 10, 9);
-        obstacle.addObstacleToGrid(obstacleBushPath, 21, 21, 13, 9);
-        obstacle.addObstacleToGrid(obstacleBranchPath, 21, 21, 14, 9);
-        obstacle.addObstacleToGrid(obstacleBinPath, 21, 11.5, 9, 8);
+        obstacle.addObstacleToGrid(obstacleBushPath, 21, 21, 7, 11, getGrid());
+        obstacle.addObstacleToGrid(obstacleBranchPath, 21, 21, 13, 11, getGrid());
+        obstacle.addObstacleToGrid(obstacleBranchPath, 21, 21, 10, 9, getGrid());
+        obstacle.addObstacleToGrid(obstacleBushPath, 21, 21, 13, 9, getGrid());
+        obstacle.addObstacleToGrid(obstacleBranchPath, 21, 21, 14, 9, getGrid());
+        obstacle.addObstacleToGrid(obstacleBinPath, 21, 11.5, 9, 8, getGrid());
 
         Score.get().startScore();
         Score.get().addScoreToPane(root);
