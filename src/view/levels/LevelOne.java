@@ -44,9 +44,8 @@ public class LevelOne extends Level {
         movingShip.addOneDirectionImageToPane(root);
         movingFish.addFishImageToPane(root);
         movingWaterFlowers.addOneDirectionImageToPane(root);
-        Score.get().startScore();
-        Score.get().addScoreToPane(root);
         root.getChildren().add(getGrid());
+        Score.get().addScoreToPane(root);
 
         inputEvent();
     }
@@ -61,7 +60,6 @@ public class LevelOne extends Level {
         obstacle.addObstacleToGrid(obstacleBarrelPath, 21, 14.61, 8, 10, getGrid());
         obstacle.addObstacleToGrid(obstacleBarrelPath, 21, 14.61, 9, 10, getGrid());
 
-        Score.get().startScore();
         Score.get().addScoreToPane(root);
 
         root.getChildren().add(getGrid());

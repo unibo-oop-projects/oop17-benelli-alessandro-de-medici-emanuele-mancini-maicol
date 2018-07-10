@@ -66,9 +66,8 @@ public class LevelFive extends Level {
         setPlayableMap();
 
         root.getChildren().add(background);
-        Score.get().startScore();
-        Score.get().addScoreToPane(root);
         root.getChildren().add(getGrid());
+        Score.get().addScoreToPane(root);
 
         inputEvent();
     }
@@ -101,7 +100,6 @@ public class LevelFive extends Level {
         obstacle.addObstacleToGrid(obstacleWhiteTeddyPath, 21, 21, 16, 11, getGrid());
         obstacle.addObstacleToGrid(obstacleBrownTeddyPath, 21, 21, 13, 9, getGrid());
         
-        Score.get().startScore();
         Score.get().addScoreToPane(root);
 
         root.getChildren().add(getGrid());

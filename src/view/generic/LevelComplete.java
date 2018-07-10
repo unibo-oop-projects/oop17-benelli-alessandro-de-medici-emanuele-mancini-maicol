@@ -106,6 +106,7 @@ public class LevelComplete {
                 LevelManager.get().resetLevel();
                 PlayerInput.get().setRepeat(0);
                 LevelManager.get().chooseLevel().playMusic();
+                Score.get().startScore();
                 SceneManager.get().sceneSetter(LevelManager.get().chooseLevel().getGameScene());
             }
         });

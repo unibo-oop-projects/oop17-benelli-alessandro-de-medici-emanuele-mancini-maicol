@@ -63,8 +63,6 @@ public class LevelThree extends Level {
 
         root.getChildren().add(background);
         noMovingFish.addFishImageToPane(root);
-        Score.get().startScore();
-        Score.get().addScoreToPane(root);
         root.getChildren().add(getGrid());
         snowBall1.addMovingDownImageToPane(root);
         snowBall2.addMovingDownImageToPane(root);
@@ -86,6 +84,7 @@ public class LevelThree extends Level {
         snowBall18.addMovingDownImageToPane(root);
         snowBall19.addMovingDownImageToPane(root);
         snowBall20.addMovingDownImageToPane(root);
+        Score.get().addScoreToPane(root);
 
         inputEvent();
     }
@@ -100,7 +99,6 @@ public class LevelThree extends Level {
         obstacle.addObstacleToGrid(obstacleBranchPath, 21, 21, 14, 9, getGrid());
         obstacle.addObstacleToGrid(obstacleBinPath, 21, 11.5, 9, 8, getGrid());
 
-        Score.get().startScore();
         Score.get().addScoreToPane(root);
 
         root.getChildren().add(getGrid());

@@ -55,9 +55,8 @@ public class LevelTwo extends Level {
         movingLeafOrange1.addMovingDownImageToPane(root);
         movingLeafOrange2.addMovingDownImageToPane(root);
         movingLeafOrange3.addMovingDownImageToPane(root);
-        Score.get().startScore();
-        Score.get().addScoreToPane(root);
         root.getChildren().add(getGrid());
+        Score.get().addScoreToPane(root);
 
         inputEvent();
     }
@@ -72,7 +71,6 @@ public class LevelTwo extends Level {
         obstacle.addObstacleToGrid(obstacleBushPath, 21, 21, 12, 9, getGrid());
         obstacle.addObstacleToGrid(obstacleBranchPath, 21, 21, 12, 10, getGrid());
 
-        Score.get().startScore();
         Score.get().addScoreToPane(root);
 
         root.getChildren().add(getGrid());

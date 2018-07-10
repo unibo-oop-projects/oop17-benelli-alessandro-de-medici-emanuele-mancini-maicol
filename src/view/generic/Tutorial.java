@@ -17,6 +17,7 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.util.Duration;
 import utilities.Utilities;
+import view.Score;
 
 public class Tutorial {
 
@@ -66,6 +67,7 @@ public class Tutorial {
             @Override
             public void handle(final ActionEvent e) {
                 LevelManager.get().chooseLevel().playMusic();
+                Score.get().startScore();
                 SceneManager.get().sceneSetter(LevelManager.get().chooseLevel().getGameScene());
             }
         });

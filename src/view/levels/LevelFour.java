@@ -62,9 +62,8 @@ public class LevelFour extends Level {
         smoke1.addMovingUpImageToPane(root);
         smoke2.addMovingUpImageToPane(root);
         cat.addCatImageToPane(root);
-        Score.get().startScore();
-        Score.get().addScoreToPane(root);
         root.getChildren().add(getGrid());
+        Score.get().addScoreToPane(root);
 
         inputEvent();
     }
@@ -81,7 +80,6 @@ public class LevelFour extends Level {
         obstacle.addObstacleToGrid(obstacleWhiteBlackBallsPath, 21, 21, 11, 11, getGrid());
         obstacle.addObstacleToGrid(obstacleOrangeBlueBallsPath, 21, 21, 15, 11, getGrid());
 
-        Score.get().startScore();
         Score.get().addScoreToPane(root);
 
         root.getChildren().add(getGrid());
