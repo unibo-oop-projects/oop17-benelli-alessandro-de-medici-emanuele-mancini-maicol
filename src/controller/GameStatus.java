@@ -10,12 +10,12 @@ import view.generic.LevelComplete;
 public class GameStatus {
 
     private static final GameStatus SINGLETON = new GameStatus();
-
+    
     public void gameOver() {
         PlayerPath.get().clearPath();
         Obstacle.get().clearObstaclePositions();
         Score.get().stopTimer();
-        Score.get().resetTimer(); // Prima di resettare, passare il valore a GameOver
+        Score.get().resetTimer();
         LevelManager.get().resetLevelNumber();
         SoundManager.get().stopMusic();
         SoundManager.get().stopEffect();
@@ -24,18 +24,10 @@ public class GameStatus {
         SceneManager.get().sceneSetter(GameOver.get().getScene());
     }
 
-    public void success() {
-        if (LevelManager.get().getLevelNumber() == Utilities.TOTAL_LEVELS) {
-            gameComplete();
-        } else {
-            levelComplete();
-        }
-    }
-
     private void levelComplete() {
         PlayerPath.get().clearPath();
         Obstacle.get().clearObstaclePositions();
-        LevelManager.get().chooseLevel().resetGrid();
+	LevelManager.get().chooseLevel().resetGrid();
         Score.get().stopTimer();
         LevelManager.get().nextLevel();
         SoundManager.get().stopMusic();
@@ -53,6 +45,14 @@ public class GameStatus {
         Score.get().stopTimer();
         LevelManager.get().resetLevelNumber();
         SoundManager.get().stopMusic();
+    }
+    
+    public void success() {
+        if (LevelManager.get().getLevelNumber() == Utilities.TOTAL_LEVELS) {
+            gameComplete();
+        } else {
+            levelComplete();
+        }
     }
 
     public static GameStatus get() {
