@@ -63,32 +63,32 @@ public class LevelFive extends Level {
         imageTV3.setTranslateX((Utilities.W / 21) * 1.95);
         imageTV3.setTranslateY((Utilities.H / 21) * 2.5);
 
-        PlayerGraphic.get().playerSetup(getCharStartCol(), getCharStartRow());
+        PlayerGraphic.get().playerSetup(getCharStartCol(), getCharStartRow(), getGrid());
 
-        obstacle.addObstacleToGrid(obstacleDoubleBookLeftPath, 21, 21, 4, 14);
-        obstacle.addObstacleToGrid(obstacleWhiteTeddyPath, 21, 21, 5, 14);
+        obstacle.addObstacleToGrid(obstacleDoubleBookLeftPath, 21, 21, 4, 14, getGrid());
+        obstacle.addObstacleToGrid(obstacleDoubleBookRightPath, 21, 21, 5, 14, getGrid());
 
-        obstacle.addObstacleToGrid(obstacleBallPath, 21, 21, 9, 14);
-        obstacle.addObstacleToGrid(obstacleBrownTeddyPath, 21, 21, 11, 14);
+        obstacle.addObstacleToGrid(obstacleWhiteTeddyPath, 21, 21, 9, 14, getGrid());
+        obstacle.addObstacleToGrid(obstacleBrownTeddyPath, 21, 21, 11, 14, getGrid());
 
-        obstacle.addObstacleToGrid(obstacleDoubleBookLeftPath, 21, 21, 16, 14);
-        obstacle.addObstacleToGrid(obstacleBrownTeddyPath, 21, 21, 8, 12);
+        obstacle.addObstacleToGrid(obstacleBallPath, 21, 21, 16, 14, getGrid());
+        obstacle.addObstacleToGrid(obstacleBallPath, 21, 21, 8, 12, getGrid());
 
-        obstacle.addObstacleToGrid(obstacleWhiteTeddyPath, 21, 21, 10, 12);
-        obstacle.addObstacleToGrid(obstacleBrownTeddyPath, 21, 21, 10, 11);
+        obstacle.addObstacleToGrid(obstacleDoubleBookLeftPath, 21, 21, 10, 12, getGrid());
+        obstacle.addObstacleToGrid(obstacleDoubleBookRightPath, 21, 21, 10, 11, getGrid());
 
-        obstacle.addObstacleToGrid(obstacleDoubleBookLeftPath, 21, 21, 13, 12);
-        obstacle.addObstacleToGrid(obstacleBallPath, 21, 21, 14, 12);
-        obstacle.addObstacleToGrid(obstacleWhiteTeddyPath, 21, 21, 13, 11);
-        obstacle.addObstacleToGrid(obstacleBrownTeddyPath, 21, 21, 14, 11);
+        obstacle.addObstacleToGrid(obstacleQuadBookBottomLeftPath, 21, 21, 13, 12, getGrid());
+        obstacle.addObstacleToGrid(obstacleQuadBookBottomRightPath, 21, 21, 14, 12, getGrid());
+        obstacle.addObstacleToGrid(obstacleQuadBookUpLeftPath, 21, 21, 13, 11, getGrid());
+        obstacle.addObstacleToGrid(obstacleQuadBookUpRightPath, 21, 21, 14, 11, getGrid());
 
-        obstacle.addObstacleToGrid(obstacleBallPath, 21, 21, 5, 11);
-        obstacle.addObstacleToGrid(obstacleDoubleBookLeftPath, 21, 21, 6, 11);
-        obstacle.addObstacleToGrid(obstacleBrownTeddyPath, 21, 21, 5, 10);
-        obstacle.addObstacleToGrid(obstacleWhiteTeddyPath, 21, 21, 6, 10);
+        obstacle.addObstacleToGrid(obstacleQuadBookBottomLeftPath, 21, 21, 5, 11, getGrid());
+        obstacle.addObstacleToGrid(obstacleQuadBookBottomRightPath, 21, 21, 6, 11, getGrid());
+        obstacle.addObstacleToGrid(obstacleQuadBookUpLeftPath, 21, 21, 5, 10, getGrid());
+        obstacle.addObstacleToGrid(obstacleQuadBookUpRightPath, 21, 21, 6, 10, getGrid());
 
-        obstacle.addObstacleToGrid(obstacleBallPath, 21, 21, 16, 11);
-        obstacle.addObstacleToGrid(obstacleBrownTeddyPath, 21, 21, 13, 9);
+        obstacle.addObstacleToGrid(obstacleWhiteTeddyPath, 21, 21, 16, 11, getGrid());
+        obstacle.addObstacleToGrid(obstacleBrownTeddyPath, 21, 21, 13, 9, getGrid());
 
         setPlayableMap();
 
@@ -96,42 +96,39 @@ public class LevelFive extends Level {
         root.getChildren().add(imageTV2);
         root.getChildren().add(imageTV3);
         root.getChildren().add(background);
-        Score.get().startScore();
-        Score.get().addScoreToPane(root);
         root.getChildren().add(getGrid());
+        Score.get().addScoreToPane(root);
 
         inputEvent();
     }
 
     public void resetLevelFive() {
-        PlayerGraphic.get().playerSetup(getCharStartCol(), getCharStartRow());
+        PlayerGraphic.get().playerSetup(getCharStartCol(), getCharStartRow(), getGrid());
 
-        obstacle.addObstacleToGrid(obstacleDoubleBookLeftPath, 21, 21, 4, 14);
-        obstacle.addObstacleToGrid(obstacleWhiteTeddyPath, 21, 21, 5, 14);
+        obstacle.addObstacleToGrid(obstacleDoubleBookLeftPath, 21, 21, 4, 14, getGrid());
+        obstacle.addObstacleToGrid(obstacleDoubleBookRightPath, 21, 21, 5, 14, getGrid());
 
-        obstacle.addObstacleToGrid(obstacleBallPath, 21, 21, 9, 14);
-        obstacle.addObstacleToGrid(obstacleBrownTeddyPath, 21, 21, 11, 14);
+        obstacle.addObstacleToGrid(obstacleWhiteTeddyPath, 21, 21, 9, 14, getGrid());
+        obstacle.addObstacleToGrid(obstacleBrownTeddyPath, 21, 21, 11, 14, getGrid());
 
-        obstacle.addObstacleToGrid(obstacleDoubleBookLeftPath, 21, 21, 16, 14);
-        obstacle.addObstacleToGrid(obstacleBrownTeddyPath, 21, 21, 8, 12);
+        obstacle.addObstacleToGrid(obstacleBallPath, 21, 21, 16, 14, getGrid());
+        obstacle.addObstacleToGrid(obstacleBallPath, 21, 21, 8, 12, getGrid());
 
-        obstacle.addObstacleToGrid(obstacleWhiteTeddyPath, 21, 21, 10, 12);
-        obstacle.addObstacleToGrid(obstacleBrownTeddyPath, 21, 21, 10, 11);
+        obstacle.addObstacleToGrid(obstacleDoubleBookLeftPath, 21, 21, 10, 12, getGrid());
+        obstacle.addObstacleToGrid(obstacleDoubleBookRightPath, 21, 21, 10, 11, getGrid());
 
-        obstacle.addObstacleToGrid(obstacleDoubleBookLeftPath, 21, 21, 13, 12);
-        obstacle.addObstacleToGrid(obstacleBallPath, 21, 21, 14, 12);
-        obstacle.addObstacleToGrid(obstacleWhiteTeddyPath, 21, 21, 13, 11);
-        obstacle.addObstacleToGrid(obstacleBrownTeddyPath, 21, 21, 14, 11);
+        obstacle.addObstacleToGrid(obstacleQuadBookBottomLeftPath, 21, 21, 13, 12, getGrid());
+        obstacle.addObstacleToGrid(obstacleQuadBookBottomRightPath, 21, 21, 14, 12, getGrid());
+        obstacle.addObstacleToGrid(obstacleQuadBookUpLeftPath, 21, 21, 13, 11, getGrid());
+        obstacle.addObstacleToGrid(obstacleQuadBookUpRightPath, 21, 21, 14, 11, getGrid());
 
-        obstacle.addObstacleToGrid(obstacleBallPath, 21, 21, 5, 11);
-        obstacle.addObstacleToGrid(obstacleDoubleBookLeftPath, 21, 21, 6, 11);
-        obstacle.addObstacleToGrid(obstacleBrownTeddyPath, 21, 21, 5, 10);
-        obstacle.addObstacleToGrid(obstacleWhiteTeddyPath, 21, 21, 6, 10);
+        obstacle.addObstacleToGrid(obstacleQuadBookBottomLeftPath, 21, 21, 5, 11, getGrid());
+        obstacle.addObstacleToGrid(obstacleQuadBookBottomRightPath, 21, 21, 6, 11, getGrid());
+        obstacle.addObstacleToGrid(obstacleQuadBookUpLeftPath, 21, 21, 5, 10, getGrid());
+        obstacle.addObstacleToGrid(obstacleQuadBookUpRightPath, 21, 21, 6, 10, getGrid());
 
-        obstacle.addObstacleToGrid(obstacleBallPath, 21, 21, 16, 11);
-        obstacle.addObstacleToGrid(obstacleBrownTeddyPath, 21, 21, 13, 9);
-        
-        Score.get().startScore();
+        obstacle.addObstacleToGrid(obstacleWhiteTeddyPath, 21, 21, 16, 11, getGrid());
+        obstacle.addObstacleToGrid(obstacleBrownTeddyPath, 21, 21, 13, 9, getGrid());
         Score.get().addScoreToPane(root);
 
         root.getChildren().add(getGrid());

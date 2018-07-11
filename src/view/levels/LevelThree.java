@@ -50,21 +50,19 @@ public class LevelThree extends Level {
         setBackground("file:res/levelThree/levelThree.png");
         setTilePath("file:res/images/touchTile3.png");
 
-        PlayerGraphic.get().playerSetup(getCharStartCol(), getCharStartRow());
+        PlayerGraphic.get().playerSetup(getCharStartCol(), getCharStartRow(), getGrid());
 
-        obstacle.addObstacleToGrid(obstacleBushPath, 21, 21, 7, 11);
-        obstacle.addObstacleToGrid(obstacleBranchPath, 21, 21, 13, 11);
-        obstacle.addObstacleToGrid(obstacleBranchPath, 21, 21, 10, 9);
-        obstacle.addObstacleToGrid(obstacleBushPath, 21, 21, 13, 9);
-        obstacle.addObstacleToGrid(obstacleBranchPath, 21, 21, 14, 9);
-        obstacle.addObstacleToGrid(obstacleBinPath, 21, 11.5, 9, 8);
+        obstacle.addObstacleToGrid(obstacleBushPath, 21, 21, 7, 11, getGrid());
+        obstacle.addObstacleToGrid(obstacleBranchPath, 21, 21, 13, 11, getGrid());
+        obstacle.addObstacleToGrid(obstacleBranchPath, 21, 21, 10, 9, getGrid());
+        obstacle.addObstacleToGrid(obstacleBushPath, 21, 21, 13, 9, getGrid());
+        obstacle.addObstacleToGrid(obstacleBranchPath, 21, 21, 14, 9, getGrid());
+        obstacle.addObstacleToGrid(obstacleBinPath, 21, 11.5, 9, 8, getGrid());
 
         setPlayableMap();
 
         root.getChildren().add(background);
         noMovingFish.addFishImageToPane(root);
-        Score.get().startScore();
-        Score.get().addScoreToPane(root);
         root.getChildren().add(getGrid());
         snowBall1.addMovingDownImageToPane(root);
         snowBall2.addMovingDownImageToPane(root);
@@ -86,21 +84,21 @@ public class LevelThree extends Level {
         snowBall18.addMovingDownImageToPane(root);
         snowBall19.addMovingDownImageToPane(root);
         snowBall20.addMovingDownImageToPane(root);
+        Score.get().addScoreToPane(root);
 
         inputEvent();
     }
 
     public void resetLevelThree() {
-        PlayerGraphic.get().playerSetup(getCharStartCol(), getCharStartRow());
+        PlayerGraphic.get().playerSetup(getCharStartCol(), getCharStartRow(), getGrid());
 
-        obstacle.addObstacleToGrid(obstacleBushPath, 21, 21, 7, 11);
-        obstacle.addObstacleToGrid(obstacleBranchPath, 21, 21, 13, 11);
-        obstacle.addObstacleToGrid(obstacleBranchPath, 21, 21, 10, 9);
-        obstacle.addObstacleToGrid(obstacleBushPath, 21, 21, 13, 9);
-        obstacle.addObstacleToGrid(obstacleBranchPath, 21, 21, 14, 9);
-        obstacle.addObstacleToGrid(obstacleBinPath, 21, 11.5, 9, 8);
+        obstacle.addObstacleToGrid(obstacleBushPath, 21, 21, 7, 11, getGrid());
+        obstacle.addObstacleToGrid(obstacleBranchPath, 21, 21, 13, 11, getGrid());
+        obstacle.addObstacleToGrid(obstacleBranchPath, 21, 21, 10, 9, getGrid());
+        obstacle.addObstacleToGrid(obstacleBushPath, 21, 21, 13, 9, getGrid());
+        obstacle.addObstacleToGrid(obstacleBranchPath, 21, 21, 14, 9, getGrid());
+        obstacle.addObstacleToGrid(obstacleBinPath, 21, 11.5, 9, 8, getGrid());
 
-        Score.get().startScore();
         Score.get().addScoreToPane(root);
 
         root.getChildren().add(getGrid());

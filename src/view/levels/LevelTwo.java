@@ -38,14 +38,14 @@ public class LevelTwo extends Level {
         setBackground("file:res/levelTwo/levelTwo.png");
         setTilePath("file:res/images/touchTile2.png");
 
-        PlayerGraphic.get().playerSetup(getCharStartCol(), getCharStartRow());
+        PlayerGraphic.get().playerSetup(getCharStartCol(), getCharStartRow(), getGrid());
 
-        obstacle.addObstacleToGrid(obstacleFlowersPath, 21, 21, 6, 8);
-        obstacle.addObstacleToGrid(obstacleFlowersPath, 21, 21, 7, 10);
-        obstacle.addObstacleToGrid(obstacleBushPath, 21, 21, 9, 10);
-        obstacle.addObstacleToGrid(obstacleBranchPath, 21, 21, 9, 11);
-        obstacle.addObstacleToGrid(obstacleBushPath, 21, 21, 12, 9);
-        obstacle.addObstacleToGrid(obstacleBranchPath, 21, 21, 12, 10);
+        obstacle.addObstacleToGrid(obstacleFlowersPath, 21, 21, 6, 8, getGrid());
+        obstacle.addObstacleToGrid(obstacleFlowersPath, 21, 21, 7, 10, getGrid());
+        obstacle.addObstacleToGrid(obstacleBushPath, 21, 21, 9, 10, getGrid());
+        obstacle.addObstacleToGrid(obstacleBranchPath, 21, 21, 9, 11, getGrid());
+        obstacle.addObstacleToGrid(obstacleBushPath, 21, 21, 12, 9, getGrid());
+        obstacle.addObstacleToGrid(obstacleBranchPath, 21, 21, 12, 10, getGrid());
 
         setPlayableMap();
 
@@ -55,24 +55,22 @@ public class LevelTwo extends Level {
         movingLeafOrange1.addMovingDownImageToPane(root);
         movingLeafOrange2.addMovingDownImageToPane(root);
         movingLeafOrange3.addMovingDownImageToPane(root);
-        Score.get().startScore();
-        Score.get().addScoreToPane(root);
         root.getChildren().add(getGrid());
+        Score.get().addScoreToPane(root);
 
         inputEvent();
     }
 
     public void resetLevelTwo() {
-        PlayerGraphic.get().playerSetup(getCharStartCol(), getCharStartRow());
+        PlayerGraphic.get().playerSetup(getCharStartCol(), getCharStartRow(), getGrid());
 
-        obstacle.addObstacleToGrid(obstacleFlowersPath, 21, 21, 6, 8);
-        obstacle.addObstacleToGrid(obstacleFlowersPath, 21, 21, 7, 10);
-        obstacle.addObstacleToGrid(obstacleBushPath, 21, 21, 9, 10);
-        obstacle.addObstacleToGrid(obstacleBranchPath, 21, 21, 9, 11);
-        obstacle.addObstacleToGrid(obstacleBushPath, 21, 21, 12, 9);
-        obstacle.addObstacleToGrid(obstacleBranchPath, 21, 21, 12, 10);
+        obstacle.addObstacleToGrid(obstacleFlowersPath, 21, 21, 6, 8, getGrid());
+        obstacle.addObstacleToGrid(obstacleFlowersPath, 21, 21, 7, 10, getGrid());
+        obstacle.addObstacleToGrid(obstacleBushPath, 21, 21, 9, 10, getGrid());
+        obstacle.addObstacleToGrid(obstacleBranchPath, 21, 21, 9, 11, getGrid());
+        obstacle.addObstacleToGrid(obstacleBushPath, 21, 21, 12, 9, getGrid());
+        obstacle.addObstacleToGrid(obstacleBranchPath, 21, 21, 12, 10, getGrid());
 
-        Score.get().startScore();
         Score.get().addScoreToPane(root);
 
         root.getChildren().add(getGrid());

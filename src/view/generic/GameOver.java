@@ -18,6 +18,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.util.Duration;
 import utilities.Utilities;
+import view.Score;
 import view.menu.StartMenu;
 
 public class GameOver {
@@ -75,7 +76,7 @@ public class GameOver {
                 LevelManager.get().resetLevelNumber();
                 SoundManager.get().stopMusic();
                 LevelManager.get().resetLevel();
-                PlayerInput.get().setRepeat(0);
+                PlayerInput.get().setRepeat(false);
                 StartMenu.get().soundRestart();
                 SceneManager.get().sceneSetter(StartMenu.get().getScene());
             }
@@ -94,8 +95,9 @@ public class GameOver {
             public void handle(final ActionEvent e) {
                 SoundManager.get().stopMusic();
                 LevelManager.get().resetLevel();
-                PlayerInput.get().setRepeat(0);
+                PlayerInput.get().setRepeat(false);
                 LevelManager.get().chooseLevel().playMusic();
+                Score.get().startScore();
                 SceneManager.get().sceneSetter(LevelManager.get().chooseLevel().getGameScene());
             }
         });

@@ -29,14 +29,14 @@ public class LevelOne extends Level {
         setBackground("file:res/levelOne/levelOne.png");
         setTilePath("file:res/images/touchTile.png");
 
-        PlayerGraphic.get().playerSetup(getCharStartCol(), getCharStartRow());
+        PlayerGraphic.get().playerSetup(getCharStartCol(), getCharStartRow(), getGrid());
 
-        obstacle.addObstacleToGrid(obstacleBarrelPath, 21, 14.61, 11, 14);
-        obstacle.addObstacleToGrid(obstacleBarrelPath, 21, 14.61, 12, 14);
-        obstacle.addObstacleToGrid(obstacleBarrelPath, 21, 14.61, 10, 12);
-        obstacle.addObstacleToGrid(obstacleBarrelPath, 21, 14.61, 11, 12);
-        obstacle.addObstacleToGrid(obstacleBarrelPath, 21, 14.61, 8, 10);
-        obstacle.addObstacleToGrid(obstacleBarrelPath, 21, 14.61, 9, 10);
+        obstacle.addObstacleToGrid(obstacleBarrelPath, 21, 14.61, 11, 14, getGrid());
+        obstacle.addObstacleToGrid(obstacleBarrelPath, 21, 14.61, 12, 14, getGrid());
+        obstacle.addObstacleToGrid(obstacleBarrelPath, 21, 14.61, 10, 12, getGrid());
+        obstacle.addObstacleToGrid(obstacleBarrelPath, 21, 14.61, 11, 12, getGrid());
+        obstacle.addObstacleToGrid(obstacleBarrelPath, 21, 14.61, 8, 10, getGrid());
+        obstacle.addObstacleToGrid(obstacleBarrelPath, 21, 14.61, 9, 10, getGrid());
 
         setPlayableMap();
 
@@ -44,24 +44,22 @@ public class LevelOne extends Level {
         movingShip.addOneDirectionImageToPane(root);
         movingFish.addFishImageToPane(root);
         movingWaterFlowers.addOneDirectionImageToPane(root);
-        Score.get().startScore();
-        Score.get().addScoreToPane(root);
         root.getChildren().add(getGrid());
+        Score.get().addScoreToPane(root);
 
         inputEvent();
     }
 
     public void resetLevelOne() {
-        PlayerGraphic.get().playerSetup(getCharStartCol(), getCharStartRow());
+        PlayerGraphic.get().playerSetup(getCharStartCol(), getCharStartRow(), getGrid());
 
-        obstacle.addObstacleToGrid(obstacleBarrelPath, 21, 14.61, 11, 14);
-        obstacle.addObstacleToGrid(obstacleBarrelPath, 21, 14.61, 12, 14);
-        obstacle.addObstacleToGrid(obstacleBarrelPath, 21, 14.61, 10, 12);
-        obstacle.addObstacleToGrid(obstacleBarrelPath, 21, 14.61, 11, 12);
-        obstacle.addObstacleToGrid(obstacleBarrelPath, 21, 14.61, 8, 10);
-        obstacle.addObstacleToGrid(obstacleBarrelPath, 21, 14.61, 9, 10);
+        obstacle.addObstacleToGrid(obstacleBarrelPath, 21, 14.61, 11, 14, getGrid());
+        obstacle.addObstacleToGrid(obstacleBarrelPath, 21, 14.61, 12, 14, getGrid());
+        obstacle.addObstacleToGrid(obstacleBarrelPath, 21, 14.61, 10, 12, getGrid());
+        obstacle.addObstacleToGrid(obstacleBarrelPath, 21, 14.61, 11, 12, getGrid());
+        obstacle.addObstacleToGrid(obstacleBarrelPath, 21, 14.61, 8, 10, getGrid());
+        obstacle.addObstacleToGrid(obstacleBarrelPath, 21, 14.61, 9, 10, getGrid());
 
-        Score.get().startScore();
         Score.get().addScoreToPane(root);
 
         root.getChildren().add(getGrid());

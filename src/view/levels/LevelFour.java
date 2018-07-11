@@ -44,16 +44,16 @@ public class LevelFour extends Level {
         imageTV.setTranslateX((Utilities.W / 21) * 11);
         imageTV.setTranslateY((Utilities.H / 21) * 1);
 
-        PlayerGraphic.get().playerSetup(getCharStartCol(), getCharStartRow());
+        PlayerGraphic.get().playerSetup(getCharStartCol(), getCharStartRow(), getGrid());
 
-        obstacle.addObstacleToGrid(obstacleOrangeBlueBallsPath, 21, 21, 7, 14);
-        obstacle.addObstacleToGrid(obstacleRedYellowBallsPath, 21, 21, 14, 14);
-        obstacle.addObstacleToGrid(obstacleWhiteBlackBallsPath, 21, 21, 9, 13);
-        obstacle.addObstacleToGrid(obstacleRedYellowBallsPath, 21, 21, 12, 13);
-        obstacle.addObstacleToGrid(obstacleOrangeBlueBallsPath, 21, 21, 6, 12);
-        obstacle.addObstacleToGrid(obstacleRedYellowBallsPath, 21, 21, 15, 12);
-        obstacle.addObstacleToGrid(obstacleWhiteBlackBallsPath, 21, 21, 11, 11);
-        obstacle.addObstacleToGrid(obstacleOrangeBlueBallsPath, 21, 21, 15, 11);
+        obstacle.addObstacleToGrid(obstacleOrangeBlueBallsPath, 21, 21, 7, 14, getGrid());
+        obstacle.addObstacleToGrid(obstacleRedYellowBallsPath, 21, 21, 14, 14, getGrid());
+        obstacle.addObstacleToGrid(obstacleWhiteBlackBallsPath, 21, 21, 9, 13, getGrid());
+        obstacle.addObstacleToGrid(obstacleRedYellowBallsPath, 21, 21, 12, 13, getGrid());
+        obstacle.addObstacleToGrid(obstacleOrangeBlueBallsPath, 21, 21, 6, 12, getGrid());
+        obstacle.addObstacleToGrid(obstacleRedYellowBallsPath, 21, 21, 15, 12, getGrid());
+        obstacle.addObstacleToGrid(obstacleWhiteBlackBallsPath, 21, 21, 11, 11, getGrid());
+        obstacle.addObstacleToGrid(obstacleOrangeBlueBallsPath, 21, 21, 15, 11, getGrid());
 
         setPlayableMap();
 
@@ -62,26 +62,24 @@ public class LevelFour extends Level {
         smoke1.addMovingUpImageToPane(root);
         smoke2.addMovingUpImageToPane(root);
         cat.addCatImageToPane(root);
-        Score.get().startScore();
-        Score.get().addScoreToPane(root);
         root.getChildren().add(getGrid());
+        Score.get().addScoreToPane(root);
 
         inputEvent();
     }
 
     public void resetLevelFour() {
-        PlayerGraphic.get().playerSetup(getCharStartCol(), getCharStartRow());
+        PlayerGraphic.get().playerSetup(getCharStartCol(), getCharStartRow(), getGrid());
 
-        obstacle.addObstacleToGrid(obstacleOrangeBlueBallsPath, 21, 21, 7, 14);
-        obstacle.addObstacleToGrid(obstacleRedYellowBallsPath, 21, 21, 14, 14);
-        obstacle.addObstacleToGrid(obstacleWhiteBlackBallsPath, 21, 21, 9, 13);
-        obstacle.addObstacleToGrid(obstacleRedYellowBallsPath, 21, 21, 12, 13);
-        obstacle.addObstacleToGrid(obstacleOrangeBlueBallsPath, 21, 21, 6, 12);
-        obstacle.addObstacleToGrid(obstacleRedYellowBallsPath, 21, 21, 15, 12);
-        obstacle.addObstacleToGrid(obstacleWhiteBlackBallsPath, 21, 21, 11, 11);
-        obstacle.addObstacleToGrid(obstacleOrangeBlueBallsPath, 21, 21, 15, 11);
+        obstacle.addObstacleToGrid(obstacleOrangeBlueBallsPath, 21, 21, 7, 14, getGrid());
+        obstacle.addObstacleToGrid(obstacleRedYellowBallsPath, 21, 21, 14, 14, getGrid());
+        obstacle.addObstacleToGrid(obstacleWhiteBlackBallsPath, 21, 21, 9, 13, getGrid());
+        obstacle.addObstacleToGrid(obstacleRedYellowBallsPath, 21, 21, 12, 13, getGrid());
+        obstacle.addObstacleToGrid(obstacleOrangeBlueBallsPath, 21, 21, 6, 12, getGrid());
+        obstacle.addObstacleToGrid(obstacleRedYellowBallsPath, 21, 21, 15, 12, getGrid());
+        obstacle.addObstacleToGrid(obstacleWhiteBlackBallsPath, 21, 21, 11, 11, getGrid());
+        obstacle.addObstacleToGrid(obstacleOrangeBlueBallsPath, 21, 21, 15, 11, getGrid());
 
-        Score.get().startScore();
         Score.get().addScoreToPane(root);
 
         root.getChildren().add(getGrid());

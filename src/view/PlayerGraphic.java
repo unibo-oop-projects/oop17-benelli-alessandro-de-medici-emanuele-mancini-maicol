@@ -6,7 +6,6 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import javafx.util.Duration;
-import model.level.Level;
 import model.player.Player;
 import utilities.Utilities;
 import view.animations.SpriteAnimation;
@@ -49,10 +48,10 @@ public class PlayerGraphic {
         character.play();
     }
 
-    public void playerSetup(final int column, final int row) {
+    public void playerSetup(final int column, final int row, final GridPane grid) {
         charFrames.setFitWidth((double) Utilities.W / 21.5);
         charFrames.setFitHeight((double) Utilities.H / 12);
-        Level.getGrid().add(charFrames, column, row);
+        grid.add(charFrames, column, row);
         GridPane.setValignment(charFrames, VPos.BOTTOM);
 
         Player.get().setCharacterX(GridPane.getColumnIndex(charFrames));
