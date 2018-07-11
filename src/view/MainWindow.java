@@ -20,7 +20,7 @@ public class MainWindow extends Application {
         defaultStage.setWidth(Utilities.W);
         defaultStage.setHeight(Utilities.H);
         defaultStage.centerOnScreen();
-        defaultStage.setResizable(true);
+        defaultStage.setResizable(false);
         SceneManager.get().sceneSetter(StartMenu.get().getScene());
         defaultStage.show();
     }
