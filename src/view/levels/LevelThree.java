@@ -45,7 +45,7 @@ public class LevelThree extends Level {
         final MovingDownAnimation snowBall20 = new MovingDownAnimation(28, 28, 1950, 0, snowBallPath);
 
         setMapBounds(5, 15, 8, 11);
-        setCharStartFinish(10, 14, 10, 6);
+        setCharStartFinish(10, 13, 10, 6);
 
         setBackground("file:res/levelThree/levelThree.png");
         setTilePath("file:res/images/touchTile3.png");
