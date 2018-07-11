@@ -36,7 +36,7 @@ public class LevelManager {
         }
         if (getLevelNumber() == 5) {
             LevelFive.get().setStepSoundPath("res/songs/stepSound.wav");
-            LevelFive.get().setMusicPath("res/songs/levelOneMusic.mp3");
+            LevelFive.get().setMusicPath("res/songs/levelFiveMusic.mp3");
             return LevelFive.get();
         }
         return LevelOne.get();
