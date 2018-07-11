@@ -53,7 +53,7 @@ public class SoundManager {
     public void updateMusicVolume(final double volume) {
         this.musicVolume = volume;
         setMusicVolume();
-        saveVolume();
+        saveSoundVolume();
     }
 
     private void setMusicVolume() {
@@ -68,7 +68,7 @@ public class SoundManager {
         }
     }
 
-    public void loadVolume() {
+    public void loadSoundVolume() {
         String ret = null;
 
         try {
@@ -82,7 +82,7 @@ public class SoundManager {
         }
     }
 
-    public void saveVolume() {
+    public void saveSoundVolume() {
         try {
             UserPreferences.get().saveProperty("sound_volume", String.valueOf(this.musicVolume));
         } catch (IOException e) {

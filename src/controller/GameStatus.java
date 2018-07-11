@@ -1,16 +1,18 @@
 package controller;
 
+import controller.player.PlayerInput;
 import controller.player.PlayerPath;
 import model.obstacle.Obstacle;
 import utilities.Utilities;
 import view.Score;
 import view.generic.GameOver;
 import view.generic.LevelComplete;
+import view.menu.StartMenu;
 
 public class GameStatus {
 
     private static final GameStatus SINGLETON = new GameStatus();
-    
+
     public void gameOver() {
         PlayerPath.get().clearPath();
         Obstacle.get().clearObstaclePositions();
@@ -27,7 +29,7 @@ public class GameStatus {
     private void levelComplete() {
         PlayerPath.get().clearPath();
         Obstacle.get().clearObstaclePositions();
-	LevelManager.get().chooseLevel().resetGrid();
+        LevelManager.get().chooseLevel().resetGrid();
         Score.get().stopTimer();
         LevelManager.get().nextLevel();
         SoundManager.get().stopMusic();
@@ -36,7 +38,7 @@ public class GameStatus {
         LevelComplete.get().fadeStart();
         SceneManager.get().sceneSetter(LevelComplete.get().getScene());
     }
-    
+
     private void gameComplete() {
         System.out.println("Game completed!");
         PlayerPath.get().clearPath();
@@ -46,7 +48,21 @@ public class GameStatus {
         LevelManager.get().resetLevelNumber();
         SoundManager.get().stopMusic();
     }
-    
+
+    public void gamePause() {
+        PlayerPath.get().clearPath();
+        Obstacle.get().clearObstaclePositions();
+        Score.get().stopTimer();
+        Score.get().resetTimer();
+        LevelManager.get().resetLevelNumber();
+        SoundManager.get().stopMusic();
+        SoundManager.get().stopEffect();
+        LevelManager.get().resetLevel();
+        PlayerInput.get().setRepeat(false);
+        StartMenu.get().soundRestart();
+        SceneManager.get().sceneSetter(StartMenu.get().getScene());
+    }
+
     public void success() {
         if (LevelManager.get().getLevelNumber() == Utilities.TOTAL_LEVELS) {
             gameComplete();
