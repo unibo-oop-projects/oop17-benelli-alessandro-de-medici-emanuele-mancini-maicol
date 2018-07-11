@@ -14,7 +14,7 @@ public class MainWindow extends Application {
         
         SceneManager.get().setApplicationStage(defaultStage);
 
-        SoundManager.get().loadVolume();
+        SoundManager.get().loadSoundVolume();
         
         defaultStage.setTitle("Watch Your Way");
         defaultStage.setWidth(Utilities.W);
