@@ -27,11 +27,14 @@ public class LevelComplete {
     private static final LevelComplete SINGLETON = new LevelComplete();
     private final Scene levelCompleteScene;
     private final FadeTransition buttonContainerFadeIn;
+    private String backgroundImgPath;
+    private final ImageView backgroundImg;
 
     public LevelComplete() {
         final StackPane root = new StackPane();
         levelCompleteScene = new Scene(root);
-        final ImageView backgroundImg = new ImageView(new Image("file:res/images/levelComplete.png"));
+        this.backgroundImg = new ImageView(new Image("file:res/images/levelComplete.png"));
+        final ImageView logoLevelComplete = new ImageView(new Image("file:res/images/levelCompleteLogo.png"));
         final Button continueBtn = new Button("Continue");
         final Button menuBtn = new Button("Back to menu");
         final HBox buttonContainer = new HBox();
@@ -48,6 +51,10 @@ public class LevelComplete {
         // Set background dimensions
         backgroundImg.fitWidthProperty().bind(root.widthProperty());
         backgroundImg.fitHeightProperty().bind(root.heightProperty());
+        
+        // Set logo dimensions
+        logoLevelComplete.fitWidthProperty().bind(root.widthProperty());
+        logoLevelComplete.fitHeightProperty().bind(root.heightProperty());
 
         // Set button dimensions
         continueBtn.setPrefWidth(Utilities.W / 3);
@@ -72,6 +79,7 @@ public class LevelComplete {
 
         // Set Window
         root.getChildren().add(backgroundImg);
+        root.getChildren().add(logoLevelComplete);
         root.getChildren().add(buttonContainer);
         firework1.addFireworksImageToPane(root);
         firework2.addFireworksImageToPane(root);
@@ -122,9 +130,21 @@ public class LevelComplete {
     public void fadeStart() {
         buttonContainerFadeIn.play();
     }
+    
+    public void setBackground() {
+        this.backgroundImg.setImage(new Image(getBackgroundImgPath()));
+    }
 
     public void soundStart() {
         SoundManager.get().startMusic("res/songs/levelComplete.mp3", false);
+    }
+
+    public String getBackgroundImgPath() {
+        return backgroundImgPath;
+    }
+
+    public void setBackgroundImgPath(final String backgroundImgPath) {
+        this.backgroundImgPath = backgroundImgPath;
     }
 
     public Scene getScene() {
