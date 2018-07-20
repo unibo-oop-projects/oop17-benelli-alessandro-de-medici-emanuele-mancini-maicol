@@ -38,8 +38,8 @@ public class LevelFour extends Level {
 
         final ImageView imageTV = new ImageView(new Image("file:res/images/imageTV.gif"));
 
-        imageTV.fitWidthProperty().setValue((Utilities.W / 21) * 2.2);
-        imageTV.fitHeightProperty().setValue((Utilities.H / 21) * 2.2);
+        imageTV.fitWidthProperty().setValue((Utilities.W / 21) * 2.5);
+        imageTV.fitHeightProperty().setValue((Utilities.H / 21) * 2.5);
         imageTV.preserveRatioProperty();
         imageTV.setTranslateX((Utilities.W / 21) * 11);
         imageTV.setTranslateY((Utilities.H / 21) * 1);

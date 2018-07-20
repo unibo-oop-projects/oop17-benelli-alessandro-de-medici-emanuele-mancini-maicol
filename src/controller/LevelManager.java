@@ -11,7 +11,7 @@ import view.levels.LevelTwo;
 public class LevelManager {
 
     private static final LevelManager SINGLETON = new LevelManager();
-    private int levelNumber = Utilities.FIRST_LEVEL;
+    private int levelNumber = 5;
 
     public Level chooseLevel() {
         if (getLevelNumber() == 1) {

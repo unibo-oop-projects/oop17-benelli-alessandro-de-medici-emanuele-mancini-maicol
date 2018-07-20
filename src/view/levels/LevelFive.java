@@ -26,26 +26,26 @@ public class LevelFive extends Level {
         final ImageView imageTV1 = new ImageView(new Image("file:res/images/toTheMoon.gif"));
 
         imageTV1.fitWidthProperty().setValue((Utilities.W / 21) * 1.7);
-        imageTV1.fitHeightProperty().setValue((Utilities.H / 21) * 1.2);
+        imageTV1.fitHeightProperty().setValue((Utilities.H / 21) * 1.4);
         imageTV1.preserveRatioProperty();
         imageTV1.setTranslateX((Utilities.W / 21) * 4.5);
-        imageTV1.setTranslateY((Utilities.H / 21) * 5.25);
+        imageTV1.setTranslateY((Utilities.H / 21) * 5.3);
 
-        final ImageView imageTV2 = new ImageView(new Image("file:res/images/pressStartFerrari.gif"));
+        final ImageView imageTV2 = new ImageView(new Image("file:res/images/evangelion.gif"));
 
-        imageTV2.fitWidthProperty().setValue((Utilities.W / 21) * 1.1);
-        imageTV2.fitHeightProperty().setValue((Utilities.H / 21) * 0.8);
+        imageTV2.fitWidthProperty().setValue((Utilities.W / 21) * 1.05);
+        imageTV2.fitHeightProperty().setValue((Utilities.H / 21) * 0.85);
         imageTV2.preserveRatioProperty();
-        imageTV2.setTranslateX((Utilities.W / 21) * 4.0);
-        imageTV2.setTranslateY((Utilities.H / 21) * 2.5);
+        imageTV2.setTranslateX((Utilities.W / 21) * 4.05);
+        imageTV2.setTranslateY((Utilities.H / 21) * 2.7);
 
         final ImageView imageTV3 = new ImageView(new Image("file:res/images/gameBoy.gif"));
 
-        imageTV3.fitWidthProperty().setValue((Utilities.W / 21) * 1.1);
-        imageTV3.fitHeightProperty().setValue((Utilities.H / 21) * 1.0);
+        imageTV3.fitWidthProperty().setValue((Utilities.W / 21) * 1.5);
+        imageTV3.fitHeightProperty().setValue((Utilities.H / 21) * 1.7);
         imageTV3.preserveRatioProperty();
         imageTV3.setTranslateX((Utilities.W / 21) * 1.95);
-        imageTV3.setTranslateY((Utilities.H / 21) * 2.5);
+        imageTV3.setTranslateY((Utilities.H / 21) * 1.9);
 
         PlayerGraphic.get().playerSetup(getCharStartCol(), getCharStartRow(), getGrid());
 
