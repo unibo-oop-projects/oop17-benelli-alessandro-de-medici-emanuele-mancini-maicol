@@ -32,7 +32,7 @@ public class GameComplete {
         final StackPane root = new StackPane();
         levelCompleteScene = new Scene(root);
         final ImageView backgroundImg = new ImageView(new Image("file:res/images/gameComplete.png"));
-        final Button continueBtn = new Button("Continue");
+        final Button continueBtn = new Button("Restart");
         final Button menuBtn = new Button("Back to menu");
         final HBox buttonContainer = new HBox();
         buttonContainerFadeIn = new FadeTransition(Duration.millis(1500), buttonContainer);
@@ -41,7 +41,7 @@ public class GameComplete {
         final FireworksAnimation firework3 = new FireworksAnimation(10, 10, Utilities.W / 4, -Utilities.H / 6, 1700);
 
         // Set CSS
-        levelCompleteScene.getStylesheets().add(getClass().getResource("styleGameComplete.css").toExternalForm());
+        levelCompleteScene.getStylesheets().add(getClass().getResource("styleLevelComplete.css").toExternalForm());
         continueBtn.setId("continueBtn");
         menuBtn.setId("menuBtn");
 
@@ -101,7 +101,7 @@ public class GameComplete {
         // continueBtn event
         continueBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override
-            public void handle(final ActionEvent e) {
+            public void handle(final ActionEvent e) {               
                 SoundManager.get().stopMusic();
                 LevelManager.get().resetLevel();
                 PlayerInput.get().setRepeat(false);

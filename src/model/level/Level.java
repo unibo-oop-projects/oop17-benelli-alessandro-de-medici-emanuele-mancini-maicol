@@ -23,6 +23,7 @@ public class Level {
     protected Scene gameScene;
     private final GridPane grid;
     protected ImageView background;
+    private String backgroundPath;
     private String tilePath;
     protected String stepSoundPath;
     protected String musicPath;
@@ -96,11 +97,16 @@ public class Level {
 
     // Background
     public void setBackground(final String backgroundPath) {
-        this.background = new ImageView(new Image(backgroundPath));
+        this.backgroundPath = backgroundPath;
+        this.background = new ImageView(new Image(this.backgroundPath));
 
         this.background.fitWidthProperty().bind(this.root.widthProperty());
         this.background.fitHeightProperty().bind(this.root.heightProperty());
         this.background.preserveRatioProperty();
+    }
+    
+    public String getBackgroundPath() {
+        return this.backgroundPath;
     }
 
     // Map

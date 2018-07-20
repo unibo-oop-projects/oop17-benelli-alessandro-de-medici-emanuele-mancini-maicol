@@ -33,7 +33,7 @@ public class LevelComplete {
     public LevelComplete() {
         final StackPane root = new StackPane();
         levelCompleteScene = new Scene(root);
-        this.backgroundImg = new ImageView(new Image("file:res/images/levelComplete.png"));
+        this.backgroundImg = new ImageView(new Image("file:res/levelOne/levelOne.png"));
         final ImageView logoLevelComplete = new ImageView(new Image("file:res/images/levelCompleteLogo.png"));
         final Button continueBtn = new Button("Continue");
         final Button menuBtn = new Button("Back to menu");
