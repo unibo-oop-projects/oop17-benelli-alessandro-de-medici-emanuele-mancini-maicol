@@ -2,6 +2,7 @@ package view.generic;
 
 import controller.LevelManager;
 import controller.SceneManager;
+import controller.Score;
 import controller.SoundManager;
 import controller.player.PlayerInput;
 import javafx.animation.FadeTransition;
@@ -18,7 +19,6 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.util.Duration;
 import utilities.Utilities;
-import view.Score;
 import view.menu.StartMenu;
 
 public class GameOver {

@@ -1,4 +1,4 @@
-package view;
+package controller;
 
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
@@ -13,9 +13,13 @@ public class Score {
 
     private static final Score SINGLETON = new Score();
     private int time;
-    public Text text = new Text();
+    private final Text text;
     private Timeline scoreTimer;
     private boolean isRunning;
+    
+    public Score() {
+        text = new Text();
+    }
 
     public void startScore() {
         if (!this.isRunning) {

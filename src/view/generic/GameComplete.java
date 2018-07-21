@@ -2,6 +2,7 @@ package view.generic;
 
 import controller.LevelManager;
 import controller.SceneManager;
+import controller.Score;
 import controller.SoundManager;
 import controller.player.PlayerInput;
 import javafx.animation.FadeTransition;
@@ -18,7 +19,6 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.util.Duration;
 import utilities.Utilities;
-import view.Score;
 import view.animations.FireworksAnimation;
 import view.menu.StartMenu;
 
@@ -32,7 +32,7 @@ public class GameComplete {
         final StackPane root = new StackPane();
         levelCompleteScene = new Scene(root);
         final ImageView backgroundImg = new ImageView(new Image("file:res/images/gameComplete.png"));
-        final Button continueBtn = new Button("Restart");
+        final Button restartBtn = new Button("Restart");
         final Button menuBtn = new Button("Back to menu");
         final HBox buttonContainer = new HBox();
         buttonContainerFadeIn = new FadeTransition(Duration.millis(1500), buttonContainer);
@@ -41,8 +41,8 @@ public class GameComplete {
         final FireworksAnimation firework3 = new FireworksAnimation(10, 10, Utilities.W / 4, -Utilities.H / 6, 1700);
 
         // Set CSS
-        levelCompleteScene.getStylesheets().add(getClass().getResource("styleLevelComplete.css").toExternalForm());
-        continueBtn.setId("continueBtn");
+        levelCompleteScene.getStylesheets().add(getClass().getResource("styleGameComplete.css").toExternalForm());
+        restartBtn.setId("restartBtn");
         menuBtn.setId("menuBtn");
 
         // Set background dimensions
@@ -50,15 +50,15 @@ public class GameComplete {
         backgroundImg.fitHeightProperty().bind(root.heightProperty());
 
         // Set button dimensions
-        continueBtn.setPrefWidth(Utilities.W / 3);
-        continueBtn.setPrefHeight(Utilities.H / 28);
-        continueBtn.setStyle(String.format("-fx-font-size: %dpx;", (int) (Utilities.H / 28)));
+        restartBtn.setPrefWidth(Utilities.W / 3);
+        restartBtn.setPrefHeight(Utilities.H / 28);
+        restartBtn.setStyle(String.format("-fx-font-size: %dpx;", (int) (Utilities.H / 28)));
         menuBtn.setPrefWidth(Utilities.W / 3);
         menuBtn.setPrefHeight(Utilities.H / 28);
         menuBtn.setStyle(String.format("-fx-font-size: %dpx;", (int) (Utilities.H / 28)));
 
         // Insert button
-        buttonContainer.getChildren().addAll(menuBtn, continueBtn);
+        buttonContainer.getChildren().addAll(menuBtn, restartBtn);
 
         // Set buttons container settings
         buttonContainer.setAlignment(Pos.BOTTOM_CENTER);
@@ -98,10 +98,10 @@ public class GameComplete {
             }
         });
 
-        // continueBtn event
-        continueBtn.setOnAction(new EventHandler<ActionEvent>() {
+        // restartBtn event
+        restartBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override
-            public void handle(final ActionEvent e) {               
+            public void handle(final ActionEvent e) {
                 SoundManager.get().stopMusic();
                 LevelManager.get().resetLevel();
                 PlayerInput.get().setRepeat(false);
@@ -111,7 +111,7 @@ public class GameComplete {
             }
         });
 
-        continueBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
+        restartBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
             @Override
             public void handle(final MouseEvent e) {
                 SoundManager.get().startEffect("res/songs/buttonSound.mp3");

@@ -4,6 +4,8 @@ import controller.player.PlayerInput;
 import java.awt.Point;
 import java.util.ArrayList;
 import java.util.List;
+
+import controller.Score;
 import controller.SoundManager;
 import javafx.event.EventHandler;
 import javafx.scene.Scene;
@@ -15,7 +17,6 @@ import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.RowConstraints;
 import model.obstacle.Obstacle;
-import view.Score;
 
 public class Level {
 

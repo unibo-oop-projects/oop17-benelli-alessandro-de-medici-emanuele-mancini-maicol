@@ -1,9 +1,9 @@
 package view.levels;
 
+import controller.Score;
 import model.level.Level;
 import utilities.Utilities;
 import view.PlayerGraphic;
-import view.Score;
 import view.animations.FishAnimation;
 import view.animations.OneDirectionAnimation;
 

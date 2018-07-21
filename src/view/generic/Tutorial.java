@@ -2,6 +2,7 @@ package view.generic;
 
 import controller.LevelManager;
 import controller.SceneManager;
+import controller.Score;
 import controller.SoundManager;
 import javafx.animation.FadeTransition;
 import javafx.event.ActionEvent;
@@ -17,7 +18,6 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.util.Duration;
 import utilities.Utilities;
-import view.Score;
 
 public class Tutorial {
 

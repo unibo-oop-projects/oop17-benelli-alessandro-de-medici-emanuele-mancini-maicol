@@ -1,11 +1,11 @@
 package view.levels;
 
+import controller.Score;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import model.level.Level;
 import utilities.Utilities;
 import view.PlayerGraphic;
-import view.Score;
 
 public class LevelFive extends Level {
 

@@ -4,7 +4,6 @@ import controller.player.PlayerInput;
 import controller.player.PlayerPath;
 import model.obstacle.Obstacle;
 import utilities.Utilities;
-import view.Score;
 import view.generic.GameComplete;
 import view.generic.GameOver;
 import view.generic.LevelComplete;
