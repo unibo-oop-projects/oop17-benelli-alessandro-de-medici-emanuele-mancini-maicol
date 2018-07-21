@@ -20,7 +20,7 @@ public class LevelManager {
             return LevelOne.get();
         }
         if (getLevelNumber() == 2) {
-            LevelTwo.get().setStepSoundPath("res/songs/stepSound.wav");
+            LevelTwo.get().setStepSoundPath("res/songs/stepGrass.wav");
             LevelTwo.get().setMusicPath("res/songs/levelTwoMusic.mp3");
             return LevelTwo.get();
         }
