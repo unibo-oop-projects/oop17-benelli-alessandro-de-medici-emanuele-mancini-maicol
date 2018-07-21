@@ -36,16 +36,16 @@ public class PauseMenu {
     public PauseMenu() {
         final StackPane root = new StackPane();
         pauseScene = new Scene(root);
-        final Button returnBtn = new Button("Back to Menu");
-        final Button gameBtn = new Button("Back to Game");
+        final Button gameBtn = new Button("Back to game");
+        final Button menuBtn = new Button("Back to menu");
         final VBox buttonContainer = new VBox();
-        final ImageView backgroundPauseMenu = new ImageView(new Image("file:res/images/backgroundSettingsMenu.png"));
+        final ImageView backgroundPauseMenu = new ImageView(new Image("file:res/images/backgroundPauseMenu.png"));
         volumeSlider = new Slider();
         final FadeTransition buttonContainerFadeIn = new FadeTransition(Duration.millis(1000), buttonContainer);
 
         // Set CSS
         pauseScene.getStylesheets().add(getClass().getResource("stylePauseMenu.css").toExternalForm());
-        returnBtn.setId("returnBtn");
+        menuBtn.setId("menuBtn");
         gameBtn.setId("gameBtn");
 
         // Set background
@@ -53,19 +53,19 @@ public class PauseMenu {
         backgroundPauseMenu.fitHeightProperty().bind(root.heightProperty());
 
         // Set button
-        returnBtn.setPrefWidth(Utilities.W / 3);
-        returnBtn.setPrefHeight(Utilities.H / 12);
-        returnBtn.setStyle(String.format("-fx-font-size: %dpx;", (int) (Utilities.H / 24)));
+        menuBtn.setPrefWidth(Utilities.W / 3);
+        menuBtn.setPrefHeight(Utilities.H / 12);
+        menuBtn.setStyle(String.format("-fx-font-size: %dpx;", (int) (Utilities.H / 24)));
         gameBtn.setPrefWidth(Utilities.W / 3);
         gameBtn.setPrefHeight(Utilities.H / 12);
         gameBtn.setStyle(String.format("-fx-font-size: %dpx;", (int) (Utilities.H / 24)));
 
         // ButtonContainer settings
-        buttonContainer.getChildren().add(returnBtn);
         buttonContainer.getChildren().add(gameBtn);
+        buttonContainer.getChildren().add(menuBtn);
         buttonContainer.setAlignment(Pos.BOTTOM_CENTER);
-        buttonContainer.setPadding(new Insets(0, 0, Utilities.H / 5, 0));
-        buttonContainer.setSpacing(Utilities.H / 50);
+        buttonContainer.setPadding(new Insets(0, 0, Utilities.H / 3.5, 0));
+        buttonContainer.setSpacing(Utilities.H / 40);
 
         // ButtonContainer animation
         buttonContainerFadeIn.setFromValue(0.0);
@@ -76,7 +76,7 @@ public class PauseMenu {
         volumeSlider.setMin(0);
         volumeSlider.setMax(1);
         volumeSlider.setMaxWidth(Utilities.W / 5);
-        volumeSlider.setTranslateY(Utilities.H / 37);
+        volumeSlider.setTranslateY(-Utilities.H / 13.2);
 
         volumeSlider.valueProperty().addListener(new ChangeListener<Number>() {
             public void changed(final ObservableValue<? extends Number> ov, final Number old_val,
@@ -89,8 +89,8 @@ public class PauseMenu {
         root.getChildren().add(buttonContainer);
         root.getChildren().add(volumeSlider);
 
-        // returnBtn event
-        returnBtn.setOnAction(new EventHandler<ActionEvent>() {
+        // menuBtn event
+        menuBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(final ActionEvent e) {
                 GameStatus.get().setGamePause(false);
@@ -106,7 +106,7 @@ public class PauseMenu {
             }
         });
 
-        returnBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
+        menuBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
             @Override
             public void handle(final MouseEvent e) {
                 SoundManager.get().startEffect("res/songs/buttonSound.mp3");
@@ -134,7 +134,7 @@ public class PauseMenu {
     public void updateVolumeSlider() {
         volumeSlider.setValue(SoundManager.get().getMusicVolume());
     }
-    
+
     public Scene getScene() {
         return pauseScene;
     }

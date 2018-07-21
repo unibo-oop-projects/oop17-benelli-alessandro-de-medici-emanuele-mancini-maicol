@@ -29,7 +29,7 @@ public class SettingsMenu {
     public SettingsMenu() {
         final StackPane root = new StackPane();
         settingsScene = new Scene(root);
-        final Button returnBtn = new Button("Back to Menu");
+        final Button returnBtn = new Button("Back to menu");
         final VBox buttonContainer = new VBox();
         final ImageView backgroundSettingsMenu = new ImageView(new Image("file:res/images/backgroundSettingsMenu.png"));
         volumeSlider = new Slider();
