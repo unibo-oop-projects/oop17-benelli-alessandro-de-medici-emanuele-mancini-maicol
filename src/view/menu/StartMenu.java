@@ -99,6 +99,7 @@ public class StartMenu {
         settingsBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(final ActionEvent e) {
+                SettingsMenu.get().updateVolumeSlider();
                 SceneManager.get().sceneSetter(SettingsMenu.get().getScene());
             }
         });

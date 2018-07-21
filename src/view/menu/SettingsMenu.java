@@ -24,6 +24,7 @@ public class SettingsMenu {
 
     private static final SettingsMenu SINGLETON = new SettingsMenu();
     private final Scene settingsScene;
+    private final Slider volumeSlider;
 
     public SettingsMenu() {
         final StackPane root = new StackPane();
@@ -31,7 +32,7 @@ public class SettingsMenu {
         final Button returnBtn = new Button("Back to Menu");
         final VBox buttonContainer = new VBox();
         final ImageView backgroundSettingsMenu = new ImageView(new Image("file:res/images/backgroundSettingsMenu.png"));
-        final Slider volumeSlider = new Slider();
+        volumeSlider = new Slider();
         final FadeTransition buttonContainerFadeIn = new FadeTransition(Duration.millis(1000), buttonContainer);
 
         // Set CSS
@@ -61,7 +62,6 @@ public class SettingsMenu {
         // Music volume slider
         volumeSlider.setMin(0);
         volumeSlider.setMax(1);
-        volumeSlider.setValue(SoundManager.get().getMusicVolume());
         volumeSlider.setMaxWidth(Utilities.W / 5);
         volumeSlider.setTranslateY(Utilities.H / 37);
 
@@ -92,6 +92,10 @@ public class SettingsMenu {
         });
     }
 
+    public void updateVolumeSlider() {
+        volumeSlider.setValue(SoundManager.get().getMusicVolume());
+    }
+    
     public Scene getScene() {
         return settingsScene;
     }

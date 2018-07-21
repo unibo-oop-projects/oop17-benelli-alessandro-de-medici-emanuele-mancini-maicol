@@ -1,17 +1,17 @@
 package controller;
 
-import controller.player.PlayerInput;
 import controller.player.PlayerPath;
 import model.obstacle.Obstacle;
 import utilities.Utilities;
 import view.generic.GameComplete;
 import view.generic.GameOver;
 import view.generic.LevelComplete;
-import view.menu.StartMenu;
+import view.generic.PauseMenu;
 
 public class GameStatus {
 
     private static final GameStatus SINGLETON = new GameStatus();
+    private boolean gamePauseStatus;
 
     public void gameOver() {
         PlayerPath.get().clearPath();
@@ -55,17 +55,11 @@ public class GameStatus {
     }
 
     public void gamePause() {
-        PlayerPath.get().clearPath();
-        Obstacle.get().clearObstaclePositions();
         Score.get().stopTimer();
-        Score.get().resetTimer();
-        LevelManager.get().resetLevelNumber();
-        SoundManager.get().stopMusic();
+        setGamePause(true);
         SoundManager.get().stopEffect();
-        LevelManager.get().resetLevel();
-        PlayerInput.get().setRepeat(false);
-        StartMenu.get().soundRestart();
-        SceneManager.get().sceneSetter(StartMenu.get().getScene());
+        PauseMenu.get().updateVolumeSlider();
+        SceneManager.get().sceneSetter(PauseMenu.get().getScene());
     }
 
     public void success() {
@@ -74,6 +68,14 @@ public class GameStatus {
         } else {
             levelComplete();
         }
+    }
+    
+    public boolean isGamePause() {
+        return this.gamePauseStatus;
+    }
+
+    public void setGamePause(final boolean gamePause) {
+        this.gamePauseStatus = gamePause;
     }
 
     public static GameStatus get() {
