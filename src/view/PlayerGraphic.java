@@ -1,5 +1,6 @@
 package view;
 
+import controller.GameStatus;
 import javafx.animation.Animation;
 import javafx.geometry.VPos;
 import javafx.scene.image.Image;
@@ -51,7 +52,11 @@ public class PlayerGraphic {
     public void playerSetup(final int column, final int row, final GridPane grid) {
         charFrames.setFitWidth((double) Utilities.W / 21.5);
         charFrames.setFitHeight((double) Utilities.H / 12);
-        grid.add(charFrames, column, row);
+        if (GameStatus.get().isGamePause()) {
+            grid.add(charFrames, Player.get().getCharacterX(), Player.get().getCharacterY());
+        } else {
+            grid.add(charFrames, column, row);
+        }
         GridPane.setValignment(charFrames, VPos.BOTTOM);
 
         Player.get().setCharacterX(GridPane.getColumnIndex(charFrames));
