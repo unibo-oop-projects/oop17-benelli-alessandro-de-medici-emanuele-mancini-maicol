@@ -45,6 +45,7 @@ public class GameStatus {
         PlayerPath.get().clearPath();
         Obstacle.get().clearObstaclePositions();
         Score.get().stopTimer();
+        Score.get().leaderboard();
         Score.get().resetTimer();
         LevelManager.get().resetLevelNumber();
         SoundManager.get().stopMusic();
