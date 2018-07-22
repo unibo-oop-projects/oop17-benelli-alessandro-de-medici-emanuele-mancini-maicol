@@ -16,21 +16,25 @@ public class PlayerInput {
         if (!isRepeat()) {
             switch (event.getCode()) {
             case W:
+            case UP:
                 stepSound();
                 Player.get().move(1);
                 setRepeat(true);
                 break;
             case S:
+            case DOWN:
                 stepSound();
                 Player.get().move(2);
                 setRepeat(true);
                 break;
             case A:
+            case LEFT:
                 stepSound();
                 Player.get().move(3);
                 setRepeat(true);
                 break;
             case D:
+            case RIGHT:
                 stepSound();
                 Player.get().move(4);
                 setRepeat(true);
@@ -47,7 +51,8 @@ public class PlayerInput {
     public void keyReleased(final KeyEvent event) {
         final KeyCode key = event.getCode();
 
-        if (key == KeyCode.W || key == KeyCode.S || key == KeyCode.A || key == KeyCode.D) {
+        if (key == KeyCode.W || key == KeyCode.S || key == KeyCode.A || key == KeyCode.D || key == KeyCode.UP
+                || key == KeyCode.DOWN || key == KeyCode.LEFT || key == KeyCode.RIGHT) {
             setRepeat(false);
         }
     }
