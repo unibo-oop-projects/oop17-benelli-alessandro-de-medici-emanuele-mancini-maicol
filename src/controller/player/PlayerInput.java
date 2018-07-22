@@ -12,7 +12,7 @@ public class PlayerInput {
     private static final PlayerInput SINGLETON = new PlayerInput();
     private boolean repeat;
 
-    public void keyPressed(final KeyEvent event) {
+    public synchronized void keyPressed(final KeyEvent event) {
         if (!isRepeat()) {
             switch (event.getCode()) {
             case W:
@@ -48,7 +48,7 @@ public class PlayerInput {
         }
     }
 
-    public void keyReleased(final KeyEvent event) {
+    public synchronized void keyReleased(final KeyEvent event) {
         final KeyCode key = event.getCode();
 
         if (key == KeyCode.W || key == KeyCode.S || key == KeyCode.A || key == KeyCode.D || key == KeyCode.UP
