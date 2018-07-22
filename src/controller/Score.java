@@ -145,7 +145,7 @@ public class Score {
 
         try {
             final Writer output = new BufferedWriter(new FileWriter(FILE, true));
-            output.write(System.getProperty("line.separator") + Double.toString(time));
+            output.write(Double.toString(time) + System.getProperty("line.separator"));
             output.close();
         } catch (IOException e) {
             throw new IOException("Unable to save score");
