@@ -23,7 +23,7 @@ public class FishAnimation {
         fishX = westLimit;
         fishY = northLimit;
 
-        fishImage = new ImageView(new Image("file:res/fishAnimationFrame/fishFrame.png"));
+        fishImage = new ImageView(new Image("/fishAnimationFrame/fishFrame.png"));
         directionFish = 0;
         setFishImageDimension(wTile, hTile);
 
@@ -77,7 +77,7 @@ public class FishAnimation {
     }
 
     public FishAnimation(final int wTile, final int hTile, final double translateX, final double tranlasteY) {
-        fishImage = new ImageView(new Image("file:res/fishAnimationFrame/fishFrame.png"));
+        fishImage = new ImageView(new Image("/fishAnimationFrame/fishFrame.png"));
         directionFish = 0;
         setFishImageDimension(wTile, hTile);
         setFishAnimationNoMove(translateX, tranlasteY);

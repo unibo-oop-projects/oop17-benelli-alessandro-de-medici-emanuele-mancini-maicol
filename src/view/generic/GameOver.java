@@ -29,7 +29,7 @@ public class GameOver {
     public GameOver() {
         final StackPane root = new StackPane();
         gameOverScene = new Scene(root);
-        final ImageView backgroundImg = new ImageView(new Image("file:res/images/gameOver.png"));
+        final ImageView backgroundImg = new ImageView(new Image("/images/gameOver.png"));
         final Button restartBtn = new Button("Restart");
         final Button menuBtn = new Button("Back to menu");
         final HBox buttonContainer = new HBox();
@@ -85,7 +85,7 @@ public class GameOver {
         menuBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
             @Override
             public void handle(final MouseEvent e) {
-                SoundManager.get().startEffect("res/songs/buttonSound.mp3");
+                SoundManager.get().startEffect("/songs/buttonSound.mp3");
             }
         });
 
@@ -105,7 +105,7 @@ public class GameOver {
         restartBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
             @Override
             public void handle(final MouseEvent e) {
-                SoundManager.get().startEffect("res/songs/buttonSound.mp3");
+                SoundManager.get().startEffect("/songs/buttonSound.mp3");
             }
         });
     }
@@ -115,7 +115,7 @@ public class GameOver {
     }
 
     public void soundStart() {
-        SoundManager.get().startMusic("res/songs/gameOverSound.mp3", false);
+        SoundManager.get().startMusic("/songs/gameOverSound.mp3", false);
     }
 
     public Scene getScene() {

@@ -20,23 +20,23 @@ public class LevelFour extends Level {
         super();
 
         final MovingUpAnimation smoke1 = new MovingUpAnimation(35, 35, (Utilities.W / 21) * 6.2, Utilities.H / 4, 2500,
-                0, "file:res/images/smoke.png");
+                0, "/images/smoke.png");
         final MovingUpAnimation smoke2 = new MovingUpAnimation(35, 35, (Utilities.W / 21) * 15.7,
-                (Utilities.H / 21) * 5.6, 3000, 0, "file:res/images/smoke.png");
+                (Utilities.H / 21) * 5.6, 3000, 0, "/images/smoke.png");
         final CatAnimation cat = new CatAnimation(21, 21, (Utilities.W / 21) * 3, (Utilities.H / 21) * 15,
-                "file:res/catAnimationFrame/spriteCat.png");
+                "/catAnimationFrame/spriteCat.png");
 
-        obstacleOrangeBlueBallsPath = "file:res/obstacles/obstacleOrangeBlueBalls.png";
-        obstacleRedYellowBallsPath = "file:res/obstacles/obstacleRedYellowBalls.png";
-        obstacleWhiteBlackBallsPath = "file:res/obstacles/obstacleWhiteBlackBalls.png";
+        obstacleOrangeBlueBallsPath = "/obstacles/obstacleOrangeBlueBalls.png";
+        obstacleRedYellowBallsPath = "/obstacles/obstacleRedYellowBalls.png";
+        obstacleWhiteBlackBallsPath = "/obstacles/obstacleWhiteBlackBalls.png";
 
         setMapBounds(5, 15, 11, 15);
         setCharStartFinish(10, 15, 10, 9);
 
-        setBackground("file:res/levelFour/levelFour.png");
-        setTilePath("file:res/images/touchTile4.png");
+        setBackground("/levelFour/levelFour.png");
+        setTilePath("/images/touchTile4.png");
 
-        final ImageView imageTV = new ImageView(new Image("file:res/images/imageTV.gif"));
+        final ImageView imageTV = new ImageView(new Image("/images/imageTV.gif"));
 
         imageTV.fitWidthProperty().setValue((Utilities.W / 21) * 2.5);
         imageTV.fitHeightProperty().setValue((Utilities.H / 21) * 2.5);

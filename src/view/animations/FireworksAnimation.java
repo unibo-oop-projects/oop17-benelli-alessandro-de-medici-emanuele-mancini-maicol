@@ -27,7 +27,7 @@ public class FireworksAnimation {
 
     public FireworksAnimation(final int wTile, final int hTile, final double startX, final double startY,
             final int duration) {
-        fireworksImage = new ImageView(new Image("file:res/fireworksAnimationFrame/FireworksFrame.png"));
+        fireworksImage = new ImageView(new Image("/fireworksAnimationFrame/fireworksFrame.png"));
         r = new Random();
         colorAdjust = new ColorAdjust();
         setFireworksImageDimension(wTile, hTile);

@@ -39,7 +39,7 @@ public class PauseMenu {
         final Button gameBtn = new Button("Back to game");
         final Button menuBtn = new Button("Back to menu");
         final VBox buttonContainer = new VBox();
-        final ImageView backgroundPauseMenu = new ImageView(new Image("file:res/images/backgroundPauseMenu.png"));
+        final ImageView backgroundPauseMenu = new ImageView(new Image("/images/backgroundPauseMenu.png"));
         volumeSlider = new Slider();
         final FadeTransition buttonContainerFadeIn = new FadeTransition(Duration.millis(1000), buttonContainer);
 
@@ -109,7 +109,7 @@ public class PauseMenu {
         menuBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
             @Override
             public void handle(final MouseEvent e) {
-                SoundManager.get().startEffect("res/songs/buttonSound.mp3");
+                SoundManager.get().startEffect("/songs/buttonSound.mp3");
             }
         });
 
@@ -126,7 +126,7 @@ public class PauseMenu {
         gameBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
             @Override
             public void handle(final MouseEvent e) {
-                SoundManager.get().startEffect("res/songs/buttonSound.mp3");
+                SoundManager.get().startEffect("/songs/buttonSound.mp3");
             }
         });
     }

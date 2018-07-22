@@ -20,6 +20,7 @@ public class PlayerPath {
     }
 
     public void checkPath() {
+        System.out.println("clearpath");
         for (int i = 0; i < (playerPositions.size() - 1); i++) {
             if (playerPositions.get(i).equals(Player.get().getPlayerPosition())) {
                 GameStatus.get().gameOver();
@@ -33,6 +34,7 @@ public class PlayerPath {
 
     public void checkVictory() {
         if (playerPositions.containsAll(LevelManager.get().chooseLevel().getPlayableMap())) {
+            System.out.println("checkvictory");
             GameStatus.get().success();
         } else {
             GameStatus.get().gameOver();

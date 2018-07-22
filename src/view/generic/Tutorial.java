@@ -27,7 +27,7 @@ public class Tutorial {
     public Tutorial() {
         final StackPane root = new StackPane();
         tutorialScene = new Scene(root);
-        final ImageView backgroundImg = new ImageView(new Image("file:res/images/tutorial.png"));
+        final ImageView backgroundImg = new ImageView(new Image("/images/tutorial.png"));
         final Button continueBtn = new Button("Continue");
         final VBox buttonContainer = new VBox();
         final FadeTransition buttonContainerFadeIn = new FadeTransition(Duration.millis(1500), buttonContainer);
@@ -75,7 +75,7 @@ public class Tutorial {
         continueBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
             @Override
             public void handle(final MouseEvent e) {
-                SoundManager.get().startEffect("res/songs/buttonSound.mp3");
+                SoundManager.get().startEffect("/songs/buttonSound.mp3");
             }
         });
     }

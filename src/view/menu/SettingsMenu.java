@@ -31,7 +31,7 @@ public class SettingsMenu {
         settingsScene = new Scene(root);
         final Button returnBtn = new Button("Back to menu");
         final VBox buttonContainer = new VBox();
-        final ImageView backgroundSettingsMenu = new ImageView(new Image("file:res/images/backgroundSettingsMenu.png"));
+        final ImageView backgroundSettingsMenu = new ImageView(new Image("/images/backgroundSettingsMenu.png"));
         volumeSlider = new Slider();
         final FadeTransition buttonContainerFadeIn = new FadeTransition(Duration.millis(1000), buttonContainer);
 
@@ -87,7 +87,7 @@ public class SettingsMenu {
         returnBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
             @Override
             public void handle(final MouseEvent e) {
-                SoundManager.get().startEffect("res/songs/buttonSound.mp3");
+                SoundManager.get().startEffect("/songs/buttonSound.mp3");
             }
         });
     }

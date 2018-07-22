@@ -18,7 +18,7 @@ public class PlayerGraphic {
     private static Animation character;
     
     public PlayerGraphic() {
-        charFrames = new ImageView(new Image("file:res/charAnimationFrame/charMovement.png"));
+        charFrames = new ImageView(new Image("/charAnimationFrame/charMovement.png"));
     }
 
     public void charUp(final double duration) {

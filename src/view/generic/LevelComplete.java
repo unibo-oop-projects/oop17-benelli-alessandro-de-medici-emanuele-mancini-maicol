@@ -33,8 +33,8 @@ public class LevelComplete {
     public LevelComplete() {
         final StackPane root = new StackPane();
         levelCompleteScene = new Scene(root);
-        this.backgroundImg = new ImageView(new Image("file:res/levelOne/levelOne.png"));
-        final ImageView logoLevelComplete = new ImageView(new Image("file:res/images/levelCompleteLogo.png"));
+        this.backgroundImg = new ImageView(new Image("/levelOne/levelOne.png"));
+        final ImageView logoLevelComplete = new ImageView(new Image("/images/levelCompleteLogo.png"));
         final Button continueBtn = new Button("Continue");
         final Button menuBtn = new Button("Back to menu");
         final HBox buttonContainer = new HBox();
@@ -102,7 +102,7 @@ public class LevelComplete {
         menuBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
             @Override
             public void handle(final MouseEvent e) {
-                SoundManager.get().startEffect("res/songs/buttonSound.mp3");
+                SoundManager.get().startEffect("/songs/buttonSound.mp3");
             }
         });
 
@@ -122,7 +122,7 @@ public class LevelComplete {
         continueBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
             @Override
             public void handle(final MouseEvent e) {
-                SoundManager.get().startEffect("res/songs/buttonSound.mp3");
+                SoundManager.get().startEffect("/songs/buttonSound.mp3");
             }
         });
     }
@@ -136,7 +136,7 @@ public class LevelComplete {
     }
 
     public void soundStart() {
-        SoundManager.get().startMusic("res/songs/levelComplete.mp3", false);
+        SoundManager.get().startMusic("/songs/levelComplete.mp3", false);
     }
 
     public String getBackgroundImgPath() {

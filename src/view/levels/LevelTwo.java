@@ -17,26 +17,26 @@ public class LevelTwo extends Level {
     public LevelTwo() {
         super();
 
-        final OneDirectionAnimation movingShip = new OneDirectionAnimation("file:res/images/ship.png", 3.5, 3.5,
+        final OneDirectionAnimation movingShip = new OneDirectionAnimation("/images/ship.png", 3.5, 3.5,
                 Utilities.W / 2.4, Utilities.H / 1.4, 0, 20000000);
-        final OneDirectionAnimation movingWaterFlowers = new OneDirectionAnimation("file:res/images/waterFlowers.png",
+        final OneDirectionAnimation movingWaterFlowers = new OneDirectionAnimation("/images/waterFlowers.png",
                 21, 21, Utilities.W / 3.5, Utilities.H / 1.15, 0, 80000000);
         final MovingDownAnimation movingLeafOrange1 = new MovingDownAnimation(21, 21, Utilities.W / 5.5,
-                Utilities.H / 4, 3000, 120, "file:res/images/leafOrange.png");
+                Utilities.H / 4, 3000, 120, "/images/leafOrange.png");
         final MovingDownAnimation movingLeafOrange2 = new MovingDownAnimation(21, 21, Utilities.W / 1.2,
-                Utilities.H / 8, 4000, 120, "file:res/images/leafOrange.png");
+                Utilities.H / 8, 4000, 120, "/images/leafOrange.png");
         final MovingDownAnimation movingLeafOrange3 = new MovingDownAnimation(21, 21, Utilities.W / 1.15,
-                Utilities.H / 1.4, 4500, 120, "file:res/images/leafOrange.png");
+                Utilities.H / 1.4, 4500, 120, "/images/leafOrange.png");
 
-        obstacleFlowersPath = "file:res/obstacles/obstacleFlowers.png";
-        obstacleBushPath = "file:res/obstacles/obstacleBush.png";
-        obstacleBranchPath = "file:res/obstacles/obstacleBranch.png";
+        obstacleFlowersPath = "/obstacles/obstacleFlowers.png";
+        obstacleBushPath = "/obstacles/obstacleBush.png";
+        obstacleBranchPath = "/obstacles/obstacleBranch.png";
 
         setMapBounds(6, 14, 8, 11);
         setCharStartFinish(10, 13, 10, 6);
 
-        setBackground("file:res/levelTwo/levelTwo.png");
-        setTilePath("file:res/images/touchTile2.png");
+        setBackground("/levelTwo/levelTwo.png");
+        setTilePath("/images/touchTile2.png");
 
         PlayerGraphic.get().playerSetup(getCharStartCol(), getCharStartRow(), getGrid());
 

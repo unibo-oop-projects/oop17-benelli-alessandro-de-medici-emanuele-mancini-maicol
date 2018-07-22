@@ -15,19 +15,19 @@ public class LevelOne extends Level {
     public LevelOne() {
         super();
 
-        final OneDirectionAnimation movingShip = new OneDirectionAnimation("file:res/images/ship.png", 3.5, 3.5,
+        final OneDirectionAnimation movingShip = new OneDirectionAnimation("/images/ship.png", 3.5, 3.5,
                 Utilities.W / 2 - Utilities.W / 7, +Utilities.H / 12, 0, 20000000);
         final FishAnimation movingFish = new FishAnimation(36, 36, Utilities.H / 1.5, Utilities.H / 6, Utilities.W / 4,
                 Utilities.W / 6);
-        final OneDirectionAnimation movingWaterFlowers = new OneDirectionAnimation("file:res/images/waterFlowers.png",
+        final OneDirectionAnimation movingWaterFlowers = new OneDirectionAnimation("/images/waterFlowers.png",
                 21, 21, Utilities.W / 1.3, Utilities.H / 2, 0, 80000000);
-        obstacleBarrelPath = "file:res/obstacles/obstacleBarrel.png";
+        obstacleBarrelPath = "/obstacles/obstacleBarrel.png";
 
         setMapBounds(8, 12, 10, 14);
         setCharStartFinish(10, 16, 10, 8);
 
-        setBackground("file:res/levelOne/levelOne.png");
-        setTilePath("file:res/images/touchTile.png");
+        setBackground("/levelOne/levelOne.png");
+        setTilePath("/images/touchTile.png");
 
         PlayerGraphic.get().playerSetup(getCharStartCol(), getCharStartRow(), getGrid());
 

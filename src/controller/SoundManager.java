@@ -1,7 +1,6 @@
 package controller;
 
 import java.io.IOException;
-import java.nio.file.Paths;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 import utilities.UserPreferences;
@@ -18,7 +17,7 @@ public class SoundManager {
     public void startMusic(final String path, final boolean repeat) {
         if (!this.isPlaying) {
             this.isPlaying = true;
-            final Media music = new Media(Paths.get(path).toUri().toString());
+            final Media music = new Media(getClass().getResource(path).toExternalForm());
             this.musicPlayer = new MediaPlayer(music);
             if (repeat) {
                 this.musicPlayer.setCycleCount(MediaPlayer.INDEFINITE);
@@ -29,7 +28,7 @@ public class SoundManager {
     }
 
     public void startEffect(final String path) {
-        final Media effect = new Media(Paths.get(path).toUri().toString());
+        final Media effect = new Media(getClass().getResource(path).toExternalForm());
         this.effectPlayer = new MediaPlayer(effect);
         setEffectVolume();
         this.effectPlayer.play();

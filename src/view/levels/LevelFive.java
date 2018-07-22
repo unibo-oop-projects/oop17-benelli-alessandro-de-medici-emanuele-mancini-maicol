@@ -15,15 +15,15 @@ public class LevelFive extends Level {
     public LevelFive() {
         super();
 
-        obstacleTwisterTilePath = "file:res/obstacles/obstacleTwisterTile.png";
+        obstacleTwisterTilePath = "/obstacles/obstacleTwisterTile.png";
 
         setMapBounds(4, 16, 9, 14);
         setCharStartFinish(10, 15, 10, 7);
 
-        setBackground("file:res/levelFive/levelFive.png");
-        setTilePath("file:res/images/touchTile5.png");
+        setBackground("/levelFive/levelFive.png");
+        setTilePath("/images/touchTile5.png");
 
-        final ImageView imageTV1 = new ImageView(new Image("file:res/images/toTheMoon.gif"));
+        final ImageView imageTV1 = new ImageView(new Image("/images/toTheMoon.gif"));
 
         imageTV1.fitWidthProperty().setValue((Utilities.W / 21) * 1.7);
         imageTV1.fitHeightProperty().setValue((Utilities.H / 21) * 1.4);
@@ -31,7 +31,7 @@ public class LevelFive extends Level {
         imageTV1.setTranslateX((Utilities.W / 21) * 4.5);
         imageTV1.setTranslateY((Utilities.H / 21) * 5.3);
 
-        final ImageView imageTV2 = new ImageView(new Image("file:res/images/evangelion.gif"));
+        final ImageView imageTV2 = new ImageView(new Image("/images/evangelion.gif"));
 
         imageTV2.fitWidthProperty().setValue((Utilities.W / 21) * 1.05);
         imageTV2.fitHeightProperty().setValue((Utilities.H / 21) * 0.85);
@@ -39,7 +39,7 @@ public class LevelFive extends Level {
         imageTV2.setTranslateX((Utilities.W / 21) * 4.05);
         imageTV2.setTranslateY((Utilities.H / 21) * 2.7);
 
-        final ImageView imageTV3 = new ImageView(new Image("file:res/images/gameBoy.gif"));
+        final ImageView imageTV3 = new ImageView(new Image("/images/gameBoy.gif"));
 
         imageTV3.fitWidthProperty().setValue((Utilities.W / 21) * 1.5);
         imageTV3.fitHeightProperty().setValue((Utilities.H / 21) * 1.7);

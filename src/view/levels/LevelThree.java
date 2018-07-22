@@ -17,10 +17,10 @@ public class LevelThree extends Level {
     public LevelThree() {
         super();
 
-        final String snowBallPath = "file:res/images/snowBall.png";
-        obstacleBinPath = "file:res/obstacles/obstacleBinSnow.png";
-        obstacleBushPath = "file:res/obstacles/obstacleBushSnow.png";
-        obstacleBranchPath = "file:res/obstacles/obstacleBranchSnow.png";
+        final String snowBallPath = "/images/snowBall.png";
+        obstacleBinPath = "/obstacles/obstacleBinSnow.png";
+        obstacleBushPath = "/obstacles/obstacleBushSnow.png";
+        obstacleBranchPath = "/obstacles/obstacleBranchSnow.png";
 
         final FishAnimation noMovingFish = new FishAnimation(30, 30, Utilities.W / 3.5, Utilities.H / 3.5);
         final MovingDownAnimation snowBall1 = new MovingDownAnimation(28, 28, 1000, 0, snowBallPath);
@@ -47,8 +47,8 @@ public class LevelThree extends Level {
         setMapBounds(5, 15, 8, 11);
         setCharStartFinish(10, 13, 10, 6);
 
-        setBackground("file:res/levelThree/levelThree.png");
-        setTilePath("file:res/images/touchTile3.png");
+        setBackground("/levelThree/levelThree.png");
+        setTilePath("/images/touchTile3.png");
 
         PlayerGraphic.get().playerSetup(getCharStartCol(), getCharStartRow(), getGrid());
 

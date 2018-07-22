@@ -31,7 +31,7 @@ public class GameComplete {
     public GameComplete() {
         final StackPane root = new StackPane();
         levelCompleteScene = new Scene(root);
-        final ImageView backgroundImg = new ImageView(new Image("file:res/images/gameComplete.png"));
+        final ImageView backgroundImg = new ImageView(new Image("/images/gameComplete.png"));
         final Button restartBtn = new Button("Restart");
         final Button menuBtn = new Button("Back to menu");
         final HBox buttonContainer = new HBox();
@@ -94,7 +94,7 @@ public class GameComplete {
         menuBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
             @Override
             public void handle(final MouseEvent e) {
-                SoundManager.get().startEffect("res/songs/buttonSound.mp3");
+                SoundManager.get().startEffect("/songs/buttonSound.mp3");
             }
         });
 
@@ -114,7 +114,7 @@ public class GameComplete {
         restartBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
             @Override
             public void handle(final MouseEvent e) {
-                SoundManager.get().startEffect("res/songs/buttonSound.mp3");
+                SoundManager.get().startEffect("/songs/buttonSound.mp3");
             }
         });
     }
@@ -124,7 +124,7 @@ public class GameComplete {
     }
 
     public void soundStart() {
-        SoundManager.get().startMusic("res/songs/levelComplete.mp3", false);
+        SoundManager.get().startMusic("/songs/levelComplete.mp3", false);
     }
 
     public Scene getScene() {
