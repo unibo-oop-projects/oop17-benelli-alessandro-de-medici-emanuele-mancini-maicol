@@ -76,6 +76,7 @@ public class GameComplete {
         firework1.addFireworksImageToPane(root);
         firework2.addFireworksImageToPane(root);
         firework3.addFireworksImageToPane(root);
+        Score.get().addLeaderboardToPane(root);
 
         // menuBtn event
         menuBtn.setOnAction(new EventHandler<ActionEvent>() {
