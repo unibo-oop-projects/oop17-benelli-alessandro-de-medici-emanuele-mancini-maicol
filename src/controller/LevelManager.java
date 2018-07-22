@@ -15,27 +15,27 @@ public class LevelManager {
 
     public Level chooseLevel() {
         if (getLevelNumber() == 1) {
-            LevelOne.get().setStepSoundPath("/songs/stepSound.wav");
+            LevelOne.get().setStepSoundPath("/songs/stepSound.mp3");
             LevelOne.get().setMusicPath("/songs/levelOneMusic.mp3");
             return LevelOne.get();
         }
         if (getLevelNumber() == 2) {
-            LevelTwo.get().setStepSoundPath("/songs/stepGrass.wav");
+            LevelTwo.get().setStepSoundPath("/songs/stepGrass.mp3");
             LevelTwo.get().setMusicPath("/songs/levelTwoMusic.mp3");
             return LevelTwo.get();
         }
         if (getLevelNumber() == 3) {
-            LevelThree.get().setStepSoundPath("/songs/stepSnow.wav");
+            LevelThree.get().setStepSoundPath("/songs/stepSnow.mp3");
             LevelThree.get().setMusicPath("/songs/levelThreeMusic.mp3");
             return LevelThree.get();
         }
         if (getLevelNumber() == 4) {
-            LevelFour.get().setStepSoundPath("/songs/stepSound.wav");
+            LevelFour.get().setStepSoundPath("/songs/stepSound.mp3");
             LevelFour.get().setMusicPath("/songs/levelFourMusic.mp3");
             return LevelFour.get();
         }
         if (getLevelNumber() == 5) {
-            LevelFive.get().setStepSoundPath("/songs/stepSound.wav");
+            LevelFive.get().setStepSoundPath("/songs/stepSound.mp3");
             LevelFive.get().setMusicPath("/songs/levelFiveMusic.mp3");
             return LevelFive.get();
         }
