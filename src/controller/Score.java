@@ -111,36 +111,33 @@ public class Score {
             final FileReader fileReader = new FileReader(FILE);
             final BufferedReader bufferedReader = new BufferedReader(fileReader);
             scoresList.clear();
-            
+
             for (String line = bufferedReader.readLine(); line != null; line = bufferedReader.readLine()) {
                 scoresList.add(Double.parseDouble(line));
             }
-            
+
             fileReader.close();
             bufferedReader.close();
-        }catch(
+        } catch (
 
-    IOException e)
-    {
-        e.printStackTrace();
-    }
-
-    Collections.sort(scoresList);
-
-    for(
-    int i = 0;i<scoresList.size();i++)
-    {
-        if (scoresList.get(i).equals(time)) {
-            if (i == 0) {
-                textLeaderboard.setText("NEW RECORD!" + System.getProperty("line.separator") + "Time: "
-                        + decimalFormat.format(time) + " s");
-            } else {
-                textLeaderboard.setText("Position in leaderboard: " + (i + 1) + System.getProperty("line.separator")
-                        + "Time: " + decimalFormat.format(time) + " s");
-            }
-            textLeaderboard.setTextAlignment(TextAlignment.CENTER);
+        IOException e) {
+            e.printStackTrace();
         }
-    }
+
+        Collections.sort(scoresList);
+
+        for (int i = 0; i < scoresList.size(); i++) {
+            if (scoresList.get(i).equals(time)) {
+                if (i == 0) {
+                    textLeaderboard.setText("NEW RECORD!" + System.getProperty("line.separator") + "Time: "
+                            + decimalFormat.format(time) + " s");
+                } else {
+                    textLeaderboard.setText("Position in leaderboard: " + (i + 1) + System.getProperty("line.separator")
+                            + "Time: " + decimalFormat.format(time) + " s");
+                }
+                textLeaderboard.setTextAlignment(TextAlignment.CENTER);
+            }
+        }
     }
 
     private void saveFile() throws IOException {
@@ -151,7 +148,7 @@ public class Score {
             output.write(System.getProperty("line.separator") + Double.toString(time));
             output.close();
         } catch (IOException e) {
-            throw new IOException("Unable to save user settings");
+            throw new IOException("Unable to save score");
         }
     }
 
@@ -173,7 +170,7 @@ public class Score {
         try {
             FILE.createNewFile();
         } catch (IOException e) {
-            throw new IOException("An error occurred during the creation of the user settings' file");
+            throw new IOException("An error occurred during the creation of the score's file");
         }
     }
 
