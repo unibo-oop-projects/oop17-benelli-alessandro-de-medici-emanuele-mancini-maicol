@@ -27,7 +27,6 @@ public class GameStatus {
     }
 
     private void levelComplete() {
-        System.out.println("gamestatus levelcomplete");
         PlayerPath.get().clearPath();
         Obstacle.get().clearObstaclePositions();
         LevelComplete.get().setBackgroundImgPath(LevelManager.get().chooseLevel().getBackgroundPath());
