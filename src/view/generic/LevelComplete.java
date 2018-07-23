@@ -43,20 +43,16 @@ public class LevelComplete {
         final FireworksAnimation firework2 = new FireworksAnimation(7, 7, -Utilities.W / 4, Utilities.H / 5, 1500);
         final FireworksAnimation firework3 = new FireworksAnimation(10, 10, Utilities.W / 4, -Utilities.H / 6, 1700);
 
-        // Set CSS
         levelCompleteScene.getStylesheets().add(getClass().getResource("styleLevelComplete.css").toExternalForm());
         continueBtn.setId("continueBtn");
         menuBtn.setId("menuBtn");
 
-        // Set background dimensions
         backgroundImg.fitWidthProperty().bind(root.widthProperty());
         backgroundImg.fitHeightProperty().bind(root.heightProperty());
-        
-        // Set logo dimensions
+
         logoLevelComplete.fitWidthProperty().bind(root.widthProperty());
         logoLevelComplete.fitHeightProperty().bind(root.heightProperty());
 
-        // Set button dimensions
         continueBtn.setPrefWidth(Utilities.W / 3);
         continueBtn.setPrefHeight(Utilities.H / 28);
         continueBtn.setStyle(String.format("-fx-font-size: %dpx;", (int) (Utilities.H / 28)));
@@ -64,20 +60,16 @@ public class LevelComplete {
         menuBtn.setPrefHeight(Utilities.H / 28);
         menuBtn.setStyle(String.format("-fx-font-size: %dpx;", (int) (Utilities.H / 28)));
 
-        // Insert button
         buttonContainer.getChildren().addAll(menuBtn, continueBtn);
 
-        // Set buttons container settings
         buttonContainer.setAlignment(Pos.BOTTOM_CENTER);
         buttonContainer.setPadding(new Insets(0, Utilities.H / 84, Utilities.H / 84, Utilities.H / 84));
         buttonContainer.setSpacing(Utilities.H / 3);
 
-        // Set button container fade
         buttonContainerFadeIn.setFromValue(0.0);
         buttonContainerFadeIn.setToValue(1.0);
         buttonContainerFadeIn.play();
 
-        // Set Window
         root.getChildren().add(backgroundImg);
         root.getChildren().add(logoLevelComplete);
         root.getChildren().add(buttonContainer);
@@ -85,7 +77,6 @@ public class LevelComplete {
         firework2.addFireworksImageToPane(root);
         firework3.addFireworksImageToPane(root);
 
-        // menuBtn event
         menuBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(final ActionEvent e) {
@@ -106,7 +97,6 @@ public class LevelComplete {
             }
         });
 
-        // continueBtn event
         continueBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(final ActionEvent e) {

@@ -43,16 +43,13 @@ public class PauseMenu {
         volumeSlider = new Slider();
         final FadeTransition buttonContainerFadeIn = new FadeTransition(Duration.millis(1000), buttonContainer);
 
-        // Set CSS
         pauseScene.getStylesheets().add(getClass().getResource("stylePauseMenu.css").toExternalForm());
         menuBtn.setId("menuBtn");
         gameBtn.setId("gameBtn");
 
-        // Set background
         backgroundPauseMenu.fitWidthProperty().bind(root.widthProperty());
         backgroundPauseMenu.fitHeightProperty().bind(root.heightProperty());
 
-        // Set button
         menuBtn.setPrefWidth(Utilities.W / 3);
         menuBtn.setPrefHeight(Utilities.H / 12);
         menuBtn.setStyle(String.format("-fx-font-size: %dpx;", (int) (Utilities.H / 24)));
@@ -60,19 +57,16 @@ public class PauseMenu {
         gameBtn.setPrefHeight(Utilities.H / 12);
         gameBtn.setStyle(String.format("-fx-font-size: %dpx;", (int) (Utilities.H / 24)));
 
-        // ButtonContainer settings
         buttonContainer.getChildren().add(gameBtn);
         buttonContainer.getChildren().add(menuBtn);
         buttonContainer.setAlignment(Pos.BOTTOM_CENTER);
         buttonContainer.setPadding(new Insets(0, 0, Utilities.H / 3.5, 0));
         buttonContainer.setSpacing(Utilities.H / 40);
 
-        // ButtonContainer animation
         buttonContainerFadeIn.setFromValue(0.0);
         buttonContainerFadeIn.setToValue(1.0);
         buttonContainerFadeIn.play();
 
-        // Music volume slider
         volumeSlider.setMin(0);
         volumeSlider.setMax(1);
         volumeSlider.setMaxWidth(Utilities.W / 5);

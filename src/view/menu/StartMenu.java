@@ -47,17 +47,14 @@ public class StartMenu {
 
         SoundManager.get().startMusic("/songs/menuMusic.mp3", true);
 
-        // Set CSS
         menuScene.getStylesheets().add(getClass().getResource("styleStartMenu.css").toExternalForm());
         startBtn.setId("startBtn");
         settingsBtn.setId("settingsBtn");
         quitBtn.setId("quitBtn");
 
-        // Set background dimensions
         backgroundStartMenu.fitWidthProperty().bind(root.widthProperty());
         backgroundStartMenu.fitHeightProperty().bind(root.heightProperty());
 
-        // Set button dimensions
         startBtn.setPrefWidth(Utilities.W / 2);
         startBtn.setPrefHeight(Utilities.H / 6);
         startBtn.setStyle(String.format("-fx-font-size: %dpx;", (int) (Utilities.H / 12)));
@@ -68,10 +65,8 @@ public class StartMenu {
         quitBtn.setPrefHeight(Utilities.H / 12);
         quitBtn.setStyle(String.format("-fx-font-size: %dpx;", (int) (Utilities.H / 24)));
 
-        // Insert button
         buttonContainer.getChildren().addAll(startBtn, settingsBtn, quitBtn);
 
-        // Set buttons container settings
         buttonContainer.setAlignment(Pos.BOTTOM_CENTER);
         buttonContainer.setPadding(new Insets(0, 0, Utilities.H / 5, 0));
         buttonContainer.setSpacing(Utilities.H / 50);
@@ -95,7 +90,6 @@ public class StartMenu {
             }
         });
 
-        // settingsBtn event
         settingsBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(final ActionEvent e) {
@@ -104,7 +98,6 @@ public class StartMenu {
             }
         });
 
-        // quitBtn event
         quitBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(final ActionEvent e) {

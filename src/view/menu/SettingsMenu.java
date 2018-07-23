@@ -35,31 +35,25 @@ public class SettingsMenu {
         volumeSlider = new Slider();
         final FadeTransition buttonContainerFadeIn = new FadeTransition(Duration.millis(1000), buttonContainer);
 
-        // Set CSS
         settingsScene.getStylesheets().add(getClass().getResource("styleSettings.css").toExternalForm());
         returnBtn.setId("returnBtn");
 
-        // Set background
         backgroundSettingsMenu.fitWidthProperty().bind(root.widthProperty());
         backgroundSettingsMenu.fitHeightProperty().bind(root.heightProperty());
 
-        // Set button
         returnBtn.setPrefWidth(Utilities.W / 3);
         returnBtn.setPrefHeight(Utilities.H / 12);
         returnBtn.setStyle(String.format("-fx-font-size: %dpx;", (int) (Utilities.H / 24)));
 
-        // ButtonContainer settings
         buttonContainer.getChildren().add(returnBtn);
         buttonContainer.setAlignment(Pos.BOTTOM_CENTER);
         buttonContainer.setPadding(new Insets(0, 0, Utilities.H / 5, 0));
         buttonContainer.setSpacing(Utilities.H / 50);
 
-        // ButtonContainer animation
         buttonContainerFadeIn.setFromValue(0.0);
         buttonContainerFadeIn.setToValue(1.0);
         buttonContainerFadeIn.play();
 
-        // Music volume slider
         volumeSlider.setMin(0);
         volumeSlider.setMax(1);
         volumeSlider.setMaxWidth(Utilities.W / 5);
@@ -76,7 +70,6 @@ public class SettingsMenu {
         root.getChildren().add(buttonContainer);
         root.getChildren().add(volumeSlider);
 
-        // returnBtn event
         returnBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(final ActionEvent e) {
