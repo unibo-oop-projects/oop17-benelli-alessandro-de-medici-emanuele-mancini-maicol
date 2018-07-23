@@ -41,7 +41,7 @@ public class GameStatus {
         SceneManager.get().sceneSetter(LevelComplete.get().getScene());
     }
 
-    private void gameComplete() {
+    public void gameComplete() {
         PlayerPath.get().clearPath();
         Obstacle.get().clearObstaclePositions();
         Score.get().stopTimer();
