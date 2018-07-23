@@ -1,6 +1,6 @@
 package controller;
 
-import controller.player.PlayerPath;
+import controller.player.PlayerPathImpl;
 import model.obstacle.Obstacle;
 import utilities.Utilities;
 import view.generic.GameComplete;
@@ -14,7 +14,7 @@ public class GameStatus {
     private boolean gamePauseStatus;
 
     public void gameOver() {
-        PlayerPath.get().clearPath();
+        PlayerPathImpl.get().clearPath();
         Obstacle.get().clearObstaclePositions();
         Score.get().stopTimer();
         Score.get().resetTimer();
@@ -27,7 +27,7 @@ public class GameStatus {
     }
 
     private void levelComplete() {
-        PlayerPath.get().clearPath();
+        PlayerPathImpl.get().clearPath();
         Obstacle.get().clearObstaclePositions();
         LevelComplete.get().setBackgroundImgPath(LevelManager.get().chooseLevel().getBackgroundPath());
         LevelManager.get().chooseLevel().resetGrid();
@@ -41,8 +41,8 @@ public class GameStatus {
         SceneManager.get().sceneSetter(LevelComplete.get().getScene());
     }
 
-    public void gameComplete() {
-        PlayerPath.get().clearPath();
+    private void gameComplete() {
+        PlayerPathImpl.get().clearPath();
         Obstacle.get().clearObstaclePositions();
         Score.get().stopTimer();
         Score.get().leaderboard();

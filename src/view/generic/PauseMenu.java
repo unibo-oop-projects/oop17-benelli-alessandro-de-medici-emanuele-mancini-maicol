@@ -5,8 +5,8 @@ import controller.LevelManager;
 import controller.SceneManager;
 import controller.Score;
 import controller.SoundManager;
-import controller.player.PlayerInput;
-import controller.player.PlayerPath;
+import controller.player.PlayerInputImpl;
+import controller.player.PlayerPathImpl;
 import javafx.animation.FadeTransition;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
@@ -88,13 +88,13 @@ public class PauseMenu {
             @Override
             public void handle(final ActionEvent e) {
                 GameStatus.get().setGamePause(false);
-                PlayerPath.get().clearPath();
+                PlayerPathImpl.get().clearPath();
                 Obstacle.get().clearObstaclePositions();
                 Score.get().resetTimer();
                 LevelManager.get().resetLevelNumber();
                 SoundManager.get().stopMusic();
                 LevelManager.get().resetLevel();
-                PlayerInput.get().setRepeat(false);
+                PlayerInputImpl.get().setRepeat(false);
                 StartMenu.get().soundRestart();
                 SceneManager.get().sceneSetter(StartMenu.get().getScene());
             }

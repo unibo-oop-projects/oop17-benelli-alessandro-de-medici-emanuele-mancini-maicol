@@ -1,11 +1,11 @@
 package model.level;
 
-import controller.player.PlayerInput;
 import java.awt.Point;
 import java.util.ArrayList;
 import java.util.List;
 import controller.Score;
 import controller.SoundManager;
+import controller.player.PlayerInputImpl;
 import javafx.event.EventHandler;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
@@ -191,13 +191,13 @@ public class LevelImpl implements Level {
     protected void inputEvent() {
         this.getGameScene().setOnKeyPressed(new EventHandler<KeyEvent>() {
             public void handle(final KeyEvent event) {
-                PlayerInput.get().keyPressed(event);
+                PlayerInputImpl.get().keyPressed(event);
             }
         });
 
         this.getGameScene().setOnKeyReleased(new EventHandler<KeyEvent>() {
             public void handle(final KeyEvent event) {
-                PlayerInput.get().keyReleased(event);
+                PlayerInputImpl.get().keyReleased(event);
             }
         });
     }

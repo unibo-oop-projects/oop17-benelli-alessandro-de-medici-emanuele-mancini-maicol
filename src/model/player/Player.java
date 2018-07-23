@@ -7,7 +7,7 @@ import javafx.scene.image.ImageView;
 import model.obstacle.Obstacle;
 import view.PlayerGraphic;
 import controller.LevelManager;
-import controller.player.PlayerPath;
+import controller.player.PlayerPathImpl;
 import utilities.Utilities;
 
 public class Player {
@@ -48,8 +48,8 @@ public class Player {
     }
 
     private void updatePlayerPosition(final int x, final int y) {
-        if (!PlayerPath.get().checkBound(x, y) && !PlayerPath.get().checkObstacle(x, y)) {
-            PlayerPath.get().savePath();
+        if (!PlayerPathImpl.get().checkBound(x, y) && !PlayerPathImpl.get().checkObstacle(x, y)) {
+            PlayerPathImpl.get().savePath();
             LevelManager.get().chooseLevel().getGrid().getChildren().remove(PlayerGraphic.get().getCharFrames());
             LevelManager.get().chooseLevel().getGrid()
                     .add(new ImageView(new Image(LevelManager.get().chooseLevel().getTilePath(), Utilities.W / 22,
@@ -59,7 +59,7 @@ public class Player {
             LevelManager.get().chooseLevel().getGrid().add(PlayerGraphic.get().getCharFrames(), this.getCharacterX(),
                     this.getCharacterY());
             this.updateObstacleLayer();
-            PlayerPath.get().checkPath();
+            PlayerPathImpl.get().checkPath();
         }
     }
 

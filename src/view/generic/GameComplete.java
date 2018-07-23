@@ -4,7 +4,7 @@ import controller.LevelManager;
 import controller.SceneManager;
 import controller.Score;
 import controller.SoundManager;
-import controller.player.PlayerInput;
+import controller.player.PlayerInputImpl;
 import javafx.animation.FadeTransition;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
@@ -79,7 +79,7 @@ public class GameComplete {
                 LevelManager.get().resetLevelNumber();
                 SoundManager.get().stopMusic();
                 LevelManager.get().resetLevel();
-                PlayerInput.get().setRepeat(false);
+                PlayerInputImpl.get().setRepeat(false);
                 StartMenu.get().soundRestart();
                 SceneManager.get().sceneSetter(StartMenu.get().getScene());
             }
@@ -97,7 +97,7 @@ public class GameComplete {
             public void handle(final ActionEvent e) {
                 SoundManager.get().stopMusic();
                 LevelManager.get().resetLevel();
-                PlayerInput.get().setRepeat(false);
+                PlayerInputImpl.get().setRepeat(false);
                 LevelManager.get().chooseLevel().playMusic();
                 Score.get().startScore();
                 SceneManager.get().sceneSetter(LevelManager.get().chooseLevel().getGameScene());
