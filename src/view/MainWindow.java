@@ -3,6 +3,7 @@ package view;
 import controller.SceneManager;
 import controller.SoundManager;
 import javafx.application.Application;
+import javafx.scene.image.Image;
 import javafx.stage.Stage;
 import utilities.Utilities;
 import view.menu.StartMenu;
@@ -16,6 +17,7 @@ public class MainWindow extends Application {
 
         SoundManager.get().loadSoundVolume();
         
+        defaultStage.getIcons().add(new Image("images/icon.png", 100, 100, false, false));
         defaultStage.setTitle("Watch Your Way");
         defaultStage.setWidth(Utilities.W);
         defaultStage.setHeight(Utilities.H);
