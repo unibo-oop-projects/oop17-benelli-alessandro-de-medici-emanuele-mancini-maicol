@@ -6,43 +6,43 @@ import javafx.scene.Scene;
 import javafx.scene.layout.GridPane;
 
 public interface Level {
-    public void resetGrid();
+    void resetGrid();
 
-    public Scene getGameScene();
+    Scene getGameScene();
 
-    public GridPane getGrid();
+    GridPane getGrid();
 
-    public String getTilePath();
+    String getTilePath();
 
-    public String getBackgroundPath();
+    String getBackgroundPath();
 
-    public List<Point> getPlayableMap();
+    List<Point> getPlayableMap();
 
-    public void printPlayableMap();
+    void printPlayableMap();
 
-    public Point getEndPosition();
+    Point getEndPosition();
 
-    public int getMapBoundMaxX();
+    int getMapBoundMaxX();
 
-    public int getMapBoundMinX();
+    int getMapBoundMinX();
 
-    public int getMapBoundMaxY();
+    int getMapBoundMaxY();
 
-    public int getMapBoundMinY();
+    int getMapBoundMinY();
 
-    public int getCharStartCol();
+    int getCharStartCol();
 
-    public int getCharStartRow();
+    int getCharStartRow();
 
-    public int getCharFinishCol();
+    int getCharFinishCol();
 
-    public int getCharFinishRow();
+    int getCharFinishRow();
 
-    public String getStepSoundPath();
+    String getStepSoundPath();
 
-    public void setStepSoundPath(final String stepSoundPath);
+    void setStepSoundPath(final String stepSoundPath);
 
-    public void setMusicPath(final String musicPath);
+    void setMusicPath(final String musicPath);
 
-    public void playMusic();
+    void playMusic();
 }
