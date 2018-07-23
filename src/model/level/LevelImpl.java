@@ -17,7 +17,7 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.RowConstraints;
 import model.obstacle.Obstacle;
 
-public class LevelImpl {
+public class LevelImpl implements Level {
 
     protected AnchorPane root;
     protected Scene gameScene;
