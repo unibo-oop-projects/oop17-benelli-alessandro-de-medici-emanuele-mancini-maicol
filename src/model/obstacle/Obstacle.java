@@ -12,7 +12,11 @@ import utilities.Utilities;
 public class Obstacle {
 
     private static final Obstacle SINGLETON = new Obstacle();
-    private static Map<Point, ImageView> obstaclePositions = new HashMap<Point, ImageView>();
+    private Map<Point, ImageView> obstaclePositions;
+    
+    public Obstacle() {
+        this.obstaclePositions = new HashMap<Point, ImageView>();
+    }
 
     public void addObstacleToGrid(final String filePath, final double width, final double height, final int col,
             final int row, final GridPane grid) {
@@ -21,15 +25,15 @@ public class Obstacle {
         setImage.setFitHeight((double) Utilities.H / height);
         GridPane.setValignment(setImage, VPos.BOTTOM);
         grid.add(setImage, col, row);
-        obstaclePositions.put(new Point(col, row), setImage);
+        this.obstaclePositions.put(new Point(col, row), setImage);
     }
 
     public Map<Point, ImageView> getObstaclePositions() {
-        return obstaclePositions;
+        return this.obstaclePositions;
     }
 
     public void clearObstaclePositions() {
-        obstaclePositions.clear();
+        this.obstaclePositions.clear();
     }
 
     public static Obstacle get() {

@@ -2,6 +2,7 @@ package view.levels;
 
 import controller.Score;
 import model.level.Level;
+import model.obstacle.Obstacle;
 import utilities.Utilities;
 import view.PlayerGraphic;
 import view.animations.FishAnimation;
@@ -18,9 +19,6 @@ public class LevelThree extends Level {
         super();
 
         final String snowBallPath = "/images/snowBall.png";
-        obstacleBinPath = "/obstacles/obstacleBinSnow.png";
-        obstacleBushPath = "/obstacles/obstacleBushSnow.png";
-        obstacleBranchPath = "/obstacles/obstacleBranchSnow.png";
 
         final FishAnimation noMovingFish = new FishAnimation(30, 30, Utilities.W / 3.5, Utilities.H / 3.5);
         final MovingDownAnimation snowBall1 = new MovingDownAnimation(28, 28, 1000, 0, snowBallPath);
@@ -44,64 +42,68 @@ public class LevelThree extends Level {
         final MovingDownAnimation snowBall19 = new MovingDownAnimation(28, 28, 1900, 0, snowBallPath);
         final MovingDownAnimation snowBall20 = new MovingDownAnimation(28, 28, 1950, 0, snowBallPath);
 
-        setMapBounds(5, 15, 8, 11);
-        setCharStartFinish(10, 13, 10, 6);
+        this.obstacleBinPath = "/obstacles/obstacleBinSnow.png";
+        this.obstacleBushPath = "/obstacles/obstacleBushSnow.png";
+        this.obstacleBranchPath = "/obstacles/obstacleBranchSnow.png";
 
-        setBackground("/levelThree/levelThree.png");
-        setTilePath("/images/touchTile3.png");
+        this.setMapBounds(5, 15, 8, 11);
+        this.setCharStartFinish(10, 13, 10, 6);
 
-        PlayerGraphic.get().playerSetup(getCharStartCol(), getCharStartRow(), getGrid());
+        this.setBackground("/levelThree/levelThree.png");
+        this.setTilePath("/images/touchTile3.png");
 
-        obstacle.addObstacleToGrid(obstacleBushPath, 21, 21, 7, 11, getGrid());
-        obstacle.addObstacleToGrid(obstacleBranchPath, 21, 21, 13, 11, getGrid());
-        obstacle.addObstacleToGrid(obstacleBranchPath, 21, 21, 10, 9, getGrid());
-        obstacle.addObstacleToGrid(obstacleBushPath, 21, 21, 13, 9, getGrid());
-        obstacle.addObstacleToGrid(obstacleBranchPath, 21, 21, 14, 9, getGrid());
-        obstacle.addObstacleToGrid(obstacleBinPath, 21, 11.5, 9, 8, getGrid());
+        PlayerGraphic.get().playerSetup(this.getCharStartCol(), this.getCharStartRow(), this.getGrid());
 
-        setPlayableMap();
+        Obstacle.get().addObstacleToGrid(this.obstacleBushPath, 21, 21, 7, 11, this.getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleBranchPath, 21, 21, 13, 11, this.getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleBranchPath, 21, 21, 10, 9, this.getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleBushPath, 21, 21, 13, 9, this.getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleBranchPath, 21, 21, 14, 9, this.getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleBinPath, 21, 11.5, 9, 8, this.getGrid());
 
-        root.getChildren().add(background);
-        noMovingFish.addFishImageToPane(root);
-        root.getChildren().add(getGrid());
-        snowBall1.addMovingDownImageToPane(root);
-        snowBall2.addMovingDownImageToPane(root);
-        snowBall3.addMovingDownImageToPane(root);
-        snowBall4.addMovingDownImageToPane(root);
-        snowBall5.addMovingDownImageToPane(root);
-        snowBall6.addMovingDownImageToPane(root);
-        snowBall7.addMovingDownImageToPane(root);
-        snowBall8.addMovingDownImageToPane(root);
-        snowBall9.addMovingDownImageToPane(root);
-        snowBall10.addMovingDownImageToPane(root);
-        snowBall11.addMovingDownImageToPane(root);
-        snowBall12.addMovingDownImageToPane(root);
-        snowBall13.addMovingDownImageToPane(root);
-        snowBall14.addMovingDownImageToPane(root);
-        snowBall15.addMovingDownImageToPane(root);
-        snowBall16.addMovingDownImageToPane(root);
-        snowBall17.addMovingDownImageToPane(root);
-        snowBall18.addMovingDownImageToPane(root);
-        snowBall19.addMovingDownImageToPane(root);
-        snowBall20.addMovingDownImageToPane(root);
-        Score.get().addScoreToPane(root);
+        this.setPlayableMap();
 
-        inputEvent();
+        this.root.getChildren().add(this.background);
+        noMovingFish.addFishImageToPane(this.root);
+        this.root.getChildren().add(this.getGrid());
+        snowBall1.addMovingDownImageToPane(this.root);
+        snowBall2.addMovingDownImageToPane(this.root);
+        snowBall3.addMovingDownImageToPane(this.root);
+        snowBall4.addMovingDownImageToPane(this.root);
+        snowBall5.addMovingDownImageToPane(this.root);
+        snowBall6.addMovingDownImageToPane(this.root);
+        snowBall7.addMovingDownImageToPane(this.root);
+        snowBall8.addMovingDownImageToPane(this.root);
+        snowBall9.addMovingDownImageToPane(this.root);
+        snowBall10.addMovingDownImageToPane(this.root);
+        snowBall11.addMovingDownImageToPane(this.root);
+        snowBall12.addMovingDownImageToPane(this.root);
+        snowBall13.addMovingDownImageToPane(this.root);
+        snowBall14.addMovingDownImageToPane(this.root);
+        snowBall15.addMovingDownImageToPane(this.root);
+        snowBall16.addMovingDownImageToPane(this.root);
+        snowBall17.addMovingDownImageToPane(this.root);
+        snowBall18.addMovingDownImageToPane(this.root);
+        snowBall19.addMovingDownImageToPane(this.root);
+        snowBall20.addMovingDownImageToPane(this.root);
+        Score.get().addScoreToPane(this.root);
+
+        this.inputEvent();
     }
 
     public void resetLevelThree() {
-        PlayerGraphic.get().playerSetup(getCharStartCol(), getCharStartRow(), getGrid());
+        PlayerGraphic.get().playerSetup(this.getCharStartCol(), this.getCharStartRow(), this.getGrid());
 
-        obstacle.addObstacleToGrid(obstacleBushPath, 21, 21, 7, 11, getGrid());
-        obstacle.addObstacleToGrid(obstacleBranchPath, 21, 21, 13, 11, getGrid());
-        obstacle.addObstacleToGrid(obstacleBranchPath, 21, 21, 10, 9, getGrid());
-        obstacle.addObstacleToGrid(obstacleBushPath, 21, 21, 13, 9, getGrid());
-        obstacle.addObstacleToGrid(obstacleBranchPath, 21, 21, 14, 9, getGrid());
-        obstacle.addObstacleToGrid(obstacleBinPath, 21, 11.5, 9, 8, getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleBushPath, 21, 21, 7, 11, this.getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleBranchPath, 21, 21, 13, 11, this.getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleBranchPath, 21, 21, 10, 9, this.getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleBushPath, 21, 21, 13, 9, this.getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleBranchPath, 21, 21, 14, 9, this.getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleBinPath, 21, 11.5, 9, 8, this.getGrid());
 
-        Score.get().addScoreToPane(root);
+        Score.get().addScoreToPane(this.root);
 
-        root.getChildren().add(getGrid());
+        this.root.getChildren().add(this.getGrid());
     }
 
     public static LevelThree get() {
