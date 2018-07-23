@@ -57,7 +57,7 @@ public class GameStatus {
 
     public void gamePause() {
         Score.get().stopTimer();
-        setGamePause(true);
+        this.setGamePause(true);
         SoundManager.get().stopEffect();
         PauseMenu.get().updateVolumeSlider();
         SceneManager.get().sceneSetter(PauseMenu.get().getScene());
@@ -65,12 +65,12 @@ public class GameStatus {
 
     public void success() {
         if (LevelManager.get().getLevelNumber() == Utilities.TOTAL_LEVELS) {
-            gameComplete();
+            this.gameComplete();
         } else {
-            levelComplete();
+            this.levelComplete();
         }
     }
-    
+
     public boolean isGamePause() {
         return this.gamePauseStatus;
     }
