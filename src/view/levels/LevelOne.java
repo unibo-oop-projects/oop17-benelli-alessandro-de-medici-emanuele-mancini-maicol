@@ -2,6 +2,7 @@ package view.levels;
 
 import controller.Score;
 import model.level.Level;
+import model.obstacle.Obstacle;
 import utilities.Utilities;
 import view.PlayerGraphic;
 import view.animations.FishAnimation;
@@ -21,48 +22,49 @@ public class LevelOne extends Level {
                 Utilities.W / 6);
         final OneDirectionAnimation movingWaterFlowers = new OneDirectionAnimation("/images/waterFlowers.png",
                 21, 21, Utilities.W / 1.3, Utilities.H / 2, 0, 80000000);
-        obstacleBarrelPath = "/obstacles/obstacleBarrel.png";
+        
+        this.obstacleBarrelPath = "/obstacles/obstacleBarrel.png";
 
-        setMapBounds(8, 12, 10, 14);
-        setCharStartFinish(10, 16, 10, 8);
+        this.setMapBounds(8, 12, 10, 14);
+        this.setCharStartFinish(10, 16, 10, 8);
 
-        setBackground("/levelOne/levelOne.png");
-        setTilePath("/images/touchTile.png");
+        this.setBackground("/levelOne/levelOne.png");
+        this.setTilePath("/images/touchTile.png");
 
-        PlayerGraphic.get().playerSetup(getCharStartCol(), getCharStartRow(), getGrid());
+        PlayerGraphic.get().playerSetup(this.getCharStartCol(), this.getCharStartRow(), this.getGrid());
 
-        obstacle.addObstacleToGrid(obstacleBarrelPath, 21, 14.61, 11, 14, getGrid());
-        obstacle.addObstacleToGrid(obstacleBarrelPath, 21, 14.61, 12, 14, getGrid());
-        obstacle.addObstacleToGrid(obstacleBarrelPath, 21, 14.61, 10, 12, getGrid());
-        obstacle.addObstacleToGrid(obstacleBarrelPath, 21, 14.61, 11, 12, getGrid());
-        obstacle.addObstacleToGrid(obstacleBarrelPath, 21, 14.61, 8, 10, getGrid());
-        obstacle.addObstacleToGrid(obstacleBarrelPath, 21, 14.61, 9, 10, getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleBarrelPath, 21, 14.61, 11, 14, this.getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleBarrelPath, 21, 14.61, 12, 14, this.getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleBarrelPath, 21, 14.61, 10, 12, this.getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleBarrelPath, 21, 14.61, 11, 12, this.getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleBarrelPath, 21, 14.61, 8, 10, this.getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleBarrelPath, 21, 14.61, 9, 10, this.getGrid());
 
-        setPlayableMap();
+        this.setPlayableMap();
 
-        root.getChildren().add(background);
-        movingShip.addOneDirectionImageToPane(root);
-        movingFish.addFishImageToPane(root);
-        movingWaterFlowers.addOneDirectionImageToPane(root);
-        root.getChildren().add(getGrid());
-        Score.get().addScoreToPane(root);
+        this.root.getChildren().add(this.background);
+        movingShip.addOneDirectionImageToPane(this.root);
+        movingFish.addFishImageToPane(this.root);
+        movingWaterFlowers.addOneDirectionImageToPane(this.root);
+        this.root.getChildren().add(this.getGrid());
+        Score.get().addScoreToPane(this.root);
 
-        inputEvent();
+        this.inputEvent();
     }
 
     public void resetLevelOne() {
-        PlayerGraphic.get().playerSetup(getCharStartCol(), getCharStartRow(), getGrid());
+        PlayerGraphic.get().playerSetup(this.getCharStartCol(), this.getCharStartRow(), this.getGrid());
 
-        obstacle.addObstacleToGrid(obstacleBarrelPath, 21, 14.61, 11, 14, getGrid());
-        obstacle.addObstacleToGrid(obstacleBarrelPath, 21, 14.61, 12, 14, getGrid());
-        obstacle.addObstacleToGrid(obstacleBarrelPath, 21, 14.61, 10, 12, getGrid());
-        obstacle.addObstacleToGrid(obstacleBarrelPath, 21, 14.61, 11, 12, getGrid());
-        obstacle.addObstacleToGrid(obstacleBarrelPath, 21, 14.61, 8, 10, getGrid());
-        obstacle.addObstacleToGrid(obstacleBarrelPath, 21, 14.61, 9, 10, getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleBarrelPath, 21, 14.61, 11, 14, this.getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleBarrelPath, 21, 14.61, 12, 14, this.getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleBarrelPath, 21, 14.61, 10, 12, this.getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleBarrelPath, 21, 14.61, 11, 12, this.getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleBarrelPath, 21, 14.61, 8, 10, this.getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleBarrelPath, 21, 14.61, 9, 10, this.getGrid());
 
-        Score.get().addScoreToPane(root);
+        Score.get().addScoreToPane(this.root);
 
-        root.getChildren().add(getGrid());
+        this.root.getChildren().add(this.getGrid());
     }
 
     public static LevelOne get() {

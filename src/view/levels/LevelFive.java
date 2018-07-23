@@ -4,6 +4,7 @@ import controller.Score;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import model.level.Level;
+import model.obstacle.Obstacle;
 import utilities.Utilities;
 import view.PlayerGraphic;
 
@@ -14,14 +15,6 @@ public class LevelFive extends Level {
 
     public LevelFive() {
         super();
-
-        obstacleTwisterTilePath = "/obstacles/obstacleTwisterTile.png";
-
-        setMapBounds(4, 16, 9, 14);
-        setCharStartFinish(10, 15, 10, 7);
-
-        setBackground("/levelFive/levelFive.png");
-        setTilePath("/images/touchTile5.png");
 
         final ImageView imageTV1 = new ImageView(new Image("/images/toTheMoon.gif"));
 
@@ -47,75 +40,71 @@ public class LevelFive extends Level {
         imageTV3.setTranslateX((Utilities.W / 21) * 1.95);
         imageTV3.setTranslateY((Utilities.H / 21) * 1.9);
 
-        PlayerGraphic.get().playerSetup(getCharStartCol(), getCharStartRow(), getGrid());
+        this.obstacleTwisterTilePath = "/obstacles/obstacleTwisterTile.png";
 
-        obstacle.addObstacleToGrid(obstacleTwisterTilePath, 21, 21, 4, 14, getGrid());
-        obstacle.addObstacleToGrid(obstacleTwisterTilePath, 21, 21, 5, 14, getGrid());
+        this.setMapBounds(4, 16, 9, 14);
+        this.setCharStartFinish(10, 15, 10, 7);
 
-        obstacle.addObstacleToGrid(obstacleTwisterTilePath, 21, 21, 9, 14, getGrid());
-        obstacle.addObstacleToGrid(obstacleTwisterTilePath, 21, 21, 11, 14, getGrid());
+        this.setBackground("/levelFive/levelFive.png");
+        this.setTilePath("/images/touchTile5.png");
 
-        obstacle.addObstacleToGrid(obstacleTwisterTilePath, 21, 21, 16, 14, getGrid());
-        obstacle.addObstacleToGrid(obstacleTwisterTilePath, 21, 21, 8, 12, getGrid());
+        PlayerGraphic.get().playerSetup(this.getCharStartCol(), this.getCharStartRow(), this.getGrid());
 
-        obstacle.addObstacleToGrid(obstacleTwisterTilePath, 21, 21, 10, 12, getGrid());
-        obstacle.addObstacleToGrid(obstacleTwisterTilePath, 21, 21, 10, 11, getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 4, 14, this.getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 5, 14, this.getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 9, 14, this.getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 11, 14, this.getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 16, 14, this.getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 8, 12, this.getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 10, 12, this.getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 10, 11, this.getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 13, 12, this.getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 14, 12, this.getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 13, 11, this.getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 14, 11, this.getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 5, 11, this.getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 6, 11, this.getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 5, 10, this.getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 6, 10, this.getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 16, 11, this.getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 13, 9, this.getGrid());
 
-        obstacle.addObstacleToGrid(obstacleTwisterTilePath, 21, 21, 13, 12, getGrid());
-        obstacle.addObstacleToGrid(obstacleTwisterTilePath, 21, 21, 14, 12, getGrid());
-        obstacle.addObstacleToGrid(obstacleTwisterTilePath, 21, 21, 13, 11, getGrid());
-        obstacle.addObstacleToGrid(obstacleTwisterTilePath, 21, 21, 14, 11, getGrid());
+        this.setPlayableMap();
 
-        obstacle.addObstacleToGrid(obstacleTwisterTilePath, 21, 21, 5, 11, getGrid());
-        obstacle.addObstacleToGrid(obstacleTwisterTilePath, 21, 21, 6, 11, getGrid());
-        obstacle.addObstacleToGrid(obstacleTwisterTilePath, 21, 21, 5, 10, getGrid());
-        obstacle.addObstacleToGrid(obstacleTwisterTilePath, 21, 21, 6, 10, getGrid());
+        this.root.getChildren().add(imageTV1);
+        this.root.getChildren().add(imageTV2);
+        this.root.getChildren().add(imageTV3);
+        this.root.getChildren().add(this.background);
+        this.root.getChildren().add(this.getGrid());
+        Score.get().addScoreToPane(this.root);
 
-        obstacle.addObstacleToGrid(obstacleTwisterTilePath, 21, 21, 16, 11, getGrid());
-        obstacle.addObstacleToGrid(obstacleTwisterTilePath, 21, 21, 13, 9, getGrid());
-
-        setPlayableMap();
-
-        root.getChildren().add(imageTV1);
-        root.getChildren().add(imageTV2);
-        root.getChildren().add(imageTV3);
-        root.getChildren().add(background);
-        root.getChildren().add(getGrid());
-        Score.get().addScoreToPane(root);
-
-        inputEvent();
+        this.inputEvent();
     }
 
     public void resetLevelFive() {
-        PlayerGraphic.get().playerSetup(getCharStartCol(), getCharStartRow(), getGrid());
+        PlayerGraphic.get().playerSetup(this.getCharStartCol(), this.getCharStartRow(), this.getGrid());
 
-        obstacle.addObstacleToGrid(obstacleTwisterTilePath, 21, 21, 4, 14, getGrid());
-        obstacle.addObstacleToGrid(obstacleTwisterTilePath, 21, 21, 5, 14, getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 4, 14, this.getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 5, 14, this.getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 9, 14, this.getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 11, 14, this.getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 16, 14, this.getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 8, 12, this.getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 10, 12, this.getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 10, 11, this.getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 13, 12, this.getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 14, 12, this.getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 13, 11, this.getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 14, 11, this.getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 5, 11, this.getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 6, 11, this.getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 5, 10, this.getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 6, 10, this.getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 16, 11, this.getGrid());
+        Obstacle.get().addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 13, 9, this.getGrid());
 
-        obstacle.addObstacleToGrid(obstacleTwisterTilePath, 21, 21, 9, 14, getGrid());
-        obstacle.addObstacleToGrid(obstacleTwisterTilePath, 21, 21, 11, 14, getGrid());
-
-        obstacle.addObstacleToGrid(obstacleTwisterTilePath, 21, 21, 16, 14, getGrid());
-        obstacle.addObstacleToGrid(obstacleTwisterTilePath, 21, 21, 8, 12, getGrid());
-
-        obstacle.addObstacleToGrid(obstacleTwisterTilePath, 21, 21, 10, 12, getGrid());
-        obstacle.addObstacleToGrid(obstacleTwisterTilePath, 21, 21, 10, 11, getGrid());
-
-        obstacle.addObstacleToGrid(obstacleTwisterTilePath, 21, 21, 13, 12, getGrid());
-        obstacle.addObstacleToGrid(obstacleTwisterTilePath, 21, 21, 14, 12, getGrid());
-        obstacle.addObstacleToGrid(obstacleTwisterTilePath, 21, 21, 13, 11, getGrid());
-        obstacle.addObstacleToGrid(obstacleTwisterTilePath, 21, 21, 14, 11, getGrid());
-
-        obstacle.addObstacleToGrid(obstacleTwisterTilePath, 21, 21, 5, 11, getGrid());
-        obstacle.addObstacleToGrid(obstacleTwisterTilePath, 21, 21, 6, 11, getGrid());
-        obstacle.addObstacleToGrid(obstacleTwisterTilePath, 21, 21, 5, 10, getGrid());
-        obstacle.addObstacleToGrid(obstacleTwisterTilePath, 21, 21, 6, 10, getGrid());
-
-        obstacle.addObstacleToGrid(obstacleTwisterTilePath, 21, 21, 16, 11, getGrid());
-        obstacle.addObstacleToGrid(obstacleTwisterTilePath, 21, 21, 13, 9, getGrid());
-
-        Score.get().addScoreToPane(root);
-        root.getChildren().add(getGrid());
+        Score.get().addScoreToPane(this.root);
+        this.root.getChildren().add(this.getGrid());
     }
 
     public static LevelFive get() {

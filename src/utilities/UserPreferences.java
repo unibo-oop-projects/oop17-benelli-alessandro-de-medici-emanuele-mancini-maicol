@@ -18,13 +18,12 @@ public class UserPreferences {
             HOME + SEPARATOR + APP_DIRECTORY + SEPARATOR + DEFAULT_FILE + DEFAULT_EXT);
 
     public String loadProperty(final String key) throws IOException {
-        final Properties properties = new Properties();
-        FileInputStream fileInputStream;
+        this.checkFile();
 
-        checkFile();
+        final Properties properties = new Properties();
 
         try {
-            fileInputStream = new FileInputStream(FILE);
+            final FileInputStream fileInputStream = new FileInputStream(FILE);
             properties.load(fileInputStream);
             fileInputStream.close();
         } catch (IOException e) {
@@ -35,7 +34,7 @@ public class UserPreferences {
     }
 
     public void saveProperty(final String key, final String value) throws IOException {
-        checkFile();
+        this.checkFile();
 
         final Properties properties = new Properties();
 
@@ -56,10 +55,10 @@ public class UserPreferences {
             if (!parent.exists()) {
                 final boolean ret = parent.mkdir();
                 if (ret) {
-                    createFile();
+                    this.createFile();
                 }
             } else {
-                createFile();
+                this.createFile();
             }
         }
     }

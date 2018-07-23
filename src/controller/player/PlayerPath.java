@@ -13,15 +13,19 @@ import model.player.Player;
 public class PlayerPath {
 
     private static final PlayerPath SINGLETON = new PlayerPath();
-    private final List<Point> playerPositions = new ArrayList<Point>();
+    private final List<Point> playerPositions;
+
+    public PlayerPath() {
+        this.playerPositions = new ArrayList<Point>();
+    }
 
     public void savePath() {
-        playerPositions.add(Player.get().getPlayerPosition());
+        this.playerPositions.add(Player.get().getPlayerPosition());
     }
 
     public void checkPath() {
-        for (int i = 0; i < (playerPositions.size() - 1); i++) {
-            if (playerPositions.get(i).equals(Player.get().getPlayerPosition())) {
+        for (int i = 0; i < (this.playerPositions.size() - 1); i++) {
+            if (this.playerPositions.get(i).equals(Player.get().getPlayerPosition())) {
                 GameStatus.get().gameOver();
             }
         }
@@ -31,8 +35,8 @@ public class PlayerPath {
         }
     }
 
-    public void checkVictory() {
-        if (playerPositions.containsAll(LevelManager.get().chooseLevel().getPlayableMap())) {
+    private void checkVictory() {
+        if (this.playerPositions.containsAll(LevelManager.get().chooseLevel().getPlayableMap())) {
             GameStatus.get().success();
         } else {
             GameStatus.get().gameOver();
@@ -40,10 +44,10 @@ public class PlayerPath {
     }
 
     public boolean checkObstacle(final int x, final int y) {
-        final Point pnt = new Point(Player.get().getCharacterX() + x, Player.get().getCharacterY() + y);
+        final Point point = new Point(Player.get().getCharacterX() + x, Player.get().getCharacterY() + y);
 
         for (final Map.Entry<Point, ImageView> obstacle : Obstacle.get().getObstaclePositions().entrySet()) {
-            if ((obstacle.getKey()).equals(pnt)) {
+            if ((obstacle.getKey()).equals(point)) {
                 return true;
             }
         }
@@ -56,18 +60,19 @@ public class PlayerPath {
                 || Player.get().getCharacterY() + y < LevelManager.get().chooseLevel().getMapBoundMinY()
                 || Player.get().getCharacterY() + y > LevelManager.get().chooseLevel().getMapBoundMaxY())
                 && !(Player.get().getCharacterX() + x == LevelManager.get().chooseLevel().getCharStartCol()
-                && Player.get().getCharacterY() + y <= LevelManager.get().chooseLevel().getCharStartRow()
-                && Player.get().getCharacterY() + y >= LevelManager.get().chooseLevel().getCharFinishRow())
-                    ? true
-                    : false;
+                        && Player.get().getCharacterY() + y <= LevelManager.get().chooseLevel().getCharStartRow()
+                        && Player.get().getCharacterX() + x == LevelManager.get().chooseLevel().getCharFinishCol()
+                        && Player.get().getCharacterY() + y >= LevelManager.get().chooseLevel().getCharFinishRow())
+                                ? true
+                                : false;
     }
 
     public void clearPath() {
-        playerPositions.clear();
+        this.playerPositions.clear();
     }
 
     public void getPlayerPath() {
-        playerPositions.toString();
+        this.playerPositions.toString();
     }
 
     public static PlayerPath get() {

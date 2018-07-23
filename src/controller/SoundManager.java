@@ -12,25 +12,29 @@ public class SoundManager {
     private MediaPlayer musicPlayer;
     private MediaPlayer effectPlayer;
     private boolean isPlaying;
-    private double musicVolume = Utilities.MUSIC_VOLUME;
+    private double musicVolume;
+
+    public SoundManager() {
+        musicVolume = Utilities.MUSIC_VOLUME;
+    }
 
     public void startMusic(final String path, final boolean repeat) {
         if (!this.isPlaying) {
             this.isPlaying = true;
-            final Media music = new Media(getClass().getResource(path).toExternalForm());
+            final Media music = new Media(this.getClass().getResource(path).toExternalForm());
             this.musicPlayer = new MediaPlayer(music);
             if (repeat) {
                 this.musicPlayer.setCycleCount(MediaPlayer.INDEFINITE);
             }
-            setMusicVolume();
+            this.setMusicVolume();
             this.musicPlayer.play();
         }
     }
 
     public void startEffect(final String path) {
-        final Media effect = new Media(getClass().getResource(path).toExternalForm());
+        final Media effect = new Media(this.getClass().getResource(path).toExternalForm());
         this.effectPlayer = new MediaPlayer(effect);
-        setEffectVolume();
+        this.setEffectVolume();
         this.effectPlayer.play();
     }
 
@@ -51,19 +55,19 @@ public class SoundManager {
 
     public void updateMusicVolume(final double volume) {
         this.musicVolume = volume;
-        setMusicVolume();
-        saveSoundVolume();
+        this.setMusicVolume();
+        this.saveSoundVolume();
     }
 
     private void setMusicVolume() {
-        this.musicPlayer.setVolume(getMusicVolume());
+        this.musicPlayer.setVolume(this.getMusicVolume());
     }
 
     private void setEffectVolume() {
-        if (getMusicVolume() == 0) {
+        if (this.getMusicVolume() == 0) {
             this.effectPlayer.setVolume(0);
         } else {
-            this.effectPlayer.setVolume(getMusicVolume() + Utilities.EFFECT_VOLUME_DELTA);
+            this.effectPlayer.setVolume(this.getMusicVolume() + Utilities.EFFECT_VOLUME_DELTA);
         }
     }
 

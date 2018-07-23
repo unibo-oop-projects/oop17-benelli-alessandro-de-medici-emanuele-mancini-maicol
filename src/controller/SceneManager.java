@@ -11,15 +11,15 @@ public class SceneManager {
     public void sceneSetter(final Scene scene) {
         final Scene currentScene = scene;
 
-        getApplicationStage().setScene(currentScene);
+        this.getApplicationStage().setScene(currentScene);
     }
 
     public Stage getApplicationStage() {
-        return applicationStage;
+        return this.applicationStage;
     }
 
     public void setApplicationStage(final Stage stage) {
-        applicationStage = stage;
+        this.applicationStage = stage;
     }
 
     public static SceneManager get() {

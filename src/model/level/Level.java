@@ -4,7 +4,6 @@ import controller.player.PlayerInput;
 import java.awt.Point;
 import java.util.ArrayList;
 import java.util.List;
-
 import controller.Score;
 import controller.SoundManager;
 import javafx.event.EventHandler;
@@ -28,7 +27,6 @@ public class Level {
     private String tilePath;
     protected String stepSoundPath;
     protected String musicPath;
-    protected Obstacle obstacle = new Obstacle();
     private int mapBoundMinX;
     private int mapBoundMaxX;
     private int mapBoundMinY;
@@ -37,13 +35,14 @@ public class Level {
     private int charStartRow;
     private int charFinishCol;
     private int charFinishRow;
-    private final List<Point> playableMap = new ArrayList<Point>();
     private Point endPosition;
+    private final List<Point> playableMap;
 
     public Level() {
         this.root = new AnchorPane();
         this.gameScene = new Scene(this.root);
-        grid = new GridPane();
+        this.grid = new GridPane();
+        this.playableMap = new ArrayList<Point>();
 
         final int numRow = 21;
         final int numCol = 21;
@@ -51,44 +50,38 @@ public class Level {
         for (int i = 0; i < numRow; i++) {
             final RowConstraints row = new RowConstraints();
             row.setPercentHeight((double) 100 / numRow);
-            grid.getRowConstraints().add(row);
+            this.grid.getRowConstraints().add(row);
         }
 
         for (int i = 0; i < numCol; i++) {
             final ColumnConstraints column = new ColumnConstraints();
             column.setPercentWidth((double) 100 / numCol);
-            grid.getColumnConstraints().add(column);
+            this.grid.getColumnConstraints().add(column);
         }
 
-        grid.setGridLinesVisible(false);
+        this.grid.setGridLinesVisible(false);
 
-        AnchorPane.setLeftAnchor(grid, 0.0);
-        AnchorPane.setRightAnchor(grid, 0.0);
-        AnchorPane.setTopAnchor(grid, 0.0);
-        AnchorPane.setBottomAnchor(grid, 0.0);
+        AnchorPane.setLeftAnchor(this.grid, 0.0);
+        AnchorPane.setRightAnchor(this.grid, 0.0);
+        AnchorPane.setTopAnchor(this.grid, 0.0);
+        AnchorPane.setBottomAnchor(this.grid, 0.0);
     }
 
     public void resetGrid() {
-        grid.getChildren().clear();
-        root.getChildren().remove(grid);
-        root.getChildren().remove(Score.get().getText());
-    }
-
-    public AnchorPane getRoot() {
-        return this.root;
+        this.grid.getChildren().clear();
+        this.root.getChildren().remove(this.grid);
+        this.root.getChildren().remove(Score.get().getText());
     }
 
     public Scene getGameScene() {
         return this.gameScene;
     }
 
-    // Grid
     public GridPane getGrid() {
-        return grid;
+        return this.grid;
     }
 
-    // Tile
-    public void setTilePath(final String tilePath) {
+    protected void setTilePath(final String tilePath) {
         this.tilePath = tilePath;
     }
 
@@ -96,8 +89,7 @@ public class Level {
         return this.tilePath;
     }
 
-    // Background
-    public void setBackground(final String backgroundPath) {
+    protected void setBackground(final String backgroundPath) {
         this.backgroundPath = backgroundPath;
         this.background = new ImageView(new Image(this.backgroundPath));
 
@@ -105,13 +97,12 @@ public class Level {
         this.background.fitHeightProperty().bind(this.root.heightProperty());
         this.background.preserveRatioProperty();
     }
-    
+
     public String getBackgroundPath() {
         return this.backgroundPath;
     }
 
-    // Map
-    public void setMapBounds(final int mapBoundMinX, final int mapBoundMaxX, final int mapBoundMinY,
+    protected void setMapBounds(final int mapBoundMinX, final int mapBoundMaxX, final int mapBoundMinY,
             final int mapBoundMaxY) {
         this.mapBoundMinX = mapBoundMinX;
         this.mapBoundMaxX = mapBoundMaxX;
@@ -119,39 +110,34 @@ public class Level {
         this.mapBoundMaxY = mapBoundMaxY;
     }
 
-    public void setPlayableMap() {
+    protected void setPlayableMap() {
         for (int x = this.mapBoundMinX; x <= this.mapBoundMaxX; x++) {
             for (int y = this.mapBoundMinY; y <= this.mapBoundMaxY; y++) {
-                playableMap.add(new Point(x, y));
+                this.playableMap.add(new Point(x, y));
             }
         }
-        playableMap.removeAll(Obstacle.get().getObstaclePositions().keySet());
+        this.playableMap.removeAll(Obstacle.get().getObstaclePositions().keySet());
     }
 
     public List<Point> getPlayableMap() {
-        return playableMap;
-    }
-
-    public void clearPlayableMap() {
-        playableMap.clear();
+        return this.playableMap;
     }
 
     public void printPlayableMap() {
-        System.out.println(playableMap.toString());
+        System.out.println(this.playableMap.toString());
     }
 
-    // Bounds
-    public void setCharStartFinish(final int charStartCol, final int charStartRow, final int charFinishCol,
+    protected void setCharStartFinish(final int charStartCol, final int charStartRow, final int charFinishCol,
             final int charFinishRow) {
         this.charStartCol = charStartCol;
         this.charStartRow = charStartRow;
         this.charFinishCol = charFinishCol;
         this.charFinishRow = charFinishRow;
-        endPosition = new Point(this.charFinishCol, this.charFinishRow);
+        this.endPosition = new Point(this.charFinishCol, this.charFinishRow);
     }
 
     public Point getEndPosition() {
-        return endPosition;
+        return this.endPosition;
     }
 
     public int getMapBoundMaxX() {
@@ -186,9 +172,8 @@ public class Level {
         return this.charFinishRow;
     }
 
-    // Sounds
     public String getStepSoundPath() {
-        return stepSoundPath;
+        return this.stepSoundPath;
     }
 
     public void setStepSoundPath(final String stepSoundPath) {
@@ -200,18 +185,17 @@ public class Level {
     }
 
     public void playMusic() {
-        SoundManager.get().startMusic(musicPath, true);
+        SoundManager.get().startMusic(this.musicPath, true);
     }
 
-    // Input
     protected void inputEvent() {
-        getGameScene().setOnKeyPressed(new EventHandler<KeyEvent>() {
+        this.getGameScene().setOnKeyPressed(new EventHandler<KeyEvent>() {
             public void handle(final KeyEvent event) {
                 PlayerInput.get().keyPressed(event);
             }
         });
 
-        getGameScene().setOnKeyReleased(new EventHandler<KeyEvent>() {
+        this.getGameScene().setOnKeyReleased(new EventHandler<KeyEvent>() {
             public void handle(final KeyEvent event) {
                 PlayerInput.get().keyReleased(event);
             }
