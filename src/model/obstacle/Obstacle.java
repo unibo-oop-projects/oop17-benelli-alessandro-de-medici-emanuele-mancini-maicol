@@ -12,7 +12,7 @@ import utilities.Utilities;
 public class Obstacle {
 
     private static final Obstacle SINGLETON = new Obstacle();
-    private Map<Point, ImageView> obstaclePositions;
+    private final Map<Point, ImageView> obstaclePositions;
     
     public Obstacle() {
         this.obstaclePositions = new HashMap<Point, ImageView>();

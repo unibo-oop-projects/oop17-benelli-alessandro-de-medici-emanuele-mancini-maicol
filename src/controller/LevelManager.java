@@ -74,7 +74,7 @@ public class LevelManager {
         return this.levelNumber;
     }
 
-    public void setLevelNumber(int levelNumber) {
+    public void setLevelNumber(final int levelNumber) {
         this.levelNumber = levelNumber;
     }
 
