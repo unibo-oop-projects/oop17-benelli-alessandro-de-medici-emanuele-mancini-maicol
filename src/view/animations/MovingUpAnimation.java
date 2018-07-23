@@ -7,99 +7,81 @@ import javafx.animation.AnimationTimer;
 import javafx.animation.FadeTransition;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
-import javafx.scene.layout.Pane;
 import javafx.util.Duration;
-import utilities.Utilities;
 
-public class MovingUpAnimation {
+public class MovingUpAnimation extends GeneralAnimationImpl {
 
-    private double movingUpX;
-    private double movingUpY;
-    private int directionimage;
     private final int levelNumberStart;
-    private final ImageView movingUpImage;
     private final FadeTransition movingUpFadeOut;
     private final AnimationTimer movingUpTimer;
 
-    public MovingUpAnimation(final int wTile, final int hTile, final double startX, final double startY,
-            final int duration, final double rotateAngle, final String string) {
+    public MovingUpAnimation(final double wTile, final double hTile, final double startX, final double startY,
+            final int duration, final double rotateAngle, final String path) {
+        super(path);
 
-        levelNumberStart = LevelManager.get().getLevelNumber();
-        movingUpImage = new ImageView(new Image(string));
-        setMovingUpImageDimension(wTile, hTile);
+        this.levelNumberStart = LevelManager.get().getLevelNumber();
+        this.setImageDimension(wTile, hTile);
+        this.movingUpFadeOut = new FadeTransition(Duration.millis(duration), this.image);
+        this.movingUpFadeOut.setFromValue(1.0);
+        this.movingUpFadeOut.setToValue(0.0);
 
-        movingUpFadeOut = new FadeTransition(Duration.millis(duration), movingUpImage);
-        movingUpFadeOut.setFromValue(1.0);
-        movingUpFadeOut.setToValue(0.0);
-
-        movingUpTimer = new AnimationTimer() {
+        this.movingUpTimer = new AnimationTimer() {
 
             @Override
             public void handle(final long now) {
                 final int levelNumberNext = LevelManager.get().getLevelNumber();
 
                 if (levelNumberStart == levelNumberNext) {
-                    if (directionimage == 0) {
-                        movingUpY -= 0.1;
-                        movingUpX += 0.025;
-                        movingUpImage.setTranslateY(movingUpY);
-                        movingUpImage.setTranslateX(movingUpX);
-                        if (movingUpX >= (int) (startX + 1)) {
-                            directionimage = 1;
+                    if (directionImage == 0) {
+                        y -= 0.1;
+                        x += 0.025;
+                        image.setTranslateY(y);
+                        image.setTranslateX(x);
+                        if (x >= (int) (startX + 1)) {
+                            directionImage = 1;
                         }
 
-                    } else if (directionimage == 1) {
-                        movingUpY -= 0.1;
-                        movingUpX -= 0.025;
-                        movingUpImage.setTranslateY(movingUpY);
-                        movingUpImage.setTranslateX(movingUpX);
-                        if (movingUpX <= (int) (startX - 1)) {
-                            directionimage = 0;
+                    } else if (directionImage == 1) {
+                        y -= 0.1;
+                        x -= 0.025;
+                        image.setTranslateY(y);
+                        image.setTranslateX(x);
+                        if (x <= (int) (startX - 1)) {
+                            directionImage = 0;
                         }
                     }
 
-                    if (movingUpY < startY - 5 && movingUpFadeOut.getStatus() != Animation.Status.RUNNING) {
+                    if (y < startY - 5 && movingUpFadeOut.getStatus() != Animation.Status.RUNNING) {
                         movingUpFadeOut.play();
                     }
                 }
             }
         };
 
-        setMovingUpAnimation(startX, startY, rotateAngle);
+        this.setMovingUpAnimation(startX, startY, rotateAngle);
     }
 
     private void setMovingUpAnimation(final double startX, final double startY, final double rotateAngle) {
-        movingUpX = startX;
-        movingUpY = startY;
-        movingUpImage.setRotate(rotateAngle);
+        this.x = startX;
+        this.y = startY;
+        this.image.setRotate(rotateAngle);
 
-        final FadeTransition movingUpFadeIn = new FadeTransition(Duration.millis(1000), movingUpImage);
+        final FadeTransition movingUpFadeIn = new FadeTransition(Duration.millis(1000), this.image);
         movingUpFadeIn.setFromValue(0.0);
         movingUpFadeIn.setToValue(1.0);
 
-        movingUpFadeOut.statusProperty().addListener(new ChangeListener<Status>() {
+        this.movingUpFadeOut.statusProperty().addListener(new ChangeListener<Status>() {
             @Override
             public void changed(final ObservableValue<? extends Status> observableValue, final Status oldValue,
                     final Status newValue) {
                 if (newValue == Status.STOPPED) {
-                    movingUpY = startY;
-                    movingUpImage.setTranslateY(movingUpY);
-                    movingUpImage.setTranslateX(movingUpX);
+                    y = startY;
+                    image.setTranslateY(y);
+                    image.setTranslateX(x);
                     movingUpFadeIn.play();
                 }
             }
         });
-        movingUpTimer.start();
-    }
-
-    private void setMovingUpImageDimension(final int wTile, final int hTile) {
-        movingUpImage.setFitWidth(Utilities.W / wTile);
-        movingUpImage.setFitHeight(Utilities.H / hTile);
-    }
-
-    public void addMovingUpImageToPane(final Pane root) {
-        root.getChildren().add(movingUpImage);
+        this.movingUpTimer.start();
     }
 }

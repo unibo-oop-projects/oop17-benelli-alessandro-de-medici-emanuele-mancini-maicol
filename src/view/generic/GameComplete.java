@@ -30,17 +30,18 @@ public class GameComplete {
 
     public GameComplete() {
         final StackPane root = new StackPane();
-        levelCompleteScene = new Scene(root);
+        this.levelCompleteScene = new Scene(root);
         final ImageView backgroundImg = new ImageView(new Image("/images/gameComplete.png"));
         final Button restartBtn = new Button("Restart");
         final Button menuBtn = new Button("Back to menu");
         final HBox buttonContainer = new HBox();
-        buttonContainerFadeIn = new FadeTransition(Duration.millis(1500), buttonContainer);
+        this.buttonContainerFadeIn = new FadeTransition(Duration.millis(1500), buttonContainer);
         final FireworksAnimation firework1 = new FireworksAnimation(5, 5, -Utilities.W / 4, -Utilities.H / 3, 1200);
         final FireworksAnimation firework2 = new FireworksAnimation(7, 7, -Utilities.W / 4, Utilities.H / 5, 1500);
         final FireworksAnimation firework3 = new FireworksAnimation(10, 10, Utilities.W / 4, -Utilities.H / 6, 1700);
 
-        levelCompleteScene.getStylesheets().add(getClass().getResource("styleGameComplete.css").toExternalForm());
+        this.levelCompleteScene.getStylesheets()
+                .add(this.getClass().getResource("styleGameComplete.css").toExternalForm());
         restartBtn.setId("restartBtn");
         menuBtn.setId("menuBtn");
 
@@ -60,15 +61,15 @@ public class GameComplete {
         buttonContainer.setPadding(new Insets(0, Utilities.H / 84, Utilities.H / 84, Utilities.H / 84));
         buttonContainer.setSpacing(Utilities.H / 3);
 
-        buttonContainerFadeIn.setFromValue(0.0);
-        buttonContainerFadeIn.setToValue(1.0);
-        buttonContainerFadeIn.play();
+        this.buttonContainerFadeIn.setFromValue(0.0);
+        this.buttonContainerFadeIn.setToValue(1.0);
+        this.buttonContainerFadeIn.play();
 
         root.getChildren().add(backgroundImg);
         root.getChildren().add(buttonContainer);
-        firework1.addFireworksImageToPane(root);
-        firework2.addFireworksImageToPane(root);
-        firework3.addFireworksImageToPane(root);
+        firework1.addImageToPane(root);
+        firework2.addImageToPane(root);
+        firework3.addImageToPane(root);
         Score.get().addLeaderboardToPane(root);
 
         menuBtn.setOnAction(new EventHandler<ActionEvent>() {
@@ -112,7 +113,7 @@ public class GameComplete {
     }
 
     public void fadeStart() {
-        buttonContainerFadeIn.play();
+        this.buttonContainerFadeIn.play();
     }
 
     public void soundStart() {
@@ -120,7 +121,7 @@ public class GameComplete {
     }
 
     public Scene getScene() {
-        return levelCompleteScene;
+        return this.levelCompleteScene;
     }
 
     public static GameComplete get() {
