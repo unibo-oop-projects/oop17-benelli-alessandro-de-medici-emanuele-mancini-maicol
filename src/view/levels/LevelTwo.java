@@ -51,11 +51,11 @@ public class LevelTwo extends Level {
         this.setPlayableMap();
 
         this.root.getChildren().add(this.background);
-        movingShip.addOneDirectionImageToPane(this.root);
-        movingWaterFlowers.addOneDirectionImageToPane(this.root);
-        movingLeafOrange1.addMovingDownImageToPane(this.root);
-        movingLeafOrange2.addMovingDownImageToPane(this.root);
-        movingLeafOrange3.addMovingDownImageToPane(this.root);
+        movingShip.addImageToPane(this.root);
+        movingWaterFlowers.addImageToPane(this.root);
+        movingLeafOrange1.addImageToPane(this.root);
+        movingLeafOrange2.addImageToPane(this.root);
+        movingLeafOrange3.addImageToPane(this.root);
         this.root.getChildren().add(this.getGrid());
         Score.get().addScoreToPane(this.root);
 

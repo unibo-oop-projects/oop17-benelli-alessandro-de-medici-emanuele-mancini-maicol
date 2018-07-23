@@ -43,9 +43,9 @@ public class LevelOne extends Level {
         this.setPlayableMap();
 
         this.root.getChildren().add(this.background);
-        movingShip.addOneDirectionImageToPane(this.root);
-        movingFish.addFishImageToPane(this.root);
-        movingWaterFlowers.addOneDirectionImageToPane(this.root);
+        movingShip.addImageToPane(this.root);
+        movingFish.addImageToPane(this.root);
+        movingWaterFlowers.addImageToPane(this.root);
         this.root.getChildren().add(this.getGrid());
         Score.get().addScoreToPane(this.root);
 

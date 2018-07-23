@@ -35,15 +35,15 @@ public class PauseMenu {
 
     public PauseMenu() {
         final StackPane root = new StackPane();
-        pauseScene = new Scene(root);
+        this.pauseScene = new Scene(root);
         final Button gameBtn = new Button("Back to game");
         final Button menuBtn = new Button("Back to menu");
         final VBox buttonContainer = new VBox();
         final ImageView backgroundPauseMenu = new ImageView(new Image("/images/backgroundPauseMenu.png"));
-        volumeSlider = new Slider();
+        this.volumeSlider = new Slider();
         final FadeTransition buttonContainerFadeIn = new FadeTransition(Duration.millis(1000), buttonContainer);
 
-        pauseScene.getStylesheets().add(getClass().getResource("stylePauseMenu.css").toExternalForm());
+        this.pauseScene.getStylesheets().add(this.getClass().getResource("stylePauseMenu.css").toExternalForm());
         menuBtn.setId("menuBtn");
         gameBtn.setId("gameBtn");
 
@@ -67,12 +67,12 @@ public class PauseMenu {
         buttonContainerFadeIn.setToValue(1.0);
         buttonContainerFadeIn.play();
 
-        volumeSlider.setMin(0);
-        volumeSlider.setMax(1);
-        volumeSlider.setMaxWidth(Utilities.W / 5);
-        volumeSlider.setTranslateY(-Utilities.H / 13.2);
+        this.volumeSlider.setMin(0);
+        this.volumeSlider.setMax(1);
+        this.volumeSlider.setMaxWidth(Utilities.W / 5);
+        this.volumeSlider.setTranslateY(-Utilities.H / 13.2);
 
-        volumeSlider.valueProperty().addListener(new ChangeListener<Number>() {
+        this.volumeSlider.valueProperty().addListener(new ChangeListener<Number>() {
             public void changed(final ObservableValue<? extends Number> ov, final Number old_val,
                     final Number new_val) {
                 SoundManager.get().updateMusicVolume(new_val.doubleValue());
@@ -81,7 +81,7 @@ public class PauseMenu {
 
         root.getChildren().add(backgroundPauseMenu);
         root.getChildren().add(buttonContainer);
-        root.getChildren().add(volumeSlider);
+        root.getChildren().add(this.volumeSlider);
 
         // menuBtn event
         menuBtn.setOnAction(new EventHandler<ActionEvent>() {
@@ -126,11 +126,11 @@ public class PauseMenu {
     }
 
     public void updateVolumeSlider() {
-        volumeSlider.setValue(SoundManager.get().getMusicVolume());
+        this.volumeSlider.setValue(SoundManager.get().getMusicVolume());
     }
 
     public Scene getScene() {
-        return pauseScene;
+        return this.pauseScene;
     }
 
     public static PauseMenu get() {

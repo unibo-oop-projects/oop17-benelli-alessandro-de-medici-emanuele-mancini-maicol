@@ -1,65 +1,48 @@
 package view.animations;
 
 import javafx.animation.AnimationTimer;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
-import javafx.scene.layout.Pane;
-import utilities.Utilities;
 
-public class OneDirectionAnimation {
+public class OneDirectionAnimation extends GeneralAnimationImpl {
 
-    private int directionimage;
     private long lastUpdate;
-    private double imageX;
-    private final double imageY;
-    private final ImageView setImage;
 
-    public OneDirectionAnimation(final String filePath, final double wTile, final double hTile, final double translateX,
+    public OneDirectionAnimation(final String path, final double wTile, final double hTile, final double translateX,
             final double translateY, final double rotateAngle, final double animationSpeed) {
-        this.setImage = new ImageView(new Image(filePath));
-        directionimage = 0;
-        lastUpdate = 0;
-        setOneDirectionImageDimension(wTile, hTile);
-        this.imageX = translateX;
-        this.imageY = translateY;
-        setImage.setTranslateX(translateX);
-        setImage.setTranslateY(translateY);
-        setImage.setRotate(rotateAngle);
-        final AnimationTimer image = new AnimationTimer() {
+        super(path);
+        this.setImageDimension(wTile, hTile);
+        this.directionImage = 0;
+        this.lastUpdate = 0;
+        this.x = translateX;
+        this.y = translateY;
+        this.image.setTranslateX(translateX);
+        this.image.setTranslateY(translateY);
+        this.image.setRotate(rotateAngle);
+        final AnimationTimer animationTimer = new AnimationTimer() {
             @Override
             public void handle(final long now) {
                 if (now - lastUpdate >= animationSpeed) {
 
-                    if (directionimage == 0) {
-                        imageX += 0.1;
-                        setImage.setTranslateX(imageX);
-                        setImage.setTranslateY(imageY);
+                    if (directionImage == 0) {
+                        x += 0.1;
+                        image.setTranslateX(x);
+                        image.setTranslateY(y);
                         lastUpdate = now;
-                        if (imageX >= (int) (translateX + 5)) {
-                            directionimage = 1;
+                        if (x >= (int) (translateX + 5)) {
+                            directionImage = 1;
                         }
 
-                    } else if (directionimage == 1) {
-                        imageX -= 0.1;
-                        setImage.setTranslateX(imageX);
-                        setImage.setTranslateY(imageY);
+                    } else if (directionImage == 1) {
+                        x -= 0.1;
+                        image.setTranslateX(x);
+                        image.setTranslateY(y);
                         lastUpdate = now;
-                        if (imageX <= (int) (translateX - 5)) {
-                            directionimage = 0;
+                        if (x <= (int) (translateX - 5)) {
+                            directionImage = 0;
                         }
                     }
                 }
             }
         };
-        image.start();
-    }
-
-    private void setOneDirectionImageDimension(final double wTile, final double hTile) {
-        setImage.setFitWidth(Utilities.W / wTile);
-        setImage.setFitHeight(Utilities.H / hTile);
-    }
-
-    public void addOneDirectionImageToPane(final Pane root) {
-        root.getChildren().add(setImage);
+        animationTimer.start();
     }
 }

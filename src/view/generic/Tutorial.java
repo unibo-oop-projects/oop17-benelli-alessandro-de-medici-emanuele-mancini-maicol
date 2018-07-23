@@ -26,13 +26,13 @@ public class Tutorial {
 
     public Tutorial() {
         final StackPane root = new StackPane();
-        tutorialScene = new Scene(root);
+        this.tutorialScene = new Scene(root);
         final ImageView backgroundImg = new ImageView(new Image("/images/tutorial.png"));
         final Button continueBtn = new Button("Continue");
         final VBox buttonContainer = new VBox();
         final FadeTransition buttonContainerFadeIn = new FadeTransition(Duration.millis(1500), buttonContainer);
 
-        tutorialScene.getStylesheets().add(getClass().getResource("styleTutorial.css").toExternalForm());
+        this.tutorialScene.getStylesheets().add(this.getClass().getResource("styleTutorial.css").toExternalForm());
         continueBtn.setId("continueBtn");
 
         backgroundImg.fitWidthProperty().bind(root.widthProperty());
@@ -73,7 +73,7 @@ public class Tutorial {
     }
 
     public Scene getScene() {
-        return tutorialScene;
+        return this.tutorialScene;
     }
 
     public static Tutorial get() {

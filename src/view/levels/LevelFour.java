@@ -59,9 +59,9 @@ public class LevelFour extends Level {
 
         this.root.getChildren().add(imageTV);
         this.root.getChildren().add(this.background);
-        smoke1.addMovingUpImageToPane(this.root);
-        smoke2.addMovingUpImageToPane(this.root);
-        cat.addCatImageToPane(this.root);
+        smoke1.addImageToPane(this.root);
+        smoke2.addImageToPane(this.root);
+        cat.addImageToPane(this.root);
         this.root.getChildren().add(this.getGrid());
         Score.get().addScoreToPane(this.root);
 

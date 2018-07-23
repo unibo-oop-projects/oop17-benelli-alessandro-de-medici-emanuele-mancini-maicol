@@ -15,7 +15,6 @@ public class SpriteAnimation extends Transition {
     private final int offsetY;
     private final int width;
     private final int height;
-
     private int lastIndex;
 
     public SpriteAnimation(final ImageView imageView, final Duration duration, final int cycleCount, final int count,
@@ -29,18 +28,18 @@ public class SpriteAnimation extends Transition {
         this.offsetY = offsetY;
         this.width = width;
         this.height = height;
-        setCycleDuration(duration);
-        setCycleCount(cycleCount);
-        setInterpolator(Interpolator.LINEAR);
+        this.setCycleDuration(duration);
+        this.setCycleCount(cycleCount);
+        this.setInterpolator(Interpolator.LINEAR);
     }
 
     protected void interpolate(final double k) {
-        final int index = Math.min((int) Math.floor(k * count), count - 1);
-        if (index != lastIndex) {
-            final int x = (index % columns) * width + offsetX;
-            final int y = (index / columns) * height + offsetY;
-            imageView.setViewport(new Rectangle2D(x, y, width, height));
-            lastIndex = index;
+        final int index = Math.min((int) Math.floor(k * this.count), this.count - 1);
+        if (index != this.lastIndex) {
+            final int x = (index % this.columns) * this.width + this.offsetX;
+            final int y = (index / this.columns) * this.height + this.offsetY;
+            this.imageView.setViewport(new Rectangle2D(x, y, this.width, this.height));
+            this.lastIndex = index;
         }
     }
 }

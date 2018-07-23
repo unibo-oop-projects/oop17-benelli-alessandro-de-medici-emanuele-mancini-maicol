@@ -28,14 +28,14 @@ public class GameOver {
 
     public GameOver() {
         final StackPane root = new StackPane();
-        gameOverScene = new Scene(root);
+        this.gameOverScene = new Scene(root);
         final ImageView backgroundImg = new ImageView(new Image("/images/gameOver.png"));
         final Button restartBtn = new Button("Restart");
         final Button menuBtn = new Button("Back to menu");
         final HBox buttonContainer = new HBox();
-        buttonContainerFadeIn = new FadeTransition(Duration.millis(1500), buttonContainer);
+        this.buttonContainerFadeIn = new FadeTransition(Duration.millis(1500), buttonContainer);
 
-        gameOverScene.getStylesheets().add(getClass().getResource("styleGameOver.css").toExternalForm());
+        this.gameOverScene.getStylesheets().add(this.getClass().getResource("styleGameOver.css").toExternalForm());
         restartBtn.setId("restartBtn");
         menuBtn.setId("menuBtn");
 
@@ -55,9 +55,9 @@ public class GameOver {
         buttonContainer.setPadding(new Insets(0, Utilities.H / 84, Utilities.H / 84, Utilities.H / 84));
         buttonContainer.setSpacing(Utilities.H / 3);
 
-        buttonContainerFadeIn.setFromValue(0.0);
-        buttonContainerFadeIn.setToValue(1.0);
-        buttonContainerFadeIn.play();
+        this.buttonContainerFadeIn.setFromValue(0.0);
+        this.buttonContainerFadeIn.setToValue(1.0);
+        this.buttonContainerFadeIn.play();
 
         root.getChildren().add(backgroundImg);
         root.getChildren().add(buttonContainer);
@@ -102,7 +102,7 @@ public class GameOver {
     }
 
     public void fadeStart() {
-        buttonContainerFadeIn.play();
+        this.buttonContainerFadeIn.play();
     }
 
     public void soundStart() {
@@ -110,7 +110,7 @@ public class GameOver {
     }
 
     public Scene getScene() {
-        return gameOverScene;
+        return this.gameOverScene;
     }
 
     public static GameOver get() {

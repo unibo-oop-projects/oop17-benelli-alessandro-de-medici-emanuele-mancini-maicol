@@ -28,14 +28,14 @@ public class SettingsMenu {
 
     public SettingsMenu() {
         final StackPane root = new StackPane();
-        settingsScene = new Scene(root);
+        this.settingsScene = new Scene(root);
         final Button returnBtn = new Button("Back to menu");
         final VBox buttonContainer = new VBox();
         final ImageView backgroundSettingsMenu = new ImageView(new Image("/images/backgroundSettingsMenu.png"));
-        volumeSlider = new Slider();
+        this.volumeSlider = new Slider();
         final FadeTransition buttonContainerFadeIn = new FadeTransition(Duration.millis(1000), buttonContainer);
 
-        settingsScene.getStylesheets().add(getClass().getResource("styleSettings.css").toExternalForm());
+        this.settingsScene.getStylesheets().add(this.getClass().getResource("styleSettings.css").toExternalForm());
         returnBtn.setId("returnBtn");
 
         backgroundSettingsMenu.fitWidthProperty().bind(root.widthProperty());
@@ -54,12 +54,12 @@ public class SettingsMenu {
         buttonContainerFadeIn.setToValue(1.0);
         buttonContainerFadeIn.play();
 
-        volumeSlider.setMin(0);
-        volumeSlider.setMax(1);
-        volumeSlider.setMaxWidth(Utilities.W / 5);
-        volumeSlider.setTranslateY(Utilities.H / 37);
+        this.volumeSlider.setMin(0);
+        this.volumeSlider.setMax(1);
+        this.volumeSlider.setMaxWidth(Utilities.W / 5);
+        this.volumeSlider.setTranslateY(Utilities.H / 37);
 
-        volumeSlider.valueProperty().addListener(new ChangeListener<Number>() {
+        this.volumeSlider.valueProperty().addListener(new ChangeListener<Number>() {
             public void changed(final ObservableValue<? extends Number> ov, final Number old_val,
                     final Number new_val) {
                 SoundManager.get().updateMusicVolume(new_val.doubleValue());
@@ -68,7 +68,7 @@ public class SettingsMenu {
 
         root.getChildren().add(backgroundSettingsMenu);
         root.getChildren().add(buttonContainer);
-        root.getChildren().add(volumeSlider);
+        root.getChildren().add(this.volumeSlider);
 
         returnBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override
@@ -86,11 +86,11 @@ public class SettingsMenu {
     }
 
     public void updateVolumeSlider() {
-        volumeSlider.setValue(SoundManager.get().getMusicVolume());
+        this.volumeSlider.setValue(SoundManager.get().getMusicVolume());
     }
-    
+
     public Scene getScene() {
-        return settingsScene;
+        return this.settingsScene;
     }
 
     public static SettingsMenu get() {

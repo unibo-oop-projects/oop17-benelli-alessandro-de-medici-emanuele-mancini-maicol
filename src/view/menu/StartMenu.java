@@ -29,7 +29,7 @@ public class StartMenu {
 
     public StartMenu() {
         final StackPane root = new StackPane();
-        menuScene = new Scene(root);
+        this.menuScene = new Scene(root);
         final Button startBtn = new Button("Play!");
         final Button settingsBtn = new Button("Settings");
         final Button quitBtn = new Button("Quit");
@@ -47,7 +47,7 @@ public class StartMenu {
 
         SoundManager.get().startMusic("/songs/menuMusic.mp3", true);
 
-        menuScene.getStylesheets().add(getClass().getResource("styleStartMenu.css").toExternalForm());
+        this.menuScene.getStylesheets().add(this.getClass().getResource("styleStartMenu.css").toExternalForm());
         startBtn.setId("startBtn");
         settingsBtn.setId("settingsBtn");
         quitBtn.setId("quitBtn");
@@ -76,10 +76,10 @@ public class StartMenu {
         buttonContainerFadeIn.play();
 
         root.getChildren().add(backgroundStartMenu);
-        noMovingFish.addFishImageToPane(root);
-        movingFish.addFishImageToPane(root);
-        noMovingChar.addCharImageToPane(root);
-        movingLeaf.addOneDirectionImageToPane(root);
+        noMovingFish.addImageToPane(root);
+        movingFish.addImageToPane(root);
+        noMovingChar.addImageToPane(root);
+        movingLeaf.addImageToPane(root);
         root.getChildren().add(buttonContainer);
 
         startBtn.setOnAction(new EventHandler<ActionEvent>() {
@@ -132,7 +132,7 @@ public class StartMenu {
     }
 
     public Scene getScene() {
-        return menuScene;
+        return this.menuScene;
     }
 
     public static StartMenu get() {
