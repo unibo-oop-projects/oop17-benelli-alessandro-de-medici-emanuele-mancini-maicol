@@ -13,31 +13,31 @@ public class PlayerInput {
     private boolean repeat;
 
     public synchronized void keyPressed(final KeyEvent event) {
-        if (!isRepeat()) {
+        if (!this.isRepeat()) {
             switch (event.getCode()) {
             case W:
             case UP:
-                stepSound();
+                this.stepSound();
                 Player.get().move(1);
-                setRepeat(true);
+                this.setRepeat(true);
                 break;
             case S:
             case DOWN:
-                stepSound();
+                this.stepSound();
                 Player.get().move(2);
-                setRepeat(true);
+                this.setRepeat(true);
                 break;
             case A:
             case LEFT:
-                stepSound();
+                this.stepSound();
                 Player.get().move(3);
-                setRepeat(true);
+                this.setRepeat(true);
                 break;
             case D:
             case RIGHT:
-                stepSound();
+                this.stepSound();
                 Player.get().move(4);
-                setRepeat(true);
+                this.setRepeat(true);
                 break;
             case ESCAPE:
                 GameStatus.get().gamePause();
@@ -53,7 +53,7 @@ public class PlayerInput {
 
         if (key == KeyCode.W || key == KeyCode.S || key == KeyCode.A || key == KeyCode.D || key == KeyCode.UP
                 || key == KeyCode.DOWN || key == KeyCode.LEFT || key == KeyCode.RIGHT) {
-            setRepeat(false);
+            this.setRepeat(false);
         }
     }
 
