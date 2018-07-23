@@ -3,12 +3,12 @@ package view.levels;
 import controller.Score;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import model.level.Level;
+import model.level.LevelImpl;
 import model.obstacle.Obstacle;
 import utilities.Utilities;
 import view.PlayerGraphic;
 
-public class LevelFive extends Level {
+public class LevelFive extends LevelImpl {
 
     private static final LevelFive SINGLETON = new LevelFive();
     private final String obstacleTwisterTilePath;

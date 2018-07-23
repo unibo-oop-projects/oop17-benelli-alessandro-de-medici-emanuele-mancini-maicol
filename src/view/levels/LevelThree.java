@@ -1,14 +1,14 @@
 package view.levels;
 
 import controller.Score;
-import model.level.Level;
+import model.level.LevelImpl;
 import model.obstacle.Obstacle;
 import utilities.Utilities;
 import view.PlayerGraphic;
 import view.animations.FishAnimation;
 import view.animations.MovingDownAnimation;
 
-public class LevelThree extends Level {
+public class LevelThree extends LevelImpl {
 
     private static final LevelThree SINGLETON = new LevelThree();
     private final String obstacleBinPath;

@@ -1,6 +1,6 @@
 package controller;
 
-import model.level.Level;
+import model.level.LevelImpl;
 import utilities.Utilities;
 import view.levels.LevelFive;
 import view.levels.LevelFour;
@@ -17,7 +17,7 @@ public class LevelManager {
         this.levelNumber = Utilities.FIRST_LEVEL;
     }
 
-    public Level chooseLevel() {
+    public LevelImpl chooseLevel() {
         if (this.getLevelNumber() == 1) {
             LevelOne.get().setStepSoundPath("/songs/stepSound.mp3");
             LevelOne.get().setMusicPath("/songs/levelOneMusic.mp3");
@@ -46,7 +46,7 @@ public class LevelManager {
         return LevelOne.get();
     }
 
-    public Level resetLevel() {
+    public LevelImpl resetLevel() {
         if (this.getLevelNumber() == 1) {
             LevelOne.get().resetGrid();
             LevelOne.get().resetLevelOne();

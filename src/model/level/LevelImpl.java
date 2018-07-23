@@ -1,0 +1,204 @@
+package model.level;
+
+import controller.player.PlayerInput;
+import java.awt.Point;
+import java.util.ArrayList;
+import java.util.List;
+import controller.Score;
+import controller.SoundManager;
+import javafx.event.EventHandler;
+import javafx.scene.Scene;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.input.KeyEvent;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.ColumnConstraints;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.RowConstraints;
+import model.obstacle.Obstacle;
+
+public class LevelImpl {
+
+    protected AnchorPane root;
+    protected Scene gameScene;
+    private final GridPane grid;
+    protected ImageView background;
+    private String backgroundPath;
+    private String tilePath;
+    protected String stepSoundPath;
+    protected String musicPath;
+    private int mapBoundMinX;
+    private int mapBoundMaxX;
+    private int mapBoundMinY;
+    private int mapBoundMaxY;
+    private int charStartCol;
+    private int charStartRow;
+    private int charFinishCol;
+    private int charFinishRow;
+    private Point endPosition;
+    private final List<Point> playableMap;
+
+    public LevelImpl() {
+        this.root = new AnchorPane();
+        this.gameScene = new Scene(this.root);
+        this.grid = new GridPane();
+        this.playableMap = new ArrayList<Point>();
+
+        final int numRow = 21;
+        final int numCol = 21;
+
+        for (int i = 0; i < numRow; i++) {
+            final RowConstraints row = new RowConstraints();
+            row.setPercentHeight((double) 100 / numRow);
+            this.grid.getRowConstraints().add(row);
+        }
+
+        for (int i = 0; i < numCol; i++) {
+            final ColumnConstraints column = new ColumnConstraints();
+            column.setPercentWidth((double) 100 / numCol);
+            this.grid.getColumnConstraints().add(column);
+        }
+
+        this.grid.setGridLinesVisible(false);
+
+        AnchorPane.setLeftAnchor(this.grid, 0.0);
+        AnchorPane.setRightAnchor(this.grid, 0.0);
+        AnchorPane.setTopAnchor(this.grid, 0.0);
+        AnchorPane.setBottomAnchor(this.grid, 0.0);
+    }
+
+    public void resetGrid() {
+        this.grid.getChildren().clear();
+        this.root.getChildren().remove(this.grid);
+        this.root.getChildren().remove(Score.get().getText());
+    }
+
+    public Scene getGameScene() {
+        return this.gameScene;
+    }
+
+    public GridPane getGrid() {
+        return this.grid;
+    }
+
+    protected void setTilePath(final String tilePath) {
+        this.tilePath = tilePath;
+    }
+
+    public String getTilePath() {
+        return this.tilePath;
+    }
+
+    protected void setBackground(final String backgroundPath) {
+        this.backgroundPath = backgroundPath;
+        this.background = new ImageView(new Image(this.backgroundPath));
+
+        this.background.fitWidthProperty().bind(this.root.widthProperty());
+        this.background.fitHeightProperty().bind(this.root.heightProperty());
+        this.background.preserveRatioProperty();
+    }
+
+    public String getBackgroundPath() {
+        return this.backgroundPath;
+    }
+
+    protected void setMapBounds(final int mapBoundMinX, final int mapBoundMaxX, final int mapBoundMinY,
+            final int mapBoundMaxY) {
+        this.mapBoundMinX = mapBoundMinX;
+        this.mapBoundMaxX = mapBoundMaxX;
+        this.mapBoundMinY = mapBoundMinY;
+        this.mapBoundMaxY = mapBoundMaxY;
+    }
+
+    protected void setPlayableMap() {
+        for (int x = this.mapBoundMinX; x <= this.mapBoundMaxX; x++) {
+            for (int y = this.mapBoundMinY; y <= this.mapBoundMaxY; y++) {
+                this.playableMap.add(new Point(x, y));
+            }
+        }
+        this.playableMap.removeAll(Obstacle.get().getObstaclePositions().keySet());
+    }
+
+    public List<Point> getPlayableMap() {
+        return this.playableMap;
+    }
+
+    public void printPlayableMap() {
+        System.out.println(this.playableMap.toString());
+    }
+
+    protected void setCharStartFinish(final int charStartCol, final int charStartRow, final int charFinishCol,
+            final int charFinishRow) {
+        this.charStartCol = charStartCol;
+        this.charStartRow = charStartRow;
+        this.charFinishCol = charFinishCol;
+        this.charFinishRow = charFinishRow;
+        this.endPosition = new Point(this.charFinishCol, this.charFinishRow);
+    }
+
+    public Point getEndPosition() {
+        return this.endPosition;
+    }
+
+    public int getMapBoundMaxX() {
+        return this.mapBoundMaxX;
+    }
+
+    public int getMapBoundMinX() {
+        return this.mapBoundMinX;
+    }
+
+    public int getMapBoundMaxY() {
+        return this.mapBoundMaxY;
+    }
+
+    public int getMapBoundMinY() {
+        return this.mapBoundMinY;
+    }
+
+    public int getCharStartCol() {
+        return this.charStartCol;
+    }
+
+    public int getCharStartRow() {
+        return this.charStartRow;
+    }
+
+    public int getCharFinishCol() {
+        return this.charFinishCol;
+    }
+
+    public int getCharFinishRow() {
+        return this.charFinishRow;
+    }
+
+    public String getStepSoundPath() {
+        return this.stepSoundPath;
+    }
+
+    public void setStepSoundPath(final String stepSoundPath) {
+        this.stepSoundPath = stepSoundPath;
+    }
+
+    public void setMusicPath(final String musicPath) {
+        this.musicPath = musicPath;
+    }
+
+    public void playMusic() {
+        SoundManager.get().startMusic(this.musicPath, true);
+    }
+
+    protected void inputEvent() {
+        this.getGameScene().setOnKeyPressed(new EventHandler<KeyEvent>() {
+            public void handle(final KeyEvent event) {
+                PlayerInput.get().keyPressed(event);
+            }
+        });
+
+        this.getGameScene().setOnKeyReleased(new EventHandler<KeyEvent>() {
+            public void handle(final KeyEvent event) {
+                PlayerInput.get().keyReleased(event);
+            }
+        });
+    }
+}

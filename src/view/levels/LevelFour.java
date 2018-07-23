@@ -3,14 +3,14 @@ package view.levels;
 import controller.Score;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import model.level.Level;
+import model.level.LevelImpl;
 import model.obstacle.Obstacle;
 import utilities.Utilities;
 import view.PlayerGraphic;
 import view.animations.CatAnimation;
 import view.animations.MovingUpAnimation;
 
-public class LevelFour extends Level {
+public class LevelFour extends LevelImpl {
 
     private static final LevelFour SINGLETON = new LevelFour();
     private final String obstacleOrangeBlueBallsPath;

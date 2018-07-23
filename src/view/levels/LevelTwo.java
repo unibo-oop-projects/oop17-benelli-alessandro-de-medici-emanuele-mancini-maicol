@@ -1,14 +1,14 @@
 package view.levels;
 
 import controller.Score;
-import model.level.Level;
+import model.level.LevelImpl;
 import model.obstacle.Obstacle;
 import utilities.Utilities;
 import view.PlayerGraphic;
 import view.animations.MovingDownAnimation;
 import view.animations.OneDirectionAnimation;
 
-public class LevelTwo extends Level {
+public class LevelTwo extends LevelImpl {
 
     private static final LevelTwo SINGLETON = new LevelTwo();
     private final String obstacleFlowersPath;
