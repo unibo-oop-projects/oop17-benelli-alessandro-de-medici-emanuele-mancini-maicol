@@ -4,7 +4,7 @@ import controller.Score;
 import model.level.LevelImpl;
 import model.obstacle.Obstacle;
 import utilities.Utilities;
-import view.PlayerGraphic;
+import view.PlayerGraphicImpl;
 import view.animations.FishAnimation;
 import view.animations.OneDirectionAnimation;
 
@@ -31,7 +31,7 @@ public class LevelOne extends LevelImpl {
         this.setBackground("/levelOne/levelOne.png");
         this.setTilePath("/images/touchTile.png");
 
-        PlayerGraphic.get().playerSetup(this.getCharStartCol(), this.getCharStartRow(), this.getGrid());
+        PlayerGraphicImpl.get().playerSetup(this.getCharStartCol(), this.getCharStartRow(), this.getGrid());
 
         Obstacle.get().addObstacleToGrid(this.obstacleBarrelPath, 21, 14.61, 11, 14, this.getGrid());
         Obstacle.get().addObstacleToGrid(this.obstacleBarrelPath, 21, 14.61, 12, 14, this.getGrid());
@@ -53,7 +53,7 @@ public class LevelOne extends LevelImpl {
     }
 
     public void resetLevelOne() {
-        PlayerGraphic.get().playerSetup(this.getCharStartCol(), this.getCharStartRow(), this.getGrid());
+        PlayerGraphicImpl.get().playerSetup(this.getCharStartCol(), this.getCharStartRow(), this.getGrid());
 
         Obstacle.get().addObstacleToGrid(this.obstacleBarrelPath, 21, 14.61, 11, 14, this.getGrid());
         Obstacle.get().addObstacleToGrid(this.obstacleBarrelPath, 21, 14.61, 12, 14, this.getGrid());

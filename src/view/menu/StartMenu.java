@@ -2,7 +2,7 @@ package view.menu;
 
 import controller.ControllerImpl;
 import controller.SceneManager;
-import controller.SoundManager;
+import controller.SoundManagerImpl;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.event.ActionEvent;
@@ -45,7 +45,7 @@ public class StartMenu {
         final CharAnimation noMovingChar = new CharAnimation(42, 21, Utilities.W / 2 - Utilities.W / (42),
                 Utilities.H / 10, "/charAnimationFrame/char.png");
 
-        SoundManager.get().startMusic("/songs/menuMusic.mp3", true);
+        SoundManagerImpl.get().startMusic("/songs/menuMusic.mp3", true);
 
         this.menuScene.getStylesheets().add(this.getClass().getResource("styleStartMenu.css").toExternalForm());
         startBtn.setId("startBtn");
@@ -85,7 +85,7 @@ public class StartMenu {
         startBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(final ActionEvent e) {
-                SoundManager.get().stopMusic();
+                SoundManagerImpl.get().stopMusic();
                 SceneManager.get().sceneSetter(Tutorial.get().getScene());
             }
         });
@@ -108,27 +108,27 @@ public class StartMenu {
         startBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
             @Override
             public void handle(final MouseEvent e) {
-                SoundManager.get().startEffect("/songs/buttonSound.mp3");
+                SoundManagerImpl.get().startEffect("/songs/buttonSound.mp3");
             }
         });
 
         settingsBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
             @Override
             public void handle(final MouseEvent e) {
-                SoundManager.get().startEffect("/songs/buttonSound.mp3");
+                SoundManagerImpl.get().startEffect("/songs/buttonSound.mp3");
             }
         });
 
         quitBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
             @Override
             public void handle(final MouseEvent e) {
-                SoundManager.get().startEffect("/songs/buttonSound.mp3");
+                SoundManagerImpl.get().startEffect("/songs/buttonSound.mp3");
             }
         });
     }
 
     public void soundRestart() {
-        SoundManager.get().startMusic("/songs/menuMusic.mp3", true);
+        SoundManagerImpl.get().startMusic("/songs/menuMusic.mp3", true);
     }
 
     public Scene getScene() {

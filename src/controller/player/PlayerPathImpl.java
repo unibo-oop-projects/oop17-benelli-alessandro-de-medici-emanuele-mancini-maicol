@@ -4,11 +4,11 @@ import java.awt.Point;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import controller.GameStatus;
+import controller.GameStatusImpl;
 import controller.LevelManager;
 import javafx.scene.image.ImageView;
 import model.obstacle.Obstacle;
-import model.player.Player;
+import model.player.PlayerImpl;
 
 public class PlayerPathImpl implements PlayerPath {
 
@@ -20,31 +20,31 @@ public class PlayerPathImpl implements PlayerPath {
     }
 
     public void savePath() {
-        this.playerPositions.add(Player.get().getPlayerPosition());
+        this.playerPositions.add(PlayerImpl.get().getPlayerPosition());
     }
 
     public void checkPath() {
         for (int i = 0; i < (this.playerPositions.size() - 1); i++) {
-            if (this.playerPositions.get(i).equals(Player.get().getPlayerPosition())) {
-                GameStatus.get().gameOver();
+            if (this.playerPositions.get(i).equals(PlayerImpl.get().getPlayerPosition())) {
+                GameStatusImpl.get().gameOver();
             }
         }
 
-        if (Player.get().getPlayerPosition().equals(LevelManager.get().chooseLevel().getEndPosition())) {
+        if (PlayerImpl.get().getPlayerPosition().equals(LevelManager.get().chooseLevel().getEndPosition())) {
             checkVictory();
         }
     }
 
     private void checkVictory() {
         if (this.playerPositions.containsAll(LevelManager.get().chooseLevel().getPlayableMap())) {
-            GameStatus.get().success();
+            GameStatusImpl.get().success();
         } else {
-            GameStatus.get().gameOver();
+            GameStatusImpl.get().gameOver();
         }
     }
 
     public boolean checkObstacle(final int x, final int y) {
-        final Point point = new Point(Player.get().getCharacterX() + x, Player.get().getCharacterY() + y);
+        final Point point = new Point(PlayerImpl.get().getCharacterX() + x, PlayerImpl.get().getCharacterY() + y);
 
         for (final Map.Entry<Point, ImageView> obstacle : Obstacle.get().getObstaclePositions().entrySet()) {
             if ((obstacle.getKey()).equals(point)) {
@@ -55,14 +55,14 @@ public class PlayerPathImpl implements PlayerPath {
     }
 
     public boolean checkBound(final int x, final int y) {
-        return (Player.get().getCharacterX() + x < LevelManager.get().chooseLevel().getMapBoundMinX()
-                || Player.get().getCharacterX() + x > LevelManager.get().chooseLevel().getMapBoundMaxX()
-                || Player.get().getCharacterY() + y < LevelManager.get().chooseLevel().getMapBoundMinY()
-                || Player.get().getCharacterY() + y > LevelManager.get().chooseLevel().getMapBoundMaxY())
-                && !(Player.get().getCharacterX() + x == LevelManager.get().chooseLevel().getCharStartCol()
-                        && Player.get().getCharacterY() + y <= LevelManager.get().chooseLevel().getCharStartRow()
-                        && Player.get().getCharacterX() + x == LevelManager.get().chooseLevel().getCharFinishCol()
-                        && Player.get().getCharacterY() + y >= LevelManager.get().chooseLevel().getCharFinishRow())
+        return (PlayerImpl.get().getCharacterX() + x < LevelManager.get().chooseLevel().getMapBoundMinX()
+                || PlayerImpl.get().getCharacterX() + x > LevelManager.get().chooseLevel().getMapBoundMaxX()
+                || PlayerImpl.get().getCharacterY() + y < LevelManager.get().chooseLevel().getMapBoundMinY()
+                || PlayerImpl.get().getCharacterY() + y > LevelManager.get().chooseLevel().getMapBoundMaxY())
+                && !(PlayerImpl.get().getCharacterX() + x == LevelManager.get().chooseLevel().getCharStartCol()
+                        && PlayerImpl.get().getCharacterY() + y <= LevelManager.get().chooseLevel().getCharStartRow()
+                        && PlayerImpl.get().getCharacterX() + x == LevelManager.get().chooseLevel().getCharFinishCol()
+                        && PlayerImpl.get().getCharacterY() + y >= LevelManager.get().chooseLevel().getCharFinishRow())
                                 ? true
                                 : false;
     }

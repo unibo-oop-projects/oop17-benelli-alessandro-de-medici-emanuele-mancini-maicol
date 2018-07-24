@@ -6,7 +6,7 @@ import javafx.scene.image.ImageView;
 import model.level.LevelImpl;
 import model.obstacle.Obstacle;
 import utilities.Utilities;
-import view.PlayerGraphic;
+import view.PlayerGraphicImpl;
 
 public class LevelFive extends LevelImpl {
 
@@ -48,7 +48,7 @@ public class LevelFive extends LevelImpl {
         this.setBackground("/levelFive/levelFive.png");
         this.setTilePath("/images/touchTile5.png");
 
-        PlayerGraphic.get().playerSetup(this.getCharStartCol(), this.getCharStartRow(), this.getGrid());
+        PlayerGraphicImpl.get().playerSetup(this.getCharStartCol(), this.getCharStartRow(), this.getGrid());
 
         Obstacle.get().addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 4, 14, this.getGrid());
         Obstacle.get().addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 5, 14, this.getGrid());
@@ -82,7 +82,7 @@ public class LevelFive extends LevelImpl {
     }
 
     public void resetLevelFive() {
-        PlayerGraphic.get().playerSetup(this.getCharStartCol(), this.getCharStartRow(), this.getGrid());
+        PlayerGraphicImpl.get().playerSetup(this.getCharStartCol(), this.getCharStartRow(), this.getGrid());
 
         Obstacle.get().addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 4, 14, this.getGrid());
         Obstacle.get().addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 5, 14, this.getGrid());

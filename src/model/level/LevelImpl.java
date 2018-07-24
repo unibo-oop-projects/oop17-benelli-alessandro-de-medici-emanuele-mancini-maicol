@@ -4,7 +4,7 @@ import java.awt.Point;
 import java.util.ArrayList;
 import java.util.List;
 import controller.Score;
-import controller.SoundManager;
+import controller.SoundManagerImpl;
 import controller.player.PlayerInputImpl;
 import javafx.event.EventHandler;
 import javafx.scene.Scene;
@@ -185,7 +185,7 @@ public class LevelImpl implements Level {
     }
 
     public void playMusic() {
-        SoundManager.get().startMusic(this.musicPath, true);
+        SoundManagerImpl.get().startMusic(this.musicPath, true);
     }
 
     protected void inputEvent() {

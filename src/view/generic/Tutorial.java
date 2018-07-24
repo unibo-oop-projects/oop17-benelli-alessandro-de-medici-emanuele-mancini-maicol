@@ -3,7 +3,7 @@ package view.generic;
 import controller.LevelManager;
 import controller.SceneManager;
 import controller.Score;
-import controller.SoundManager;
+import controller.SoundManagerImpl;
 import javafx.animation.FadeTransition;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
@@ -67,7 +67,7 @@ public class Tutorial {
         continueBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
             @Override
             public void handle(final MouseEvent e) {
-                SoundManager.get().startEffect("/songs/buttonSound.mp3");
+                SoundManagerImpl.get().startEffect("/songs/buttonSound.mp3");
             }
         });
     }

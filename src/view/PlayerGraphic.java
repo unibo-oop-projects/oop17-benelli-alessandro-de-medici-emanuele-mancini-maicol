@@ -1,81 +1,21 @@
 package view;
 
-import controller.GameStatus;
-import javafx.animation.Animation;
-import javafx.geometry.VPos;
-import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
-import javafx.util.Duration;
-import model.player.Player;
-import utilities.Utilities;
-import view.animations.SpriteAnimation;
 
-public class PlayerGraphic {
+public interface PlayerGraphic {
 
-    private static final PlayerGraphic SINGLETON = new PlayerGraphic();
-    private final ImageView charFrames;
-    private Animation character;
-
-    public PlayerGraphic() {
-        this.charFrames = new ImageView(new Image("/charAnimationFrame/charMovement.png"));
-    }
-
-    public void charUp(final double duration) {
-        this.character = new SpriteAnimation(this.charFrames, Duration.millis(1), 0, 5, 6, 112, 288, 56, 96);
-        this.character.play();
-        this.character = new SpriteAnimation(this.charFrames, Duration.millis(duration), 1, 5, 6, 112, 288, 56, 96);
-        this.character.play();
-    }
-
-    public void charDown(final double duration) {
-        this.character = new SpriteAnimation(this.charFrames, Duration.millis(1), 0, 5, 6, 112, 0, 56, 96);
-        this.character.play();
-        this.character = new SpriteAnimation(this.charFrames, Duration.millis(duration), 1, 5, 6, 112, 0, 56, 96);
-        this.character.play();
-    }
-
-    public void charLeft(final double duration) {
-        this.character = new SpriteAnimation(this.charFrames, Duration.millis(1), 0, 4, 6, 112, 96, 56, 96);
-        this.character.play();
-        this.character = new SpriteAnimation(this.charFrames, Duration.millis(duration), 1, 4, 6, 112, 96, 56, 96);
-        this.character.play();
-    }
-
-    public void charRight(final double duration) {
-        this.character = new SpriteAnimation(this.charFrames, Duration.millis(1), 0, 4, 6, 112, 192, 56, 96);
-        this.character.play();
-        this.character = new SpriteAnimation(this.charFrames, Duration.millis(duration), 1, 4, 6, 112, 192, 56, 96);
-        this.character.play();
-    }
-
-    public void playerSetup(final int column, final int row, final GridPane grid) {
-        this.charFrames.setFitWidth((double) Utilities.W / 21.5);
-        this.charFrames.setFitHeight((double) Utilities.H / 12);
-
-        if (GameStatus.get().isGamePause()) {
-            grid.add(this.charFrames, Player.get().getCharacterX(), Player.get().getCharacterY());
-        } else {
-            grid.add(this.charFrames, column, row);
-        }
-
-        GridPane.setValignment(this.charFrames, VPos.BOTTOM);
-
-        Player.get().setCharacterX(GridPane.getColumnIndex(this.charFrames));
-        Player.get().setCharacterY(GridPane.getRowIndex(this.charFrames));
-
-        this.charDown(1);
-    }
-
-    public void stopAnimation() {
-        this.character.stop();
-    }
-
-    public ImageView getCharFrames() {
-        return this.charFrames;
-    }
-
-    public static PlayerGraphic get() {
-        return SINGLETON;
-    }
+    void charUp(final double duration);
+    
+    void charDown(final double duration);
+    
+    void charLeft(final double duration);
+    
+    void charRight(final double duration);
+    
+    void playerSetup(final int column, final int row, final GridPane grid);
+    
+    void stopAnimation();
+    
+    ImageView getCharFrames();
 }

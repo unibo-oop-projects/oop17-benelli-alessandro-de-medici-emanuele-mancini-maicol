@@ -3,7 +3,7 @@ package view.generic;
 import controller.LevelManager;
 import controller.SceneManager;
 import controller.Score;
-import controller.SoundManager;
+import controller.SoundManagerImpl;
 import controller.player.PlayerInputImpl;
 import javafx.animation.FadeTransition;
 import javafx.event.ActionEvent;
@@ -66,7 +66,7 @@ public class GameOver {
             @Override
             public void handle(final ActionEvent e) {
                 LevelManager.get().resetLevelNumber();
-                SoundManager.get().stopMusic();
+                SoundManagerImpl.get().stopMusic();
                 LevelManager.get().resetLevel();
                 PlayerInputImpl.get().setRepeat(false);
                 StartMenu.get().soundRestart();
@@ -77,14 +77,14 @@ public class GameOver {
         menuBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
             @Override
             public void handle(final MouseEvent e) {
-                SoundManager.get().startEffect("/songs/buttonSound.mp3");
+                SoundManagerImpl.get().startEffect("/songs/buttonSound.mp3");
             }
         });
 
         restartBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(final ActionEvent e) {
-                SoundManager.get().stopMusic();
+                SoundManagerImpl.get().stopMusic();
                 LevelManager.get().resetLevel();
                 PlayerInputImpl.get().setRepeat(false);
                 LevelManager.get().chooseLevel().playMusic();
@@ -96,7 +96,7 @@ public class GameOver {
         restartBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
             @Override
             public void handle(final MouseEvent e) {
-                SoundManager.get().startEffect("/songs/buttonSound.mp3");
+                SoundManagerImpl.get().startEffect("/songs/buttonSound.mp3");
             }
         });
     }
@@ -106,7 +106,7 @@ public class GameOver {
     }
 
     public void soundStart() {
-        SoundManager.get().startMusic("/songs/gameOverSound.mp3", false);
+        SoundManagerImpl.get().startMusic("/songs/gameOverSound.mp3", false);
     }
 
     public Scene getScene() {

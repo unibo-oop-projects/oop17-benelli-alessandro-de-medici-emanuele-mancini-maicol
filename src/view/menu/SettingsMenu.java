@@ -1,7 +1,7 @@
 package view.menu;
 
 import controller.SceneManager;
-import controller.SoundManager;
+import controller.SoundManagerImpl;
 import javafx.animation.FadeTransition;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
@@ -62,7 +62,7 @@ public class SettingsMenu {
         this.volumeSlider.valueProperty().addListener(new ChangeListener<Number>() {
             public void changed(final ObservableValue<? extends Number> ov, final Number old_val,
                     final Number new_val) {
-                SoundManager.get().updateMusicVolume(new_val.doubleValue());
+                SoundManagerImpl.get().updateMusicVolume(new_val.doubleValue());
             }
         });
 
@@ -80,13 +80,13 @@ public class SettingsMenu {
         returnBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
             @Override
             public void handle(final MouseEvent e) {
-                SoundManager.get().startEffect("/songs/buttonSound.mp3");
+                SoundManagerImpl.get().startEffect("/songs/buttonSound.mp3");
             }
         });
     }
 
     public void updateVolumeSlider() {
-        this.volumeSlider.setValue(SoundManager.get().getMusicVolume());
+        this.volumeSlider.setValue(SoundManagerImpl.get().getMusicVolume());
     }
 
     public Scene getScene() {

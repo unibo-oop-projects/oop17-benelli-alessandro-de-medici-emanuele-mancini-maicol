@@ -1,11 +1,11 @@
 package controller.player;
 
-import controller.GameStatus;
+import controller.GameStatusImpl;
 import controller.LevelManager;
-import controller.SoundManager;
+import controller.SoundManagerImpl;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
-import model.player.Player;
+import model.player.PlayerImpl;
 
 public class PlayerInputImpl implements PlayerInput {
 
@@ -18,29 +18,29 @@ public class PlayerInputImpl implements PlayerInput {
             case W:
             case UP:
                 this.stepSound();
-                Player.get().move(1);
+                PlayerImpl.get().move(1);
                 this.setRepeat(true);
                 break;
             case S:
             case DOWN:
                 this.stepSound();
-                Player.get().move(2);
+                PlayerImpl.get().move(2);
                 this.setRepeat(true);
                 break;
             case A:
             case LEFT:
                 this.stepSound();
-                Player.get().move(3);
+                PlayerImpl.get().move(3);
                 this.setRepeat(true);
                 break;
             case D:
             case RIGHT:
                 this.stepSound();
-                Player.get().move(4);
+                PlayerImpl.get().move(4);
                 this.setRepeat(true);
                 break;
             case ESCAPE:
-                GameStatus.get().gamePause();
+                GameStatusImpl.get().gamePause();
                 break;
             default:
                 break;
@@ -66,7 +66,7 @@ public class PlayerInputImpl implements PlayerInput {
     }
 
     private void stepSound() {
-        SoundManager.get().startEffect(LevelManager.get().chooseLevel().getStepSoundPath());
+        SoundManagerImpl.get().startEffect(LevelManager.get().chooseLevel().getStepSoundPath());
     }
 
     public static PlayerInputImpl get() {

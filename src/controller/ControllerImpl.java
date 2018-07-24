@@ -2,7 +2,7 @@ package controller;
 
 import javafx.application.Platform;
 
-public class ControllerImpl {
+public class ControllerImpl implements Controller {
 
     private static final ControllerImpl SINGLETON = new ControllerImpl();
 

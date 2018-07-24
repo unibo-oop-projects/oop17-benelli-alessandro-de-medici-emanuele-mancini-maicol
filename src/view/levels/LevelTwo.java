@@ -4,7 +4,7 @@ import controller.Score;
 import model.level.LevelImpl;
 import model.obstacle.Obstacle;
 import utilities.Utilities;
-import view.PlayerGraphic;
+import view.PlayerGraphicImpl;
 import view.animations.MovingDownAnimation;
 import view.animations.OneDirectionAnimation;
 
@@ -39,7 +39,7 @@ public class LevelTwo extends LevelImpl {
         this.setBackground("/levelTwo/levelTwo.png");
         this.setTilePath("/images/touchTile2.png");
 
-        PlayerGraphic.get().playerSetup(this.getCharStartCol(), this.getCharStartRow(), this.getGrid());
+        PlayerGraphicImpl.get().playerSetup(this.getCharStartCol(), this.getCharStartRow(), this.getGrid());
 
         Obstacle.get().addObstacleToGrid(this.obstacleFlowersPath, 21, 21, 6, 8, this.getGrid());
         Obstacle.get().addObstacleToGrid(this.obstacleFlowersPath, 21, 21, 7, 10, this.getGrid());
@@ -63,7 +63,7 @@ public class LevelTwo extends LevelImpl {
     }
 
     public void resetLevelTwo() {
-        PlayerGraphic.get().playerSetup(this.getCharStartCol(), this.getCharStartRow(), this.getGrid());
+        PlayerGraphicImpl.get().playerSetup(this.getCharStartCol(), this.getCharStartRow(), this.getGrid());
 
         Obstacle.get().addObstacleToGrid(this.obstacleFlowersPath, 21, 21, 6, 8, this.getGrid());
         Obstacle.get().addObstacleToGrid(this.obstacleFlowersPath, 21, 21, 7, 10, this.getGrid());
