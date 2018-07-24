@@ -10,11 +10,18 @@ import javafx.scene.image.ImageView;
 import model.obstacle.Obstacle;
 import model.player.PlayerImpl;
 
+/**
+ * Class that manages player's path and collision with obstacles.
+ *
+ */
 public class PlayerPathImpl implements PlayerPath {
 
     private static final PlayerPathImpl SINGLETON = new PlayerPathImpl();
     private final List<Point> playerPositions;
 
+    /**
+     * Constructor.
+     */
     public PlayerPathImpl() {
         this.playerPositions = new ArrayList<Point>();
     }
@@ -31,10 +38,13 @@ public class PlayerPathImpl implements PlayerPath {
         }
 
         if (PlayerImpl.get().getPlayerPosition().equals(LevelManager.get().chooseLevel().getEndPosition())) {
-            checkVictory();
+            this.checkVictory();
         }
     }
 
+    /**
+     * Method called to check if player has touched all playable tiles of the level.
+     */
     private void checkVictory() {
         if (this.playerPositions.containsAll(LevelManager.get().chooseLevel().getPlayableMap())) {
             GameStatusImpl.get().success();
@@ -75,6 +85,11 @@ public class PlayerPathImpl implements PlayerPath {
         this.playerPositions.toString();
     }
 
+    /**
+     * Method that returns an instance of PlayerPathImpl.
+     * 
+     * @return an instance of PlayerPathImpl
+     */
     public static PlayerPathImpl get() {
         return SINGLETON;
     }

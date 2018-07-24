@@ -10,6 +10,10 @@ import controller.LevelManager;
 import controller.player.PlayerPathImpl;
 import utilities.Utilities;
 
+/**
+ * Class that manages player's movement.
+ *
+ */
 public class PlayerImpl implements Player {
 
     private static final PlayerImpl SINGLETON = new PlayerImpl();
@@ -47,6 +51,14 @@ public class PlayerImpl implements Player {
         return new Point(this.getCharacterX(), this.getCharacterY());
     }
 
+    /**
+     * Method called to move the player by the given x and y parameters.
+     * 
+     * @param x
+     *            how much player has to move on x axis
+     * @param y
+     *            how much player has to move on y axis
+     */
     private void updatePlayerPosition(final int x, final int y) {
         if (!PlayerPathImpl.get().checkBound(x, y) && !PlayerPathImpl.get().checkObstacle(x, y)) {
             PlayerPathImpl.get().savePath();
@@ -63,6 +75,10 @@ public class PlayerImpl implements Player {
         }
     }
 
+    /**
+     * Method called to fix a layer issue with a step tile effect when player is
+     * behind an obstacle.
+     */
     private void updateObstacleLayer() {
         for (final Map.Entry<Point, ImageView> obstacle : Obstacle.get().getObstaclePositions().entrySet()) {
             if ((this.getCharacterX().equals((int) obstacle.getKey().getX())
@@ -98,6 +114,11 @@ public class PlayerImpl implements Player {
         this.characterY = y;
     }
 
+    /**
+     * Method that returns an instance of PlayerImpl.
+     * 
+     * @return an instance of PlayerImpl
+     */
     public static PlayerImpl get() {
         return SINGLETON;
     }

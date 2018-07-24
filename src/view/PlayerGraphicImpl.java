@@ -11,12 +11,19 @@ import model.player.PlayerImpl;
 import utilities.Utilities;
 import view.animations.SpriteAnimation;
 
+/**
+ * Class that manages graphic position and movement of the player.
+ *
+ */
 public class PlayerGraphicImpl implements PlayerGraphic {
 
     private static final PlayerGraphicImpl SINGLETON = new PlayerGraphicImpl();
     private final ImageView charFrames;
     private Animation character;
 
+    /**
+     * Constructor.
+     */
     public PlayerGraphicImpl() {
         this.charFrames = new ImageView(new Image("/charAnimationFrame/charMovement.png"));
     }
@@ -75,6 +82,11 @@ public class PlayerGraphicImpl implements PlayerGraphic {
         return this.charFrames;
     }
 
+    /**
+     * Method that returns an instance of PlayerGraphicImpl.
+     * 
+     * @return an instance of PlayerGraphicImpl
+     */
     public static PlayerGraphicImpl get() {
         return SINGLETON;
     }

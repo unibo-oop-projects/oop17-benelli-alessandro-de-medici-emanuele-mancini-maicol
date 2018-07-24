@@ -7,6 +7,10 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import model.player.PlayerImpl;
 
+/**
+ * Class that manages player input while playing.
+ *
+ */
 public class PlayerInputImpl implements PlayerInput {
 
     private static final PlayerInputImpl SINGLETON = new PlayerInputImpl();
@@ -57,6 +61,11 @@ public class PlayerInputImpl implements PlayerInput {
         }
     }
 
+    /**
+     * Method that returns the value of repeat field.
+     * 
+     * @return repeat value
+     */
     private boolean isRepeat() {
         return this.repeat;
     }
@@ -65,10 +74,18 @@ public class PlayerInputImpl implements PlayerInput {
         this.repeat = repeat;
     }
 
+    /**
+     * Method that starts the current level's step sound.
+     */
     private void stepSound() {
         SoundManagerImpl.get().startEffect(LevelManager.get().chooseLevel().getStepSoundPath());
     }
 
+    /**
+     * Method that returns an instance of PlayerInputImpl.
+     * 
+     * @return an instance of PlayerInputImpl
+     */
     public static PlayerInputImpl get() {
         return SINGLETON;
     }

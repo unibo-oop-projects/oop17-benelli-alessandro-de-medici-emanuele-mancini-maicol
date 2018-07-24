@@ -8,6 +8,10 @@ import view.generic.GameOver;
 import view.generic.LevelComplete;
 import view.generic.PauseMenu;
 
+/**
+ * Class that manages the game status.
+ *
+ */
 public class GameStatusImpl implements GameStatus {
 
     private static final GameStatusImpl SINGLETON = new GameStatusImpl();
@@ -26,6 +30,10 @@ public class GameStatusImpl implements GameStatus {
         SceneManager.get().sceneSetter(GameOver.get().getScene());
     }
 
+    /**
+     * Method called when player completes a level. Clear current level settings,
+     * set level number to next level and show GameComplete scene.
+     */
     private void levelComplete() {
         PlayerPathImpl.get().clearPath();
         Obstacle.get().clearObstaclePositions();
@@ -41,6 +49,10 @@ public class GameStatusImpl implements GameStatus {
         SceneManager.get().sceneSetter(LevelComplete.get().getScene());
     }
 
+    /**
+     * Method called when player completes the game. Clear current level settings,
+     * set level number to first level and show GameComplete scene.
+     */
     private void gameComplete() {
         PlayerPathImpl.get().clearPath();
         Obstacle.get().clearObstaclePositions();
@@ -79,6 +91,11 @@ public class GameStatusImpl implements GameStatus {
         this.gamePauseStatus = gamePause;
     }
 
+    /**
+     * Method that returns an instance of GameStatusImpl.
+     * 
+     * @return an instance of GameStatusImpl
+     */
     public static GameStatusImpl get() {
         return SINGLETON;
     }
