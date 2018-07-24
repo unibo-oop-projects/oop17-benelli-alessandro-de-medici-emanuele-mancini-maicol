@@ -15,18 +15,21 @@ import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.RowConstraints;
-import model.obstacle.Obstacle;
+import model.obstacle.ObstacleImpl;
 
+/**
+ * Class that is used to be extended by each levels' class.
+ *
+ */
 public class LevelImpl implements Level {
-
-    protected AnchorPane root;
-    protected Scene gameScene;
+    private AnchorPane root;
+    private Scene gameScene;
     private final GridPane grid;
-    protected ImageView background;
+    private ImageView background;
     private String backgroundPath;
     private String tilePath;
-    protected String stepSoundPath;
-    protected String musicPath;
+    private String stepSoundPath;
+    private String musicPath;
     private int mapBoundMinX;
     private int mapBoundMaxX;
     private int mapBoundMinY;
@@ -38,6 +41,9 @@ public class LevelImpl implements Level {
     private Point endPosition;
     private final List<Point> playableMap;
 
+    /**
+     * Constructor.
+     */
     public LevelImpl() {
         this.root = new AnchorPane();
         this.gameScene = new Scene(this.root);
@@ -67,10 +73,8 @@ public class LevelImpl implements Level {
         AnchorPane.setBottomAnchor(this.grid, 0.0);
     }
 
-    public void resetGrid() {
-        this.grid.getChildren().clear();
-        this.root.getChildren().remove(this.grid);
-        this.root.getChildren().remove(Score.get().getText());
+    public AnchorPane getRoot() {
+        return this.root;
     }
 
     public Scene getGameScene() {
@@ -81,12 +85,27 @@ public class LevelImpl implements Level {
         return this.grid;
     }
 
+    public void resetGrid() {
+        this.grid.getChildren().clear();
+        this.root.getChildren().remove(this.grid);
+        this.root.getChildren().remove(Score.get().getText());
+    }
+
+    /**
+     * Sets the path of the tile's image.
+     * 
+     * @param tilePath image path
+     */
     protected void setTilePath(final String tilePath) {
         this.tilePath = tilePath;
     }
 
     public String getTilePath() {
         return this.tilePath;
+    }
+
+    public ImageView getBackground() {
+        return this.background;
     }
 
     protected void setBackground(final String backgroundPath) {
@@ -102,6 +121,14 @@ public class LevelImpl implements Level {
         return this.backgroundPath;
     }
 
+    /**
+     * Sets the values for the bounds of the playable map.
+     * 
+     * @param mapBoundMinX minimum value of the x coordinate
+     * @param mapBoundMaxX maximum value of the x coordinate
+     * @param mapBoundMinY minimum value of the y coordinate
+     * @param mapBoundMaxY maximum value of the y coordinate
+     */
     protected void setMapBounds(final int mapBoundMinX, final int mapBoundMaxX, final int mapBoundMinY,
             final int mapBoundMaxY) {
         this.mapBoundMinX = mapBoundMinX;
@@ -110,13 +137,16 @@ public class LevelImpl implements Level {
         this.mapBoundMaxY = mapBoundMaxY;
     }
 
+    /**
+     * Sets all tiles which the player can step on.
+     */
     protected void setPlayableMap() {
         for (int x = this.mapBoundMinX; x <= this.mapBoundMaxX; x++) {
             for (int y = this.mapBoundMinY; y <= this.mapBoundMaxY; y++) {
                 this.playableMap.add(new Point(x, y));
             }
         }
-        this.playableMap.removeAll(Obstacle.get().getObstaclePositions().keySet());
+        this.playableMap.removeAll(ObstacleImpl.get().getObstaclePositions().keySet());
     }
 
     public List<Point> getPlayableMap() {
@@ -127,6 +157,14 @@ public class LevelImpl implements Level {
         System.out.println(this.playableMap.toString());
     }
 
+    /**
+     * Sets the starting and ending positions of the player.
+     * 
+     * @param charStartCol  starting column
+     * @param charStartRow  starting row
+     * @param charFinishCol ending column
+     * @param charFinishRow ending row
+     */
     protected void setCharStartFinish(final int charStartCol, final int charStartRow, final int charFinishCol,
             final int charFinishRow) {
         this.charStartCol = charStartCol;
@@ -188,6 +226,9 @@ public class LevelImpl implements Level {
         SoundManagerImpl.get().startMusic(this.musicPath, true);
     }
 
+    /**
+     * Handles player's input.
+     */
     protected void inputEvent() {
         this.getGameScene().setOnKeyPressed(new EventHandler<KeyEvent>() {
             public void handle(final KeyEvent event) {

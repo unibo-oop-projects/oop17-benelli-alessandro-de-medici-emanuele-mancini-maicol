@@ -1,7 +1,7 @@
 package controller.player;
 
 import controller.GameStatusImpl;
-import controller.LevelManager;
+import controller.LevelManagerImpl;
 import controller.SoundManagerImpl;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
@@ -80,7 +80,7 @@ public class PlayerInputImpl implements PlayerInput {
      * Method that starts the current level's step sound.
      */
     private void stepSound() {
-        SoundManagerImpl.get().startEffect(LevelManager.get().chooseLevel().getStepSoundPath());
+        SoundManagerImpl.get().startEffect(LevelManagerImpl.get().chooseLevel().getStepSoundPath());
     }
 
     /**

@@ -1,7 +1,7 @@
 package controller;
 
 import controller.player.PlayerPathImpl;
-import model.obstacle.Obstacle;
+import model.obstacle.ObstacleImpl;
 import utilities.Utilities;
 import view.generic.GameComplete;
 import view.generic.GameOver;
@@ -19,10 +19,10 @@ public class GameStatusImpl implements GameStatus {
 
     public void gameOver() {
         PlayerPathImpl.get().clearPath();
-        Obstacle.get().clearObstaclePositions();
+        ObstacleImpl.get().clearObstaclePositions();
         Score.get().stopTimer();
         Score.get().resetTimer();
-        LevelManager.get().resetLevelNumber();
+        LevelManagerImpl.get().resetLevelNumber();
         SoundManagerImpl.get().stopMusic();
         SoundManagerImpl.get().stopEffect();
         GameOver.get().soundStart();
@@ -36,11 +36,11 @@ public class GameStatusImpl implements GameStatus {
      */
     private void levelComplete() {
         PlayerPathImpl.get().clearPath();
-        Obstacle.get().clearObstaclePositions();
-        LevelComplete.get().setBackgroundImgPath(LevelManager.get().chooseLevel().getBackgroundPath());
-        LevelManager.get().chooseLevel().resetGrid();
+        ObstacleImpl.get().clearObstaclePositions();
+        LevelComplete.get().setBackgroundImgPath(LevelManagerImpl.get().chooseLevel().getBackgroundPath());
+        LevelManagerImpl.get().chooseLevel().resetGrid();
         Score.get().stopTimer();
-        LevelManager.get().nextLevel();
+        LevelManagerImpl.get().nextLevel();
         SoundManagerImpl.get().stopMusic();
         SoundManagerImpl.get().stopEffect();
         LevelComplete.get().soundStart();
@@ -55,11 +55,11 @@ public class GameStatusImpl implements GameStatus {
      */
     private void gameComplete() {
         PlayerPathImpl.get().clearPath();
-        Obstacle.get().clearObstaclePositions();
+        ObstacleImpl.get().clearObstaclePositions();
         Score.get().stopTimer();
         Score.get().leaderboard();
         Score.get().resetTimer();
-        LevelManager.get().resetLevelNumber();
+        LevelManagerImpl.get().resetLevelNumber();
         SoundManagerImpl.get().stopMusic();
         SoundManagerImpl.get().stopEffect();
         GameComplete.get().soundStart();
@@ -76,7 +76,7 @@ public class GameStatusImpl implements GameStatus {
     }
 
     public void success() {
-        if (LevelManager.get().getLevelNumber() == Utilities.TOTAL_LEVELS) {
+        if (LevelManagerImpl.get().getLevelNumber() == Utilities.TOTAL_LEVELS) {
             this.gameComplete();
         } else {
             this.levelComplete();
