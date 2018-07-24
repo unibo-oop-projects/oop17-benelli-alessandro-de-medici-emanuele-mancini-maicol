@@ -56,8 +56,8 @@ public class PlayerImpl implements Player {
                             Utilities.H / 22, false, false)), this.getCharacterX(), this.getCharacterY());
             this.setCharacterX(this.getCharacterX() + x);
             this.setCharacterY(this.getCharacterY() + y);
-            LevelManager.get().chooseLevel().getGrid().add(PlayerGraphicImpl.get().getCharFrames(), this.getCharacterX(),
-                    this.getCharacterY());
+            LevelManager.get().chooseLevel().getGrid().add(PlayerGraphicImpl.get().getCharFrames(),
+                    this.getCharacterX(), this.getCharacterY());
             this.updateObstacleLayer();
             PlayerPathImpl.get().checkPath();
         }

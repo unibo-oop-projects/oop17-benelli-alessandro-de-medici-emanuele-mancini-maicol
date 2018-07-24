@@ -20,8 +20,8 @@ public class LevelTwo extends LevelImpl {
 
         final OneDirectionAnimation movingShip = new OneDirectionAnimation("/images/ship.png", 3.5, 3.5,
                 Utilities.W / 2.4, Utilities.H / 1.4, 0, 20000000);
-        final OneDirectionAnimation movingWaterFlowers = new OneDirectionAnimation("/images/waterFlowers.png",
-                21, 21, Utilities.W / 3.5, Utilities.H / 1.15, 0, 80000000);
+        final OneDirectionAnimation movingWaterFlowers = new OneDirectionAnimation("/images/waterFlowers.png", 21, 21,
+                Utilities.W / 3.5, Utilities.H / 1.15, 0, 80000000);
         final MovingDownAnimation movingLeafOrange1 = new MovingDownAnimation(21, 21, Utilities.W / 5.5,
                 Utilities.H / 4, 3000, 120, "/images/leafOrange.png");
         final MovingDownAnimation movingLeafOrange2 = new MovingDownAnimation(21, 21, Utilities.W / 1.2,

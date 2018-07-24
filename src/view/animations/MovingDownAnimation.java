@@ -161,8 +161,8 @@ public class MovingDownAnimation extends GeneralAnimationImpl {
                 if (newValue == Status.STOPPED) {
                     x = -0 + (Utilities.W - (-0)) * r.nextDouble();
                     y = -0 + (Utilities.H - (-0)) * r.nextDouble();
-                    while (x > ((Utilities.W / 21) * 4) && x < ((Utilities.W / 21) * 16)
-                            && y > ((Utilities.H / 21) * 4) && y < ((Utilities.H / 21) * 14)) {
+                    while (x > ((Utilities.W / 21) * 4) && x < ((Utilities.W / 21) * 16) && y > ((Utilities.H / 21) * 4)
+                            && y < ((Utilities.H / 21) * 14)) {
                         x = -0 + (Utilities.W - (-0)) * r.nextDouble();
                         y = -0 + (Utilities.H - (-0)) * r.nextDouble();
                     }

@@ -20,9 +20,9 @@ public class LevelOne extends LevelImpl {
                 Utilities.W / 2 - Utilities.W / 7, +Utilities.H / 12, 0, 20000000);
         final FishAnimation movingFish = new FishAnimation(36, 36, Utilities.H / 1.5, Utilities.H / 6, Utilities.W / 4,
                 Utilities.W / 6);
-        final OneDirectionAnimation movingWaterFlowers = new OneDirectionAnimation("/images/waterFlowers.png",
-                21, 21, Utilities.W / 1.3, Utilities.H / 2, 0, 80000000);
-        
+        final OneDirectionAnimation movingWaterFlowers = new OneDirectionAnimation("/images/waterFlowers.png", 21, 21,
+                Utilities.W / 1.3, Utilities.H / 2, 0, 80000000);
+
         this.obstacleBarrelPath = "/obstacles/obstacleBarrel.png";
 
         this.setMapBounds(8, 12, 10, 14);

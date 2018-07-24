@@ -13,7 +13,7 @@ public class Obstacle {
 
     private static final Obstacle SINGLETON = new Obstacle();
     private final Map<Point, ImageView> obstaclePositions;
-    
+
     public Obstacle() {
         this.obstaclePositions = new HashMap<Point, ImageView>();
     }

@@ -12,11 +12,11 @@ public class MainWindow extends Application {
 
     public void start(final Stage stage) {
         final Stage defaultStage = stage;
-        
+
         SceneManager.get().setApplicationStage(defaultStage);
 
         SoundManagerImpl.get().loadSoundVolume();
-        
+
         defaultStage.getIcons().add(new Image("images/icon.png", 100, 100, false, false));
         defaultStage.setTitle("Watch Your Way");
         defaultStage.setWidth(Utilities.W);

@@ -25,7 +25,7 @@ public class LevelFour extends LevelImpl {
         final MovingUpAnimation smoke2 = new MovingUpAnimation(35, 35, (Utilities.W / 21) * 15.7,
                 (Utilities.H / 21) * 5.6, 3000, 0, "/images/smoke.png");
         final CatAnimation cat = new CatAnimation(21, 21, (Utilities.W / 21) * 3, (Utilities.H / 21) * 15,
-                "/catAnimationFrame/spriteCat.png");        
+                "/catAnimationFrame/spriteCat.png");
         final ImageView imageTV = new ImageView(new Image("/images/imageTV.gif"));
 
         imageTV.fitWidthProperty().setValue((Utilities.W / 21) * 2.5);
@@ -42,7 +42,7 @@ public class LevelFour extends LevelImpl {
         this.setCharStartFinish(10, 15, 10, 9);
 
         this.setBackground("/levelFour/levelFour.png");
-        this.setTilePath("/images/touchTile4.png");        
+        this.setTilePath("/images/touchTile4.png");
 
         PlayerGraphicImpl.get().playerSetup(this.getCharStartCol(), this.getCharStartRow(), this.getGrid());
 
