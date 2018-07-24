@@ -10,8 +10,6 @@ import view.MainWindow;
  */
 public class ControllerImpl implements Controller {
 
-    private static final ControllerImpl SINGLETON = new ControllerImpl();
-
     /**
      * Main method.
      * 
@@ -24,14 +22,5 @@ public class ControllerImpl implements Controller {
 
     public void quit() {
         Platform.exit();
-    }
-
-    /**
-     * Method that returns an instance of ControllerImpl.
-     * 
-     * @return an instance of ControllerImpl
-     */
-    public static ControllerImpl get() {
-        return SINGLETON;
     }
 }

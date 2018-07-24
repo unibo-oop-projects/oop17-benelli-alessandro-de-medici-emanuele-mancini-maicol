@@ -5,6 +5,7 @@ import controller.LevelManager;
 import controller.SoundManagerImpl;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
+import model.player.Player;
 import model.player.PlayerImpl;
 
 /**
@@ -14,6 +15,7 @@ import model.player.PlayerImpl;
 public class PlayerInputImpl implements PlayerInput {
 
     private static final PlayerInputImpl SINGLETON = new PlayerInputImpl();
+    private static final Player PLAYER = PlayerImpl.get();
     private boolean repeat;
 
     public void keyPressed(final KeyEvent event) {
@@ -22,25 +24,25 @@ public class PlayerInputImpl implements PlayerInput {
             case W:
             case UP:
                 this.stepSound();
-                PlayerImpl.get().move(1);
+                PLAYER.move(1);
                 this.setRepeat(true);
                 break;
             case S:
             case DOWN:
                 this.stepSound();
-                PlayerImpl.get().move(2);
+                PLAYER.move(2);
                 this.setRepeat(true);
                 break;
             case A:
             case LEFT:
                 this.stepSound();
-                PlayerImpl.get().move(3);
+                PLAYER.move(3);
                 this.setRepeat(true);
                 break;
             case D:
             case RIGHT:
                 this.stepSound();
-                PlayerImpl.get().move(4);
+                PLAYER.move(4);
                 this.setRepeat(true);
                 break;
             case ESCAPE:
