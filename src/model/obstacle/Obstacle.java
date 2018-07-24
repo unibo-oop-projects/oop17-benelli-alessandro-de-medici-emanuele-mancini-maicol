@@ -1,42 +1,37 @@
 package model.obstacle;
 
 import java.awt.Point;
-import java.util.HashMap;
 import java.util.Map;
-import javafx.geometry.VPos;
-import javafx.scene.image.Image;
+
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
-import utilities.Utilities;
 
-public class Obstacle {
+/**
+ * ObstacleImpl interface.
+ *
+ */
+public interface Obstacle {
+    /**
+     * Sets obstacle's properties and add it to level's grid.
+     * 
+     * @param filePath path of obstacle's image
+     * @param width    obstacle's width
+     * @param height   obstacle's height
+     * @param col      grid's column which the obstacle will be placed in
+     * @param row      grid's row which the obstacle will be placed in
+     * @param grid     grid which the obstacle will be added
+     */
+    void addObstacleToGrid(String filePath, double width, double height, int col, int row, GridPane grid);
 
-    private static final Obstacle SINGLETON = new Obstacle();
-    private final Map<Point, ImageView> obstaclePositions;
+    /**
+     * Getter of obstacles' positions.
+     * 
+     * @return obstacles' positions
+     */
+    Map<Point, ImageView> getObstaclePositions();
 
-    public Obstacle() {
-        this.obstaclePositions = new HashMap<Point, ImageView>();
-    }
-
-    public void addObstacleToGrid(final String filePath, final double width, final double height, final int col,
-            final int row, final GridPane grid) {
-        final ImageView setImage = new ImageView(new Image(filePath));
-        setImage.setFitWidth((double) Utilities.W / width);
-        setImage.setFitHeight((double) Utilities.H / height);
-        GridPane.setValignment(setImage, VPos.BOTTOM);
-        grid.add(setImage, col, row);
-        this.obstaclePositions.put(new Point(col, row), setImage);
-    }
-
-    public Map<Point, ImageView> getObstaclePositions() {
-        return this.obstaclePositions;
-    }
-
-    public void clearObstaclePositions() {
-        this.obstaclePositions.clear();
-    }
-
-    public static Obstacle get() {
-        return SINGLETON;
-    }
+    /**
+     * Clears all obstacles' positions.
+     */
+    void clearObstaclePositions();
 }

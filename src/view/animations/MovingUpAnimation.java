@@ -1,6 +1,6 @@
 package view.animations;
 
-import controller.LevelManager;
+import controller.LevelManagerImpl;
 import javafx.animation.Animation;
 import javafx.animation.Animation.Status;
 import javafx.animation.AnimationTimer;
@@ -19,7 +19,7 @@ public class MovingUpAnimation extends GeneralAnimationImpl {
             final int duration, final double rotateAngle, final String path) {
         super(path);
 
-        this.levelNumberStart = LevelManager.get().getLevelNumber();
+        this.levelNumberStart = LevelManagerImpl.get().getLevelNumber();
         this.setImageDimension(wTile, hTile);
         this.movingUpFadeOut = new FadeTransition(Duration.millis(duration), this.image);
         this.movingUpFadeOut.setFromValue(1.0);
@@ -29,7 +29,7 @@ public class MovingUpAnimation extends GeneralAnimationImpl {
 
             @Override
             public void handle(final long now) {
-                final int levelNumberNext = LevelManager.get().getLevelNumber();
+                final int levelNumberNext = LevelManagerImpl.get().getLevelNumber();
 
                 if (levelNumberStart == levelNumberNext) {
                     if (directionImage == 0) {

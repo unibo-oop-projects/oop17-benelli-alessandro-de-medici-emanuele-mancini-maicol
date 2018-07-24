@@ -1,92 +1,47 @@
 package controller;
 
 import model.level.LevelImpl;
-import utilities.Utilities;
-import view.levels.LevelFive;
-import view.levels.LevelFour;
-import view.levels.LevelOne;
-import view.levels.LevelThree;
-import view.levels.LevelTwo;
 
-public class LevelManager {
+/**
+ * LevelManagerImpl interface.
+ *
+ */
+public interface LevelManager {
+    /**
+     * Chooses which level should be displayed according to levelNumber field.
+     * 
+     * @return the level that should be displayed
+     */
+    LevelImpl chooseLevel();
 
-    private static final LevelManager SINGLETON = new LevelManager();
-    private int levelNumber;
+    /**
+     * Reset levels clearing the grid and adding again the default level's elements
+     * to the cleared grid and root.
+     */
+    void resetLevel();
 
-    public LevelManager() {
-        this.levelNumber = Utilities.FIRST_LEVEL;
-    }
+    /**
+     * Returns the value of the current level number.
+     * 
+     * @return the current level number
+     */
+    int getLevelNumber();
 
-    public LevelImpl chooseLevel() {
-        if (this.getLevelNumber() == 1) {
-            LevelOne.get().setStepSoundPath("/songs/stepSound.mp3");
-            LevelOne.get().setMusicPath("/songs/levelOneMusic.mp3");
-            return LevelOne.get();
-        }
-        if (this.getLevelNumber() == 2) {
-            LevelTwo.get().setStepSoundPath("/songs/stepGrass.mp3");
-            LevelTwo.get().setMusicPath("/songs/levelTwoMusic.mp3");
-            return LevelTwo.get();
-        }
-        if (this.getLevelNumber() == 3) {
-            LevelThree.get().setStepSoundPath("/songs/stepSnow.mp3");
-            LevelThree.get().setMusicPath("/songs/levelThreeMusic.mp3");
-            return LevelThree.get();
-        }
-        if (this.getLevelNumber() == 4) {
-            LevelFour.get().setStepSoundPath("/songs/stepSound.mp3");
-            LevelFour.get().setMusicPath("/songs/levelFourMusic.mp3");
-            return LevelFour.get();
-        }
-        if (this.getLevelNumber() == 5) {
-            LevelFive.get().setStepSoundPath("/songs/stepSound.mp3");
-            LevelFive.get().setMusicPath("/songs/levelFiveMusic.mp3");
-            return LevelFive.get();
-        }
-        return LevelOne.get();
-    }
+    /**
+     * Sets the value of the current level number.
+     * 
+     * @param levelNumber of the level that has to be set
+     */
+    void setLevelNumber(int levelNumber);
 
-    public LevelImpl resetLevel() {
-        if (this.getLevelNumber() == 1) {
-            LevelOne.get().resetGrid();
-            LevelOne.get().resetLevelOne();
-        }
-        if (this.getLevelNumber() == 2) {
-            LevelTwo.get().resetGrid();
-            LevelTwo.get().resetLevelTwo();
-        }
-        if (this.getLevelNumber() == 3) {
-            LevelThree.get().resetGrid();
-            LevelThree.get().resetLevelThree();
-        }
-        if (this.getLevelNumber() == 4) {
-            LevelFour.get().resetGrid();
-            LevelFour.get().resetLevelFour();
-        }
-        if (this.getLevelNumber() == 5) {
-            LevelFive.get().resetGrid();
-            LevelFive.get().resetLevelFive();
-        }
-        return LevelOne.get();
-    }
+    /**
+     * Increase the value of current level number in order to become the next level
+     * number.
+     */
+    void nextLevel();
 
-    public int getLevelNumber() {
-        return this.levelNumber;
-    }
-
-    public void setLevelNumber(final int levelNumber) {
-        this.levelNumber = levelNumber;
-    }
-
-    public void nextLevel() {
-        this.levelNumber++;
-    }
-
-    public void resetLevelNumber() {
-        this.levelNumber = Utilities.FIRST_LEVEL;
-    }
-
-    public static LevelManager get() {
-        return SINGLETON;
-    }
+    /**
+     * Resets the value of current level number to the first level number.
+     */
+    void resetLevelNumber();
 }
