@@ -108,6 +108,11 @@ public class LevelImpl implements Level {
         return this.background;
     }
 
+    /**
+     * Sets level's background image and size.
+     * 
+     * @param backgroundPath background's image path
+     */
     protected void setBackground(final String backgroundPath) {
         this.backgroundPath = backgroundPath;
         this.background = new ImageView(new Image(this.backgroundPath));
