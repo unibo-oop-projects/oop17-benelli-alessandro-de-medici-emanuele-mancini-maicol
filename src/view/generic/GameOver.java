@@ -21,11 +21,19 @@ import javafx.util.Duration;
 import utilities.Utilities;
 import view.menu.StartMenu;
 
+/**
+ * Class of Game Over.
+ *
+ */
 public class GameOver {
     private static final GameOver SINGLETON = new GameOver();
     private final Scene gameOverScene;
     private final FadeTransition buttonContainerFadeIn;
 
+    /**
+     * Constructor that creates the Game Over. It creates all elements that appear
+     * on screen.
+     */
     public GameOver() {
         final StackPane root = new StackPane();
         this.gameOverScene = new Scene(root);
@@ -101,18 +109,34 @@ public class GameOver {
         });
     }
 
+    /**
+     * Restarts Game Over's buttons' fade.
+     */
     public void fadeStart() {
         this.buttonContainerFadeIn.play();
     }
 
+    /**
+     * Restarts Game Over's music.
+     */
     public void soundStart() {
         SoundManagerImpl.get().startMusic("/songs/gameOverSound.mp3", false);
     }
 
+    /**
+     * Getter of the Game Over's scene.
+     * 
+     * @return the Game Over's scene
+     */
     public Scene getScene() {
         return this.gameOverScene;
     }
 
+    /**
+     * Returns an instance of GameOver.
+     * 
+     * @return an instance of GameOver
+     */
     public static GameOver get() {
         return SINGLETON;
     }

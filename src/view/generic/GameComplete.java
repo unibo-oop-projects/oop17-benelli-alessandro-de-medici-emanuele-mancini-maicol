@@ -22,12 +22,20 @@ import utilities.Utilities;
 import view.animations.FireworksAnimation;
 import view.menu.StartMenu;
 
+/**
+ * Class of Game Complete.
+ *
+ */
 public class GameComplete {
 
     private static final GameComplete SINGLETON = new GameComplete();
     private final Scene levelCompleteScene;
     private final FadeTransition buttonContainerFadeIn;
 
+    /**
+     * Constructor that creates the Game Complete. It creates all elements that appear
+     * on screen.
+     */
     public GameComplete() {
         final StackPane root = new StackPane();
         this.levelCompleteScene = new Scene(root);
@@ -112,18 +120,34 @@ public class GameComplete {
         });
     }
 
+    /**
+     * Restarts Game Complete's buttons' fade.
+     */
     public void fadeStart() {
         this.buttonContainerFadeIn.play();
     }
 
+    /**
+     * Restarts Game Complete's music.
+     */
     public void soundStart() {
         SoundManagerImpl.get().startMusic("/songs/levelComplete.mp3", false);
     }
 
+    /**
+     * Getter of the Game Complete's scene.
+     * 
+     * @return the Game Complete's scene
+     */
     public Scene getScene() {
         return this.levelCompleteScene;
     }
 
+    /**
+     * Returns an instance of Game Complete.
+     * 
+     * @return an instance of Game Complete
+     */
     public static GameComplete get() {
         return SINGLETON;
     }

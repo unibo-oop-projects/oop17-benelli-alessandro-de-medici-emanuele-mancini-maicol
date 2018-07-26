@@ -19,11 +19,20 @@ import javafx.scene.layout.VBox;
 import javafx.util.Duration;
 import utilities.Utilities;
 
+/**
+ * Class of Tutorial.
+ *
+ */
 public class Tutorial {
 
     private static final Tutorial SINGLETON = new Tutorial();
     private final Scene tutorialScene;
 
+
+    /**
+     * Constructor that creates the Tutorial. It creates all elements that appear
+     * on screen.
+     */
     public Tutorial() {
         final StackPane root = new StackPane();
         this.tutorialScene = new Scene(root);
@@ -72,10 +81,20 @@ public class Tutorial {
         });
     }
 
+    /**
+     * Getter of the Tutorial's scene.
+     * 
+     * @return the Tutorial's scene
+     */
     public Scene getScene() {
         return this.tutorialScene;
     }
 
+    /**
+     * Returns an instance of Tutorial.
+     * 
+     * @return an instance of Tutorial
+     */
     public static Tutorial get() {
         return SINGLETON;
     }

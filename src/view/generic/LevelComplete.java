@@ -22,6 +22,10 @@ import utilities.Utilities;
 import view.animations.FireworksAnimation;
 import view.menu.StartMenu;
 
+/**
+ * Class of Level Complete.
+ *
+ */
 public class LevelComplete {
 
     private static final LevelComplete SINGLETON = new LevelComplete();
@@ -30,6 +34,10 @@ public class LevelComplete {
     private String backgroundImgPath;
     private final ImageView backgroundImg;
 
+    /**
+     * Constructor that creates the Level Complete . It creates all elements that appear
+     * on screen.
+     */
     public LevelComplete() {
         final StackPane root = new StackPane();
         this.levelCompleteScene = new Scene(root);
@@ -118,30 +126,61 @@ public class LevelComplete {
         });
     }
 
+    /**
+     * Restarts Level Complete's buttons' fade.
+     */
     public void fadeStart() {
         this.buttonContainerFadeIn.play();
     }
 
+    /**
+     * Sets right background image based on which level player has completed.
+     */
     public void setBackground() {
         this.backgroundImg.setImage(new Image(getBackgroundImgPath()));
     }
 
+    /**
+     * Restarts Level Complete's music.
+     */
     public void soundStart() {
         SoundManagerImpl.get().startMusic("/songs/levelComplete.mp3", false);
     }
 
+    /**
+     * Getter of the background image's path.
+     * 
+     * @return the background image's path
+     */
     public String getBackgroundImgPath() {
         return this.backgroundImgPath;
     }
 
+    /**
+     * Setter of the background image's path.
+     * 
+     * @param backgroundImgPath
+     *            the background image's path
+     * 
+     */
     public void setBackgroundImgPath(final String backgroundImgPath) {
         this.backgroundImgPath = backgroundImgPath;
     }
 
+    /**
+     * Getter of the Level Complete's scene.
+     * 
+     * @return the Level Complete's scene
+     */
     public Scene getScene() {
         return this.levelCompleteScene;
     }
 
+    /**
+     * Returns an instance of Level Complete.
+     * 
+     * @return an instance of Level Complete
+     */
     public static LevelComplete get() {
         return SINGLETON;
     }

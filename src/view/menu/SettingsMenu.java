@@ -20,12 +20,20 @@ import javafx.scene.layout.VBox;
 import javafx.util.Duration;
 import utilities.Utilities;
 
+/**
+ * Class of Settings Menu.
+ *
+ */
 public class SettingsMenu {
 
     private static final SettingsMenu SINGLETON = new SettingsMenu();
     private final Scene settingsScene;
     private final Slider volumeSlider;
 
+    /**
+     * Constructor that creates the Settings Menu. It creates all elements that
+     * appear on screen.
+     */
     public SettingsMenu() {
         final StackPane root = new StackPane();
         this.settingsScene = new Scene(root);
@@ -60,9 +68,9 @@ public class SettingsMenu {
         this.volumeSlider.setTranslateY(Utilities.H / 37);
 
         this.volumeSlider.valueProperty().addListener(new ChangeListener<Number>() {
-            public void changed(final ObservableValue<? extends Number> ov, final Number old_val,
-                    final Number new_val) {
-                SoundManagerImpl.get().updateMusicVolume(new_val.doubleValue());
+            public void changed(final ObservableValue<? extends Number> ov, final Number oldVal,
+                    final Number newVal) {
+                SoundManagerImpl.get().updateMusicVolume(newVal.doubleValue());
             }
         });
 
@@ -85,14 +93,28 @@ public class SettingsMenu {
         });
     }
 
+    /**
+     * Updates the value of the volume. It allows the player to set his/her
+     * preferred volume.
+     */
     public void updateVolumeSlider() {
         this.volumeSlider.setValue(SoundManagerImpl.get().getMusicVolume());
     }
 
+    /**
+     * Getter of the Settings Menu's scene.
+     * 
+     * @return the Settings Menu's scene
+     */
     public Scene getScene() {
         return this.settingsScene;
     }
 
+    /**
+     * Returns an instance of SettingsMenu.
+     * 
+     * @return an instance of SettingsMenu
+     */
     public static SettingsMenu get() {
         return SINGLETON;
     }

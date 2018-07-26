@@ -6,6 +6,10 @@ import javafx.geometry.Rectangle2D;
 import javafx.scene.image.ImageView;
 import javafx.util.Duration;
 
+/**
+ * Class that manages sprite's animations.
+ *
+ */
 public class SpriteAnimation extends Transition {
 
     private final ImageView imageView;
@@ -17,6 +21,28 @@ public class SpriteAnimation extends Transition {
     private final int height;
     private int lastIndex;
 
+    /**
+     * Constructor that creates sprite's animations from an image.
+     * 
+     * @param imageView
+     *            image that contains all animation's frames
+     * @param duration
+     *            of the animation
+     * @param cycleCount
+     *            how many times the animation repeats itself
+     * @param count
+     *            number of frames
+     * @param columns
+     *            number of columns in which the image has to be divided
+     * @param offsetX
+     *            offset on the x axis
+     * @param offsetY
+     *            offset on the y axis
+     * @param width
+     *            of the frame
+     * @param height
+     *            of the frame
+     */
     public SpriteAnimation(final ImageView imageView, final Duration duration, final int cycleCount, final int count,
             final int columns, final int offsetX, final int offsetY, final int width, final int height) {
         super();

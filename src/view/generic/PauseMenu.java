@@ -27,12 +27,20 @@ import model.obstacle.Obstacle;
 import utilities.Utilities;
 import view.menu.StartMenu;
 
+/**
+ * Class of Pause Menu.
+ *
+ */
 public class PauseMenu {
 
     private static final PauseMenu SINGLETON = new PauseMenu();
     private final Scene pauseScene;
     private final Slider volumeSlider;
 
+    /**
+     * Constructor that creates the Pause Menu. It creates all elements that appear
+     * on screen.
+     */
     public PauseMenu() {
         final StackPane root = new StackPane();
         this.pauseScene = new Scene(root);
@@ -73,9 +81,9 @@ public class PauseMenu {
         this.volumeSlider.setTranslateY(-Utilities.H / 13.2);
 
         this.volumeSlider.valueProperty().addListener(new ChangeListener<Number>() {
-            public void changed(final ObservableValue<? extends Number> ov, final Number old_val,
-                    final Number new_val) {
-                SoundManagerImpl.get().updateMusicVolume(new_val.doubleValue());
+            public void changed(final ObservableValue<? extends Number> ov, final Number oldVal,
+                    final Number newVal) {
+                SoundManagerImpl.get().updateMusicVolume(newVal.doubleValue());
             }
         });
 
@@ -125,14 +133,28 @@ public class PauseMenu {
         });
     }
 
+    /**
+     * Updates the value of the volume. It allows the player to set his/her
+     * preferred volume.
+     */
     public void updateVolumeSlider() {
         this.volumeSlider.setValue(SoundManagerImpl.get().getMusicVolume());
     }
 
+    /**
+     * Getter of the Pause Menu's scene.
+     * 
+     * @return the Pause Menu's scene
+     */
     public Scene getScene() {
         return this.pauseScene;
     }
 
+    /**
+     * Returns an instance of PauseMenu.
+     * 
+     * @return an instance of PauseMenu
+     */
     public static PauseMenu get() {
         return SINGLETON;
     }

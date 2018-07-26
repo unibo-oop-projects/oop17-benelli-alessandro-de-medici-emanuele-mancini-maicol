@@ -20,9 +20,9 @@ public class LevelFour extends LevelImpl {
     public LevelFour() {
         super();
 
-        final MovingUpAnimation smoke1 = new MovingUpAnimation(35, 35, (Utilities.W / 21) * 6.2, Utilities.H / 4, 2500,
+        final MovingUpAnimation smoke1 = new MovingUpAnimation(35, 35, (Utilities.W / 21) * 6.25, Utilities.H / 4, 2500,
                 0, "/images/smoke.png");
-        final MovingUpAnimation smoke2 = new MovingUpAnimation(35, 35, (Utilities.W / 21) * 15.7,
+        final MovingUpAnimation smoke2 = new MovingUpAnimation(35, 35, (Utilities.W / 21) * 15.9,
                 (Utilities.H / 21) * 5.6, 3000, 0, "/images/smoke.png");
         final CatAnimation cat = new CatAnimation(21, 21, (Utilities.W / 21) * 3, (Utilities.H / 21) * 15,
                 "/catAnimationFrame/spriteCat.png");

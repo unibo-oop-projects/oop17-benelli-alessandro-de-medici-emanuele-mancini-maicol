@@ -12,6 +12,10 @@ import javafx.beans.value.ObservableValue;
 import javafx.util.Duration;
 import utilities.Utilities;
 
+/**
+ * Class that manages moving down animations.
+ *
+ */
 public class MovingDownAnimation extends GeneralAnimationImpl {
 
     private final int levelNumberStart;
@@ -22,6 +26,24 @@ public class MovingDownAnimation extends GeneralAnimationImpl {
     private final FadeTransition movingDownFadeOut;
     private final AnimationTimer movingDownTimer;
 
+    /**
+     * Constructor that creates a moving animation for a leaf.
+     * 
+     * @param wTile
+     *            animation's width
+     * @param hTile
+     *            animation's height
+     * @param startX
+     *            leaf's start position on x axis
+     * @param startY
+     *            leaf's start position on y axis
+     * @param duration
+     *            of the animation
+     * @param rotateAngle
+     *            rotation of the image
+     * @param path
+     *            of the image
+     */
     public MovingDownAnimation(final double wTile, final double hTile, final double startX, final double startY,
             final int duration, final double rotateAngle, final String path) {
         super(path);
@@ -29,7 +51,7 @@ public class MovingDownAnimation extends GeneralAnimationImpl {
         this.r = new Random();
         this.setImageDimension(wTile, hTile);
 
-        this.movingDownFadeOut = new FadeTransition(Duration.millis(duration), this.image);
+        this.movingDownFadeOut = new FadeTransition(Duration.millis(duration), this.getImage());
         this.movingDownFadeOut.setFromValue(1.0);
         this.movingDownFadeOut.setToValue(0.0);
 
@@ -40,26 +62,26 @@ public class MovingDownAnimation extends GeneralAnimationImpl {
                 levelNumberNext = LevelManager.get().getLevelNumber();
 
                 if (levelNumberStart == levelNumberNext) {
-                    if (directionImage == 0) {
-                        y += 0.2;
-                        x += 0.1;
-                        image.setTranslateY(y);
-                        image.setTranslateX(x);
-                        if (x >= (int) (startX + 3)) {
-                            directionImage = 1;
+                    if (getDirectionImage() == 0) {
+                        setY(getY() + 0.2);
+                        setX(getX() + 0.1);
+                        getImage().setTranslateY(getY());
+                        getImage().setTranslateX(getX());
+                        if (getX() >= (int) (startX + 3)) {
+                            setDirectionImage(1);
                         }
 
-                    } else if (directionImage == 1) {
-                        y += 0.2;
-                        x -= 0.1;
-                        image.setTranslateY(y);
-                        image.setTranslateX(x);
-                        if (x <= (int) (startX - 3)) {
-                            directionImage = 0;
+                    } else if (getDirectionImage() == 1) {
+                        setY(getY() + 0.2);
+                        setX(getX() - 0.1);
+                        getImage().setTranslateY(getY());
+                        getImage().setTranslateX(getX());
+                        if (getX() <= (int) (startX - 3)) {
+                            setDirectionImage(0);
                         }
                     }
 
-                    if (y > startY + 30 && movingDownFadeOut.getStatus() != Animation.Status.RUNNING) {
+                    if (getY() > startY + 30 && movingDownFadeOut.getStatus() != Animation.Status.RUNNING) {
                         movingDownFadeOut.play();
                     }
                 }
@@ -69,6 +91,20 @@ public class MovingDownAnimation extends GeneralAnimationImpl {
         this.setMovingDownAnimation(startX, startY, rotateAngle);
     }
 
+    /**
+     * Constructor that creates a moving animation for snow.
+     * 
+     * @param wTile
+     *            animation's width
+     * @param hTile
+     *            animation's height
+     * @param duration
+     *            of the animation
+     * @param rotateAngle
+     *            rotation of the image
+     * @param path
+     *            of the image
+     */
     public MovingDownAnimation(final double wTile, final double hTile, final int duration, final double rotateAngle,
             final String path) {
         super(path);
@@ -76,22 +112,22 @@ public class MovingDownAnimation extends GeneralAnimationImpl {
         this.levelNumberStart = LevelManager.get().getLevelNumber();
         this.r = new Random();
         this.setImageDimension(wTile, hTile);
-        this.image.setRotate(rotateAngle);
+        this.getImage().setRotate(rotateAngle);
 
-        this.movingDownFadeOut = new FadeTransition(Duration.millis(duration), this.image);
+        this.movingDownFadeOut = new FadeTransition(Duration.millis(duration), this.getImage());
         this.movingDownFadeOut.setFromValue(1.0);
         this.movingDownFadeOut.setToValue(0.0);
 
-        this.x = -0 + (Utilities.W - (-0)) * r.nextDouble();
-        this.y = -0 + (Utilities.H - (-0)) * r.nextDouble();
-        while (this.x > ((Utilities.W / 21) * 4) && this.x < ((Utilities.W / 21) * 16)
-                && this.y > ((Utilities.H / 21) * 4) && this.y < ((Utilities.H / 21) * 14)) {
-            this.x = -0 + (Utilities.W - (-0)) * r.nextDouble();
-            this.y = -0 + (Utilities.H - (-0)) * r.nextDouble();
+        this.setX(-0 + (Utilities.W - (-0)) * r.nextDouble());
+        this.setY(-0 + (Utilities.H - (-0)) * r.nextDouble());
+        while (this.getX() > ((Utilities.W / 21) * 4) && this.getX() < ((Utilities.W / 21) * 16)
+                && this.getY() > ((Utilities.H / 21) * 4) && this.getY() < ((Utilities.H / 21) * 14)) {
+            this.setX(-0 + (Utilities.W - (-0)) * r.nextDouble());
+            this.setY(-0 + (Utilities.H - (-0)) * r.nextDouble());
         }
 
-        this.startMovingDownX = this.x;
-        this.startMovingDownY = this.y;
+        this.startMovingDownX = this.getX();
+        this.startMovingDownY = this.getY();
 
         movingDownTimer = new AnimationTimer() {
             @Override
@@ -99,26 +135,26 @@ public class MovingDownAnimation extends GeneralAnimationImpl {
                 levelNumberNext = LevelManager.get().getLevelNumber();
 
                 if (levelNumberStart == levelNumberNext) {
-                    if (directionImage == 0) {
-                        y += 0.2;
-                        x += 0.1;
-                        image.setTranslateY(y);
-                        image.setTranslateX(x);
-                        if (x >= (int) (startMovingDownX + 3)) {
-                            directionImage = 1;
+                    if (getDirectionImage() == 0) {
+                        setY(getY() + 0.2);
+                        setX(getX() + 0.1);
+                        getImage().setTranslateY(getY());
+                        getImage().setTranslateX(getX());
+                        if (getX() >= (int) (startMovingDownX + 3)) {
+                            setDirectionImage(1);
                         }
 
-                    } else if (directionImage == 1) {
-                        y += 0.2;
-                        x -= 0.1;
-                        image.setTranslateY(y);
-                        image.setTranslateX(x);
-                        if (x <= (int) (startMovingDownX - 3)) {
-                            directionImage = 0;
+                    } else if (getDirectionImage() == 1) {
+                        setY(getY() + 0.2);
+                        setX(getX() - 0.1);
+                        getImage().setTranslateY(getY());
+                        getImage().setTranslateX(getX());
+                        if (getX() <= (int) (startMovingDownX - 3)) {
+                            setDirectionImage(0);
                         }
                     }
 
-                    if (y > startMovingDownY + 50 && movingDownFadeOut.getStatus() != Animation.Status.RUNNING) {
+                    if (getY() > startMovingDownY + 50 && movingDownFadeOut.getStatus() != Animation.Status.RUNNING) {
                         movingDownFadeOut.play();
                     }
                 }
@@ -129,19 +165,19 @@ public class MovingDownAnimation extends GeneralAnimationImpl {
     }
 
     private void setMovingDownAnimation(final double startX, final double startY, final double rotateAngle) {
-        this.x = startX;
-        this.y = startY;
-        this.image.setRotate(rotateAngle);
+        this.setX(startX);
+        this.setY(startY);
+        this.getImage().setRotate(rotateAngle);
 
         this.movingDownFadeOut.statusProperty().addListener(new ChangeListener<Status>() {
             @Override
             public void changed(final ObservableValue<? extends Status> observableValue, final Status oldValue,
                     final Status newValue) {
                 if (newValue == Status.STOPPED) {
-                    y = startY;
-                    image.setTranslateY(y);
-                    image.setTranslateX(x);
-                    image.setOpacity(1.0);
+                    setY(startY);
+                    getImage().setTranslateY(getY());
+                    getImage().setTranslateX(getX());
+                    getImage().setOpacity(1.0);
                 }
             }
         });
@@ -150,7 +186,7 @@ public class MovingDownAnimation extends GeneralAnimationImpl {
 
     private void setMovingDownAnimationRandom(final double duration) {
 
-        final FadeTransition movingDownFadeIn = new FadeTransition(Duration.millis(duration), this.image);
+        final FadeTransition movingDownFadeIn = new FadeTransition(Duration.millis(duration), this.getImage());
         movingDownFadeIn.setFromValue(0.0);
         movingDownFadeIn.setToValue(1.0);
 
@@ -159,17 +195,17 @@ public class MovingDownAnimation extends GeneralAnimationImpl {
             public void changed(final ObservableValue<? extends Status> observableValue, final Status oldValue,
                     final Status newValue) {
                 if (newValue == Status.STOPPED) {
-                    x = -0 + (Utilities.W - (-0)) * r.nextDouble();
-                    y = -0 + (Utilities.H - (-0)) * r.nextDouble();
-                    while (x > ((Utilities.W / 21) * 4) && x < ((Utilities.W / 21) * 16) && y > ((Utilities.H / 21) * 4)
-                            && y < ((Utilities.H / 21) * 14)) {
-                        x = -0 + (Utilities.W - (-0)) * r.nextDouble();
-                        y = -0 + (Utilities.H - (-0)) * r.nextDouble();
+                    setX(-0 + (Utilities.W - (-0)) * r.nextDouble());
+                    setY(-0 + (Utilities.H - (-0)) * r.nextDouble());
+                    while (getX() > ((Utilities.W / 21) * 4) && getX() < ((Utilities.W / 21) * 16)
+                            && getY() > ((Utilities.H / 21) * 4) && getY() < ((Utilities.H / 21) * 14)) {
+                        setX(-0 + (Utilities.W - (-0)) * r.nextDouble());
+                        setY(-0 + (Utilities.H - (-0)) * r.nextDouble());
                     }
-                    startMovingDownX = x;
-                    startMovingDownY = y;
-                    image.setTranslateY(y);
-                    image.setTranslateX(x);
+                    startMovingDownX = getX();
+                    startMovingDownY = getY();
+                    getImage().setTranslateY(getY());
+                    getImage().setTranslateX(getX());
                     movingDownFadeIn.play();
                 }
             }

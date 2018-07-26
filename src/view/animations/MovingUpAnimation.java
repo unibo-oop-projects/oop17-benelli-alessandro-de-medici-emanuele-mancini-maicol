@@ -9,19 +9,41 @@ import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.util.Duration;
 
+/**
+ * Class that manages moving up animations.
+ *
+ */
 public class MovingUpAnimation extends GeneralAnimationImpl {
 
     private final int levelNumberStart;
     private final FadeTransition movingUpFadeOut;
     private final AnimationTimer movingUpTimer;
 
+    /**
+     * Constructor that creates a moving animation for smoke.
+     * 
+     * @param wTile
+     *            animation's width
+     * @param hTile
+     *            animation's height
+     * @param startX
+     *            smoke's start position on x axis
+     * @param startY
+     *            smoke's start position on y axis
+     * @param duration
+     *            of the animation
+     * @param rotateAngle
+     *            rotation of the image
+     * @param path
+     *            of the image
+     */
     public MovingUpAnimation(final double wTile, final double hTile, final double startX, final double startY,
             final int duration, final double rotateAngle, final String path) {
         super(path);
 
         this.levelNumberStart = LevelManager.get().getLevelNumber();
         this.setImageDimension(wTile, hTile);
-        this.movingUpFadeOut = new FadeTransition(Duration.millis(duration), this.image);
+        this.movingUpFadeOut = new FadeTransition(Duration.millis(duration), this.getImage());
         this.movingUpFadeOut.setFromValue(1.0);
         this.movingUpFadeOut.setToValue(0.0);
 
@@ -32,26 +54,26 @@ public class MovingUpAnimation extends GeneralAnimationImpl {
                 final int levelNumberNext = LevelManager.get().getLevelNumber();
 
                 if (levelNumberStart == levelNumberNext) {
-                    if (directionImage == 0) {
-                        y -= 0.1;
-                        x += 0.025;
-                        image.setTranslateY(y);
-                        image.setTranslateX(x);
-                        if (x >= (int) (startX + 1)) {
-                            directionImage = 1;
+                    if (getDirectionImage() == 0) {
+                        setY(getY() - 0.1);
+                        setX(getX() + 0.025);
+                        getImage().setTranslateY(getY());
+                        getImage().setTranslateX(getX());
+                        if (getX() >= (int) (startX + 1)) {
+                            setDirectionImage(1);
                         }
 
-                    } else if (directionImage == 1) {
-                        y -= 0.1;
-                        x -= 0.025;
-                        image.setTranslateY(y);
-                        image.setTranslateX(x);
-                        if (x <= (int) (startX - 1)) {
-                            directionImage = 0;
+                    } else if (getDirectionImage() == 1) {
+                        setY(getY() - 0.1);
+                        setX(getX() - 0.025);
+                        getImage().setTranslateY(getY());
+                        getImage().setTranslateX(getX());
+                        if (getX() <= (int) (startX - 1)) {
+                            setDirectionImage(0);
                         }
                     }
 
-                    if (y < startY - 5 && movingUpFadeOut.getStatus() != Animation.Status.RUNNING) {
+                    if (getY() < startY - 5 && movingUpFadeOut.getStatus() != Animation.Status.RUNNING) {
                         movingUpFadeOut.play();
                     }
                 }
@@ -62,11 +84,11 @@ public class MovingUpAnimation extends GeneralAnimationImpl {
     }
 
     private void setMovingUpAnimation(final double startX, final double startY, final double rotateAngle) {
-        this.x = startX;
-        this.y = startY;
-        this.image.setRotate(rotateAngle);
+        this.setX(startX);
+        this.setY(startY);
+        this.getImage().setRotate(rotateAngle);
 
-        final FadeTransition movingUpFadeIn = new FadeTransition(Duration.millis(1000), this.image);
+        final FadeTransition movingUpFadeIn = new FadeTransition(Duration.millis(1000), this.getImage());
         movingUpFadeIn.setFromValue(0.0);
         movingUpFadeIn.setToValue(1.0);
 
@@ -75,9 +97,9 @@ public class MovingUpAnimation extends GeneralAnimationImpl {
             public void changed(final ObservableValue<? extends Status> observableValue, final Status oldValue,
                     final Status newValue) {
                 if (newValue == Status.STOPPED) {
-                    y = startY;
-                    image.setTranslateY(y);
-                    image.setTranslateX(x);
+                    setY(startY);
+                    getImage().setTranslateY(getY());
+                    getImage().setTranslateX(getX());
                     movingUpFadeIn.play();
                 }
             }

@@ -22,11 +22,19 @@ import view.animations.FishAnimation;
 import view.animations.OneDirectionAnimation;
 import view.generic.Tutorial;
 
+/**
+ * Class of Start Menu.
+ *
+ */
 public class StartMenu {
 
     private static final StartMenu SINGLETON = new StartMenu();
     private final Scene menuScene;
 
+    /**
+     * Constructor that creates the Start Menu. It creates all elements that appear
+     * on screen.
+     */
     public StartMenu() {
         final StackPane root = new StackPane();
         this.menuScene = new Scene(root);
@@ -38,12 +46,11 @@ public class StartMenu {
         final ImageView backgroundStartMenu = new ImageView(new Image("/images/backgroundStartMenu.png"));
         final FishAnimation movingFish = new FishAnimation(42, 42, Utilities.H / 4, -Utilities.H / 6, Utilities.W / 3,
                 -Utilities.W / 3);
-        final FishAnimation noMovingFish = new FishAnimation(42, 42, Utilities.W / 4 + ((Utilities.W / 42) * 6),
-                Utilities.H / 9);
+        final FishAnimation noMovingFish = new FishAnimation(42, 42, (Utilities.W / 42) * 17, Utilities.H / 9);
         final OneDirectionAnimation movingLeaf = new OneDirectionAnimation("/images/leaf.png", 84, 84,
-                -Utilities.W / 2 + (Utilities.W / (42) * 4), Utilities.H / 3, 215, 40000000);
-        final CharAnimation noMovingChar = new CharAnimation(42, 21, Utilities.W / 2 - Utilities.W / (42),
-                Utilities.H / 10, "/charAnimationFrame/char.png");
+                -(Utilities.W / 42) * 17, Utilities.H / 3, 215, 40000000);
+        final CharAnimation noMovingChar = new CharAnimation(42, 21, (Utilities.W / 42) * 20, Utilities.H / 10,
+                "/charAnimationFrame/char.png");
 
         SoundManagerImpl.get().startMusic("/songs/menuMusic.mp3", true);
 
@@ -127,14 +134,27 @@ public class StartMenu {
         });
     }
 
+    /**
+     * Restarts Start Menu's music.
+     */
     public void soundRestart() {
         SoundManagerImpl.get().startMusic("/songs/menuMusic.mp3", true);
     }
 
+    /**
+     * Getter of the Start Menu's scene.
+     * 
+     * @return the Start Menu's scene
+     */
     public Scene getScene() {
         return this.menuScene;
     }
 
+    /**
+     * Returns an instance of StartMenu.
+     * 
+     * @return an instance of StartMenu
+     */
     public static StartMenu get() {
         return SINGLETON;
     }
