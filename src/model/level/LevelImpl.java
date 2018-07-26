@@ -74,19 +74,23 @@ public class LevelImpl implements Level {
         AnchorPane.setBottomAnchor(this.grid, 0.0);
     }
 
-    public AnchorPane getRoot() {
+    @Override
+    public final AnchorPane getRoot() {
         return this.root;
     }
 
-    public Scene getGameScene() {
+    @Override
+    public final Scene getGameScene() {
         return this.gameScene;
     }
 
-    public GridPane getGrid() {
+    @Override
+    public final GridPane getGrid() {
         return this.grid;
     }
 
-    public void resetGrid() {
+    @Override
+    public final void resetGrid() {
         this.grid.getChildren().clear();
         this.root.getChildren().remove(this.grid);
         this.root.getChildren().remove(ScoreImpl.get().getText());
@@ -102,11 +106,13 @@ public class LevelImpl implements Level {
         this.tilePath = tilePath;
     }
 
-    public String getTilePath() {
+    @Override
+    public final String getTilePath() {
         return this.tilePath;
     }
 
-    public ImageView getBackground() {
+    @Override
+    public final ImageView getBackground() {
         return this.background;
     }
 
@@ -125,7 +131,8 @@ public class LevelImpl implements Level {
         this.background.preserveRatioProperty();
     }
 
-    public String getBackgroundPath() {
+    @Override
+    public final String getBackgroundPath() {
         return this.backgroundPath;
     }
 
@@ -161,11 +168,13 @@ public class LevelImpl implements Level {
         this.playableMap.removeAll(ObstacleImpl.get().getObstaclePositions().keySet());
     }
 
-    public List<Point> getPlayableMap() {
+    @Override
+    public final List<Point> getPlayableMap() {
         return this.playableMap;
     }
 
-    public void printPlayableMap() {
+    @Override
+    public final void printPlayableMap() {
         System.out.println(this.playableMap.toString());
     }
 
@@ -190,55 +199,68 @@ public class LevelImpl implements Level {
         this.endPosition = new Point(this.charFinishCol, this.charFinishRow);
     }
 
-    public Point getEndPosition() {
+    @Override
+    public final Point getEndPosition() {
         return this.endPosition;
     }
 
-    public int getMapBoundMaxX() {
+    @Override
+    public final int getMapBoundMaxX() {
         return this.mapBoundMaxX;
     }
 
-    public int getMapBoundMinX() {
+    @Override
+    public final int getMapBoundMinX() {
         return this.mapBoundMinX;
     }
 
-    public int getMapBoundMaxY() {
+    @Override
+    public final int getMapBoundMaxY() {
         return this.mapBoundMaxY;
     }
 
-    public int getMapBoundMinY() {
+    @Override
+    public final int getMapBoundMinY() {
         return this.mapBoundMinY;
     }
 
-    public int getCharStartCol() {
+    @Override
+    public final int getCharStartCol() {
         return this.charStartCol;
     }
 
-    public int getCharStartRow() {
+    @Override
+    public final int getCharStartRow() {
         return this.charStartRow;
     }
 
-    public int getCharFinishCol() {
+    @Override
+    public final int getCharFinishCol() {
         return this.charFinishCol;
     }
 
-    public int getCharFinishRow() {
+    @Override
+    public final int getCharFinishRow() {
         return this.charFinishRow;
     }
 
-    public String getStepSoundPath() {
+    @Override
+    public final String getStepSoundPath() {
         return this.stepSoundPath;
     }
 
-    public void setStepSoundPath(final String stepSoundPath) {
+    @Override
+    public final void setStepSoundPath(final String stepSoundPath) {
         this.stepSoundPath = stepSoundPath;
     }
 
-    public void setMusicPath(final String musicPath) {
+    @Override
+    public final void setMusicPath(final String musicPath) {
         this.musicPath = musicPath;
     }
 
-    public void playMusic() {
+    @Override
+    public final void playMusic() {
         SoundManagerImpl.get().startMusic(this.musicPath, true);
     }
 

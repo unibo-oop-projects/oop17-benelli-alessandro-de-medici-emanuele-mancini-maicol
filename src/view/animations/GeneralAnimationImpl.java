@@ -25,40 +25,49 @@ public class GeneralAnimationImpl implements GeneralAnimation {
         this.image = new ImageView(new Image(path));
     }
 
-    public void setImageDimension(final double wTile, final double hTile) {
+    @Override
+    public final void setImageDimension(final double wTile, final double hTile) {
         this.getImage().setFitWidth((double) Utilities.W / (wTile));
         this.getImage().setFitHeight((double) Utilities.H / (hTile));
     }
 
-    public void addImageToPane(final Pane root) {
+    @Override
+    public final void addImageToPane(final Pane root) {
         root.getChildren().add(this.getImage());
     }
 
-    public double getX() {
+    @Override
+    public final double getX() {
         return x;
     }
 
-    public void setX(final double x) {
+    @Override
+    public final void setX(final double x) {
         this.x = x;
     }
 
-    public double getY() {
+    @Override
+    public final double getY() {
         return y;
     }
 
-    public void setY(final double y) {
+    @Override
+    public final void setY(final double y) {
         this.y = y;
     }
 
-    public int getDirectionImage() {
+    @Override
+    public final int getDirectionImage() {
         return directionImage;
     }
 
-    public void setDirectionImage(final int directionImage) {
+    @Override
+    public final void setDirectionImage(final int directionImage) {
         this.directionImage = directionImage;
     }
 
-    public ImageView getImage() {
+    @Override
+    public final ImageView getImage() {
         return image;
     }
 }

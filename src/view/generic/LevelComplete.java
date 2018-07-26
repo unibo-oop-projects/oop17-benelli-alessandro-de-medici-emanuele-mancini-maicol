@@ -26,7 +26,7 @@ import view.menu.StartMenu;
  * Class of Level Complete.
  *
  */
-public class LevelComplete {
+public final class LevelComplete {
 
     private static final LevelComplete SINGLETON = new LevelComplete();
     private final Scene levelCompleteScene;

@@ -24,7 +24,7 @@ import utilities.Utilities;
  * Class of Settings Menu.
  *
  */
-public class SettingsMenu {
+public final class SettingsMenu {
 
     private static final SettingsMenu SINGLETON = new SettingsMenu();
     private final Scene settingsScene;

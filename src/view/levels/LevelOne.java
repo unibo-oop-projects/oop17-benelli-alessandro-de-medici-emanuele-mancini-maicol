@@ -12,7 +12,7 @@ import view.animations.OneDirectionAnimation;
  * Class of level one.
  *
  */
-public class LevelOne extends LevelImpl {
+public final class LevelOne extends LevelImpl {
 
     private static final LevelOne SINGLETON = new LevelOne();
     private final String obstacleBarrelPath;

@@ -25,7 +25,7 @@ import utilities.Utilities;
  * Class that manages score.
  *
  */
-public class ScoreImpl implements Score {
+public final class ScoreImpl implements Score {
 
     private static final ScoreImpl SINGLETON = new ScoreImpl();
     private double time;
@@ -53,6 +53,7 @@ public class ScoreImpl implements Score {
         this.scoresList = new ArrayList<Double>();
     }
 
+    @Override
     public void startScore() {
         if (!this.isRunning) {
             this.isRunning = true;
@@ -68,6 +69,7 @@ public class ScoreImpl implements Score {
         }
     }
 
+    @Override
     public void addScoreToPane(final Pane root) {
         this.textScore
                 .setStyle(String.format("-fx-font-size: %dpx;" + " -fx-fill: #fea056;" + " -fx-font-family: \"Impact\";"
@@ -78,6 +80,7 @@ public class ScoreImpl implements Score {
         this.textScore.setTranslateX(Utilities.W / 42);
     }
 
+    @Override
     public void addLeaderboardToPane(final Pane root) {
         this.textLeaderboard
                 .setStyle(String.format("-fx-font-size: %dpx;" + " -fx-fill: #fea056;" + " -fx-font-family: \"Impact\";"
@@ -87,10 +90,12 @@ public class ScoreImpl implements Score {
         this.textLeaderboard.setTranslateY(Utilities.H / 4.5);
     }
 
+    @Override
     public Text getText() {
         return this.textScore;
     }
 
+    @Override
     public void stopTimer() {
         if (this.isRunning) {
             this.isRunning = false;
@@ -98,10 +103,12 @@ public class ScoreImpl implements Score {
         }
     }
 
+    @Override
     public void resetTimer() {
         this.time = 0;
     }
 
+    @Override
     public void leaderboard() {
         try {
             this.saveFile();
@@ -111,7 +118,7 @@ public class ScoreImpl implements Score {
         }
     }
 
-    // Loads file where scores are saved.
+    // Loads and reads file where scores are saved.
     private void loadFile() throws IOException {
         this.checkFile();
 

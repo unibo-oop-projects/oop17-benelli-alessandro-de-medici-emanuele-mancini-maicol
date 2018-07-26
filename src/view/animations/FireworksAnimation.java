@@ -13,7 +13,7 @@ import javafx.util.Duration;
  * Class that manages fireworks' animation.
  *
  */
-public class FireworksAnimation extends GeneralAnimationImpl {
+public final class FireworksAnimation extends GeneralAnimationImpl {
 
     private double color;
     private final Random r;

@@ -7,7 +7,7 @@ import javafx.util.Duration;
  * Class that manages character's animation.
  *
  */
-public class CharAnimation extends GeneralAnimationImpl {
+public final class CharAnimation extends GeneralAnimationImpl {
 
     /**
      * Constructor that creates a static animation.

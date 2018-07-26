@@ -12,7 +12,7 @@ import view.animations.MovingDownAnimation;
  * Class of level three.
  *
  */
-public class LevelThree extends LevelImpl {
+public final class LevelThree extends LevelImpl {
 
     private static final LevelThree SINGLETON = new LevelThree();
     private final String obstacleBinPath;

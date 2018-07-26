@@ -27,7 +27,7 @@ import view.generic.Tutorial;
  * Class of Start Menu.
  *
  */
-public class StartMenu {
+public final class StartMenu {
 
     private static final StartMenu SINGLETON = new StartMenu();
     private final Controller controller;

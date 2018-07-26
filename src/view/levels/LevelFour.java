@@ -14,7 +14,7 @@ import view.animations.MovingUpAnimation;
  * Class of level four.
  *
  */
-public class LevelFour extends LevelImpl {
+public final class LevelFour extends LevelImpl {
 
     private static final LevelFour SINGLETON = new LevelFour();
     private final String obstacleOrangeBlueBallsPath;

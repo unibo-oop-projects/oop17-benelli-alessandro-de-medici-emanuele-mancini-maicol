@@ -13,7 +13,7 @@ import javafx.util.Duration;
  * Class that manages moving up animations.
  *
  */
-public class MovingUpAnimation extends GeneralAnimationImpl {
+public final class MovingUpAnimation extends GeneralAnimationImpl {
 
     private final int levelNumberStart;
     private final FadeTransition movingUpFadeOut;

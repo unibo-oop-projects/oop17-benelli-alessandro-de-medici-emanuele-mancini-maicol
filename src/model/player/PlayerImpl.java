@@ -14,12 +14,13 @@ import utilities.Utilities;
  * Class that manages player's movement.
  *
  */
-public class PlayerImpl implements Player {
+public final class PlayerImpl implements Player {
 
     private static final PlayerImpl SINGLETON = new PlayerImpl();
     private int characterX;
     private int characterY;
 
+    @Override
     public void move(final int direction) {
         switch (direction) {
         case 1:
@@ -47,6 +48,7 @@ public class PlayerImpl implements Player {
         }
     }
 
+    @Override
     public Point getPlayerPosition() {
         return new Point(this.getCharacterX(), this.getCharacterY());
     }
@@ -96,18 +98,22 @@ public class PlayerImpl implements Player {
         }
     }
 
+    @Override
     public int getCharacterX() {
         return this.characterX;
     }
 
+    @Override
     public int getCharacterY() {
         return this.characterY;
     }
 
+    @Override
     public void setCharacterX(final int x) {
         this.characterX = x;
     }
 
+    @Override
     public void setCharacterY(final int y) {
         this.characterY = y;
     }

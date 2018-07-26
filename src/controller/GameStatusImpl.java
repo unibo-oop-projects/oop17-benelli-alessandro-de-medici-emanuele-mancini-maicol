@@ -12,11 +12,12 @@ import view.generic.PauseMenu;
  * Class that manages the game status.
  *
  */
-public class GameStatusImpl implements GameStatus {
+public final class GameStatusImpl implements GameStatus {
 
     private static final GameStatusImpl SINGLETON = new GameStatusImpl();
     private boolean gamePauseStatus;
 
+    @Override
     public void gameOver() {
         PlayerPathImpl.get().clearPath();
         ObstacleImpl.get().clearObstaclePositions();
@@ -63,6 +64,7 @@ public class GameStatusImpl implements GameStatus {
         SceneManager.get().sceneSetter(GameComplete.get().getScene());
     }
 
+    @Override
     public void gamePause() {
         ScoreImpl.get().stopTimer();
         this.setGamePause(true);
@@ -71,6 +73,7 @@ public class GameStatusImpl implements GameStatus {
         SceneManager.get().sceneSetter(PauseMenu.get().getScene());
     }
 
+    @Override
     public void success() {
         if (LevelManagerImpl.get().getLevelNumber() == Utilities.TOTAL_LEVELS) {
             this.gameComplete();
@@ -79,10 +82,12 @@ public class GameStatusImpl implements GameStatus {
         }
     }
 
+    @Override
     public boolean isGamePause() {
         return this.gamePauseStatus;
     }
 
+    @Override
     public void setGamePause(final boolean gamePause) {
         this.gamePauseStatus = gamePause;
     }

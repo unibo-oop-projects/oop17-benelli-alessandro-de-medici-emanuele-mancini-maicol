@@ -10,7 +10,7 @@ import utilities.Utilities;
  * Class that manages which music and sound has to be played.
  * 
  */
-public class SoundManagerImpl implements SoundManager {
+public final class SoundManagerImpl implements SoundManager {
 
     private static final SoundManagerImpl SINGLETON = new SoundManagerImpl();
     private MediaPlayer musicPlayer;
@@ -25,6 +25,7 @@ public class SoundManagerImpl implements SoundManager {
         musicVolume = Utilities.MUSIC_VOLUME;
     }
 
+    @Override
     public void startMusic(final String path, final boolean repeat) {
         if (!this.isPlaying) {
             this.isPlaying = true;
@@ -38,6 +39,7 @@ public class SoundManagerImpl implements SoundManager {
         }
     }
 
+    @Override
     public void startEffect(final String path) {
         final Media effect = new Media(this.getClass().getResource(path).toExternalForm());
         this.effectPlayer = new MediaPlayer(effect);
@@ -45,6 +47,7 @@ public class SoundManagerImpl implements SoundManager {
         this.effectPlayer.play();
     }
 
+    @Override
     public void stopMusic() {
         if (this.isPlaying) {
             this.isPlaying = false;
@@ -52,14 +55,17 @@ public class SoundManagerImpl implements SoundManager {
         }
     }
 
+    @Override
     public void stopEffect() {
         this.effectPlayer.stop();
     }
 
+    @Override
     public double getMusicVolume() {
         return this.musicVolume;
     }
 
+    @Override
     public void updateMusicVolume(final double volume) {
         this.musicVolume = volume;
         this.setMusicVolume();
@@ -78,6 +84,7 @@ public class SoundManagerImpl implements SoundManager {
         }
     }
 
+    @Override
     public void loadSoundVolume() {
         String ret = null;
 
@@ -92,6 +99,7 @@ public class SoundManagerImpl implements SoundManager {
         }
     }
 
+    @Override
     public void saveSoundVolume() {
         try {
             UserPreferencesImpl.get().saveProperty("sound_volume", String.valueOf(this.musicVolume));

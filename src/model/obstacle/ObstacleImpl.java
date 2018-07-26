@@ -13,7 +13,7 @@ import utilities.Utilities;
  * Class that manages obstacles.
  *
  */
-public class ObstacleImpl implements Obstacle {
+public final class ObstacleImpl implements Obstacle {
 
     private static final ObstacleImpl SINGLETON = new ObstacleImpl();
     private final Map<Point, ImageView> obstaclePositions;
@@ -25,6 +25,7 @@ public class ObstacleImpl implements Obstacle {
         this.obstaclePositions = new HashMap<Point, ImageView>();
     }
 
+    @Override
     public void addObstacleToGrid(final String filePath, final double width, final double height, final int col,
             final int row, final GridPane grid) {
         final ImageView setImage = new ImageView(new Image(filePath));
@@ -35,10 +36,12 @@ public class ObstacleImpl implements Obstacle {
         this.obstaclePositions.put(new Point(col, row), setImage);
     }
 
+    @Override
     public Map<Point, ImageView> getObstaclePositions() {
         return this.obstaclePositions;
     }
 
+    @Override
     public void clearObstaclePositions() {
         this.obstaclePositions.clear();
     }

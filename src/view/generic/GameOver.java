@@ -25,7 +25,7 @@ import view.menu.StartMenu;
  * Class of Game Over.
  *
  */
-public class GameOver {
+public final class GameOver {
     private static final GameOver SINGLETON = new GameOver();
     private final Scene gameOverScene;
     private final FadeTransition buttonContainerFadeIn;

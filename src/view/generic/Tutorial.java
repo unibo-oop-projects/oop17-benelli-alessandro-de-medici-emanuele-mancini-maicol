@@ -23,7 +23,7 @@ import utilities.Utilities;
  * Class of Tutorial.
  *
  */
-public class Tutorial {
+public final class Tutorial {
 
     private static final Tutorial SINGLETON = new Tutorial();
     private final Scene tutorialScene;

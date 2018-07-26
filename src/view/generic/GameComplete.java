@@ -26,7 +26,7 @@ import view.menu.StartMenu;
  * Class of Game Complete.
  *
  */
-public class GameComplete {
+public final class GameComplete {
 
     private static final GameComplete SINGLETON = new GameComplete();
     private final Scene gameCompleteScene;

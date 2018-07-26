@@ -14,7 +14,7 @@ import model.player.PlayerImpl;
  * Class that manages player's path and collisions with obstacles.
  *
  */
-public class PlayerPathImpl implements PlayerPath {
+public final class PlayerPathImpl implements PlayerPath {
 
     private static final PlayerPathImpl SINGLETON = new PlayerPathImpl();
     private final List<Point> playerPositions;
@@ -26,10 +26,12 @@ public class PlayerPathImpl implements PlayerPath {
         this.playerPositions = new ArrayList<Point>();
     }
 
+    @Override
     public void savePath() {
         this.playerPositions.add(PlayerImpl.get().getPlayerPosition());
     }
 
+    @Override
     public void checkPath() {
         for (int i = 0; i < (this.playerPositions.size() - 1); i++) {
             if (this.playerPositions.get(i).equals(PlayerImpl.get().getPlayerPosition())) {
@@ -51,6 +53,7 @@ public class PlayerPathImpl implements PlayerPath {
         }
     }
 
+    @Override
     public boolean checkObstacle(final int x, final int y) {
         final Point point = new Point(PlayerImpl.get().getCharacterX() + x, PlayerImpl.get().getCharacterY() + y);
 
@@ -62,6 +65,7 @@ public class PlayerPathImpl implements PlayerPath {
         return false;
     }
 
+    @Override
     public boolean checkBound(final int x, final int y) {
         return (PlayerImpl.get().getCharacterX() + x < LevelManagerImpl.get().chooseLevel().getMapBoundMinX()
                 || PlayerImpl.get().getCharacterX() + x > LevelManagerImpl.get().chooseLevel().getMapBoundMaxX()
@@ -76,10 +80,12 @@ public class PlayerPathImpl implements PlayerPath {
                                 .getCharFinishRow()) ? true : false;
     }
 
+    @Override
     public void clearPath() {
         this.playerPositions.clear();
     }
 
+    @Override
     public void getPlayerPath() {
         this.playerPositions.toString();
     }

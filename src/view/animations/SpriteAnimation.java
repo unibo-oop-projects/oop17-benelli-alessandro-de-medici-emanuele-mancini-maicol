@@ -10,7 +10,7 @@ import javafx.util.Duration;
  * Class that manages sprite's animations.
  *
  */
-public class SpriteAnimation extends Transition {
+public final class SpriteAnimation extends Transition {
 
     private final ImageView imageView;
     private final int count;
@@ -59,6 +59,7 @@ public class SpriteAnimation extends Transition {
         this.setInterpolator(Interpolator.LINEAR);
     }
 
+    @Override
     protected void interpolate(final double k) {
         final int index = Math.min((int) Math.floor(k * this.count), this.count - 1);
         if (index != this.lastIndex) {

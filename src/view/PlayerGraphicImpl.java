@@ -15,7 +15,7 @@ import view.animations.SpriteAnimation;
  * Class that manages graphic position and movement of the player.
  *
  */
-public class PlayerGraphicImpl implements PlayerGraphic {
+public final class PlayerGraphicImpl implements PlayerGraphic {
 
     private static final PlayerGraphicImpl SINGLETON = new PlayerGraphicImpl();
     private final ImageView charFrames;
@@ -28,6 +28,7 @@ public class PlayerGraphicImpl implements PlayerGraphic {
         this.charFrames = new ImageView(new Image("/charAnimationFrame/charMovement.png"));
     }
 
+    @Override
     public void charUp() {
         this.character = new SpriteAnimation(this.getCharFrames(), Duration.millis(1), 0, 5, 6, 112, 288, 56, 96);
         this.character.play();
@@ -36,6 +37,7 @@ public class PlayerGraphicImpl implements PlayerGraphic {
         this.character.play();
     }
 
+    @Override
     public void charDown() {
         this.character = new SpriteAnimation(this.getCharFrames(), Duration.millis(1), 0, 5, 6, 112, 0, 56, 96);
         this.character.play();
@@ -44,6 +46,7 @@ public class PlayerGraphicImpl implements PlayerGraphic {
         this.character.play();
     }
 
+    @Override
     public void charLeft() {
         this.character = new SpriteAnimation(this.getCharFrames(), Duration.millis(1), 0, 4, 6, 112, 96, 56, 96);
         this.character.play();
@@ -60,6 +63,7 @@ public class PlayerGraphicImpl implements PlayerGraphic {
         this.character.play();
     }
 
+    @Override
     public void playerSetup(final int column, final int row, final GridPane grid) {
         this.charFrames.setFitWidth((double) Utilities.W / 21.5);
         this.charFrames.setFitHeight((double) Utilities.H / 12);
@@ -79,10 +83,12 @@ public class PlayerGraphicImpl implements PlayerGraphic {
         this.character.play();
     }
 
+    @Override
     public void stopAnimation() {
         this.character.stop();
     }
 
+    @Override
     public ImageView getCharFrames() {
         return this.charFrames;
     }

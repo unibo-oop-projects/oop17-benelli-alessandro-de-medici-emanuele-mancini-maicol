@@ -7,7 +7,7 @@ import javafx.util.Duration;
  * Class that manages cat's animation.
  *
  */
-public class CatAnimation extends GeneralAnimationImpl {
+public final class CatAnimation extends GeneralAnimationImpl {
 
     /**
      * Constructor that creates a static animation.

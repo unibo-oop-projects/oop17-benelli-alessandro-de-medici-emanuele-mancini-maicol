@@ -46,4 +46,10 @@ public interface Score {
      * Resets timer.
      */
     void resetTimer();
+
+    /**
+     * Calls a method to save score in the file and a method to load and read scores
+     * from the file.
+     */
+    void leaderboard();
 }

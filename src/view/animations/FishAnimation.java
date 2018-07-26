@@ -10,7 +10,7 @@ import javafx.util.Duration;
  * Class that manages fish's animation.
  *
  */
-public class FishAnimation extends GeneralAnimationImpl {
+public final class FishAnimation extends GeneralAnimationImpl {
 
     /**
      * Constructor that creates a moving animation.

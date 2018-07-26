@@ -15,7 +15,7 @@ import utilities.Utilities;
  * Class that manages moving down animations.
  *
  */
-public class MovingDownAnimation extends GeneralAnimationImpl {
+public final class MovingDownAnimation extends GeneralAnimationImpl {
 
     private final int levelNumberStart;
     private int levelNumberNext;

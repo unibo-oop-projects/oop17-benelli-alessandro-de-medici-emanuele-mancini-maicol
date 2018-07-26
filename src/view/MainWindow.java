@@ -12,8 +12,9 @@ import view.menu.StartMenu;
  * Starting class.
  *
  */
-public class MainWindow extends Application {
+public final class MainWindow extends Application {
 
+    @Override
     public void start(final Stage stage) {
         final Stage defaultStage = stage;
 

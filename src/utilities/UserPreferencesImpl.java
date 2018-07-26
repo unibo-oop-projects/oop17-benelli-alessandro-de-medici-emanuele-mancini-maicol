@@ -10,7 +10,7 @@ import java.util.Properties;
  * Class that saves and loads user's preferences on file.
  *
  */
-public class UserPreferencesImpl implements UserPreferences {
+public final class UserPreferencesImpl implements UserPreferences {
 
     private static final UserPreferencesImpl SINGLETON = new UserPreferencesImpl();
     private static final String HOME = System.getProperty("user.home");
@@ -21,6 +21,7 @@ public class UserPreferencesImpl implements UserPreferences {
     private static final File FILE = new File(
             HOME + SEPARATOR + APP_DIRECTORY + SEPARATOR + DEFAULT_FILE + DEFAULT_EXT);
 
+    @Override
     public String loadProperty(final String key) throws IOException {
         this.checkFile();
 
@@ -37,6 +38,7 @@ public class UserPreferencesImpl implements UserPreferences {
         return properties.getProperty(key);
     }
 
+    @Override
     public void saveProperty(final String key, final String value) throws IOException {
         this.checkFile();
 

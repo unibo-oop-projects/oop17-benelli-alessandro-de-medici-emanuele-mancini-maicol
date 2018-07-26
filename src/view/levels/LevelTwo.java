@@ -12,7 +12,7 @@ import view.animations.OneDirectionAnimation;
  * Class of level two.
  *
  */
-public class LevelTwo extends LevelImpl {
+public final class LevelTwo extends LevelImpl {
 
     private static final LevelTwo SINGLETON = new LevelTwo();
     private final String obstacleFlowersPath;

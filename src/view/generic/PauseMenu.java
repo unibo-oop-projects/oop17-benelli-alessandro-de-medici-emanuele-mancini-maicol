@@ -31,7 +31,7 @@ import view.menu.StartMenu;
  * Class of Pause Menu.
  *
  */
-public class PauseMenu {
+public final class PauseMenu {
 
     private static final PauseMenu SINGLETON = new PauseMenu();
     private final Scene pauseScene;

@@ -13,7 +13,7 @@ import view.levels.LevelTwo;
  * reset.
  *
  */
-public class LevelManagerImpl implements LevelManager {
+public final class LevelManagerImpl implements LevelManager {
 
     private static final LevelManagerImpl SINGLETON = new LevelManagerImpl();
     private int levelNumber;
@@ -25,6 +25,7 @@ public class LevelManagerImpl implements LevelManager {
         this.levelNumber = Utilities.FIRST_LEVEL;
     }
 
+    @Override
     public LevelImpl chooseLevel() {
         if (this.getLevelNumber() == 1) {
             LevelOne.get().setStepSoundPath("/songs/stepSound.mp3");
@@ -54,6 +55,7 @@ public class LevelManagerImpl implements LevelManager {
         return LevelOne.get();
     }
 
+    @Override
     public void resetLevel() {
         if (this.getLevelNumber() == 1) {
             LevelOne.get().resetGrid();
@@ -77,18 +79,22 @@ public class LevelManagerImpl implements LevelManager {
         }
     }
 
+    @Override
     public int getLevelNumber() {
         return this.levelNumber;
     }
 
+    @Override
     public void setLevelNumber(final int levelNumber) {
         this.levelNumber = levelNumber;
     }
 
+    @Override
     public void nextLevel() {
         this.levelNumber++;
     }
 
+    @Override
     public void resetLevelNumber() {
         this.levelNumber = Utilities.FIRST_LEVEL;
     }

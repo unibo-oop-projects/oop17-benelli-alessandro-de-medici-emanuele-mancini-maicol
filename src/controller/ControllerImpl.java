@@ -8,7 +8,7 @@ import view.MainWindow;
  * Class that manages the application's launch and quit.
  *
  */
-public class ControllerImpl implements Controller {
+public final class ControllerImpl implements Controller {
 
     /**
      * Main method.
@@ -20,6 +20,7 @@ public class ControllerImpl implements Controller {
         LauncherImpl.launchApplication(MainWindow.class, args);
     }
 
+    @Override
     public void quit() {
         Platform.exit();
     }

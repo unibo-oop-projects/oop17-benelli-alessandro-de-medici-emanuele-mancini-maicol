@@ -12,7 +12,7 @@ import view.PlayerGraphicImpl;
  * Class of level five.
  *
  */
-public class LevelFive extends LevelImpl {
+public final class LevelFive extends LevelImpl {
 
     private static final LevelFive SINGLETON = new LevelFive();
     private final String obstacleTwisterTilePath;

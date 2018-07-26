@@ -12,12 +12,13 @@ import model.player.PlayerImpl;
  * Class that manages player input while playing.
  *
  */
-public class PlayerInputImpl implements PlayerInput {
+public final class PlayerInputImpl implements PlayerInput {
 
     private static final PlayerInputImpl SINGLETON = new PlayerInputImpl();
     private static final Player PLAYER = PlayerImpl.get();
     private boolean repeat;
 
+    @Override
     public void keyPressed(final KeyEvent event) {
         if (!this.isRepeat()) {
             switch (event.getCode()) {
@@ -54,6 +55,7 @@ public class PlayerInputImpl implements PlayerInput {
         }
     }
 
+    @Override
     public void keyReleased(final KeyEvent event) {
         final KeyCode key = event.getCode();
 
@@ -72,6 +74,7 @@ public class PlayerInputImpl implements PlayerInput {
         return this.repeat;
     }
 
+    @Override
     public void setRepeat(final boolean repeat) {
         this.repeat = repeat;
     }

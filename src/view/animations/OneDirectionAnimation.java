@@ -6,7 +6,7 @@ import javafx.animation.AnimationTimer;
  * Class that manages moving animations in one direction.
  *
  */
-public class OneDirectionAnimation extends GeneralAnimationImpl {
+public final class OneDirectionAnimation extends GeneralAnimationImpl {
 
     private long lastUpdate;
 
