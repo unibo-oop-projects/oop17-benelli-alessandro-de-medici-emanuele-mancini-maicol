@@ -89,7 +89,7 @@ public class LevelFive extends LevelImpl {
     }
 
     /**
-     * Reset level five adding level five's elements to the cleared grid and root.
+     * Resets level five adding level five's elements to the cleared grid and root.
      */
     public void resetLevelFive() {
         PlayerGraphicImpl.get().playerSetup(this.getCharStartCol(), this.getCharStartRow(), this.getGrid());

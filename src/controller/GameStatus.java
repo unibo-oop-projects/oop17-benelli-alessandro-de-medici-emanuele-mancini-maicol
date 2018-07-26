@@ -7,14 +7,13 @@ package controller;
 public interface GameStatus {
 
     /**
-     * Method called when player loses the game. Reset game settings to restart the
-     * game and show GameOver scene.
+     * Resets game settings to restart the game and shows GameOver scene when player
+     * loses the game.
      */
     void gameOver();
 
     /**
-     * Method called when player presses ESC button. Pause the game and show
-     * PauseMenu scene.
+     * Pauses the game and shows PauseMenu scene when player presses ESC button.
      */
     void gamePause();
 
@@ -24,14 +23,14 @@ public interface GameStatus {
     void success();
 
     /**
-     * Method that returns gamePauseStatus value.
+     * Returns true if the game is paused, false otherwise.
      * 
      * @return gamePauseStatus
      */
     boolean isGamePause();
 
     /**
-     * Method that sets gamePauseStatus value.
+     * Setter of gamePauseStatus.
      * 
      * @param gamePause
      *            specifies if the game is paused or not

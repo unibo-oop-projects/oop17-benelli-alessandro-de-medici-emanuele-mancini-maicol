@@ -13,7 +13,7 @@ public class SceneManager {
     private Stage applicationStage;
 
     /**
-     * Method called to set a scene in the stage.
+     * Sets a scene in the stage.
      * 
      * @param scene
      *            to be set in the stage
@@ -23,7 +23,7 @@ public class SceneManager {
     }
 
     /**
-     * Method called to set the application stage.
+     * Setter of applicationStage.
      * 
      * @param stage
      *            to be set in the application
@@ -33,7 +33,7 @@ public class SceneManager {
     }
 
     /**
-     * Method that returns an instance of SceneManager.
+     * Returns an instance of SceneManager.
      * 
      * @return an instance of SceneManager
      */

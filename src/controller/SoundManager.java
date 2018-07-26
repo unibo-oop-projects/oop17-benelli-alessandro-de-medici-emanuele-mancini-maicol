@@ -37,12 +37,12 @@ public interface SoundManager {
     /**
      * Getter of the music volume.
      * 
-     * @return the music volume
+     * @return musicVolume
      */
     double getMusicVolume();
 
     /**
-     * Sets the music volume and the sound effect volume. Call method to save the
+     * Sets the music volume and the sound effect volume. Calls method to save the
      * value on an external file.
      * 
      * @param volume
@@ -51,12 +51,12 @@ public interface SoundManager {
     void updateMusicVolume(double volume);
 
     /**
-     * Loads volume value from an external file.
+     * Loads the value of volume from an external file.
      */
     void loadSoundVolume();
 
     /**
-     * Saves the value of the volume on an external file.
+     * Saves the value of volume on an external file.
      */
     void saveSoundVolume();
 }

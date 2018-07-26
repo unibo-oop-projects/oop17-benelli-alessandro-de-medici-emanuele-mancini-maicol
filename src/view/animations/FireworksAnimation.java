@@ -54,6 +54,7 @@ public class FireworksAnimation extends GeneralAnimationImpl {
         this.setFireworksAnimation(startX, startY, duration);
     }
 
+    // Starts fireworks' animation and sets the down movement.
     private void setFireworksAnimation(final double startX, final double startY, final int duration) {
         this.setX(startX);
         this.setY(startY);

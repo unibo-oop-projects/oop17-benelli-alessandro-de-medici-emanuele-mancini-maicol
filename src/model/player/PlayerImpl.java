@@ -51,14 +51,7 @@ public class PlayerImpl implements Player {
         return new Point(this.getCharacterX(), this.getCharacterY());
     }
 
-    /**
-     * Method called to move the player by the given x and y parameters.
-     * 
-     * @param x
-     *            how much player has to move on x axis
-     * @param y
-     *            how much player has to move on y axis
-     */
+    // Moves the player by the given x and y parameters.
     private void updatePlayerPosition(final int x, final int y) {
         if (!PlayerPathImpl.get().checkBound(x, y) && !PlayerPathImpl.get().checkObstacle(x, y)) {
             PlayerPathImpl.get().savePath();
@@ -78,10 +71,8 @@ public class PlayerImpl implements Player {
         }
     }
 
-    /**
-     * Method called to fix a layer issue with a step tile effect when player is
-     * behind an obstacle.
-     */
+    // Fixes a layer issue with a step tile effect when the player is behind an
+    // obstacle.
     private void updateObstacleLayer() {
         for (final Map.Entry<Point, ImageView> obstacle : ObstacleImpl.get().getObstaclePositions().entrySet()) {
             if ((((Integer) this.getCharacterX()).equals((int) obstacle.getKey().getX())
@@ -122,7 +113,7 @@ public class PlayerImpl implements Player {
     }
 
     /**
-     * Method that returns an instance of PlayerImpl.
+     * Returns an instance of PlayerImpl.
      * 
      * @return an instance of PlayerImpl
      */

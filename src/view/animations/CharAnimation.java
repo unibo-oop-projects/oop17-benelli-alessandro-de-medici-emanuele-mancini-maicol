@@ -4,7 +4,7 @@ import javafx.animation.Animation;
 import javafx.util.Duration;
 
 /**
- * Class that manages char's animation.
+ * Class that manages character's animation.
  *
  */
 public class CharAnimation extends GeneralAnimationImpl {
@@ -33,7 +33,8 @@ public class CharAnimation extends GeneralAnimationImpl {
     private void setCharAnimationNoMove(final double translateX, final double translateY) {
         Animation charAnim = new SpriteAnimation(this.getImage(), Duration.millis(1), 0, 4, 1, 0, 0, 28, 48);
         charAnim.play();
-        charAnim = new SpriteAnimation(this.getImage(), Duration.millis(10000), Animation.INDEFINITE, 4, 1, 0, 0, 28, 48);
+        charAnim = new SpriteAnimation(this.getImage(), Duration.millis(10000), Animation.INDEFINITE, 4, 1, 0, 0, 28,
+                48);
         charAnim.play();
         this.getImage().setTranslateX(translateX);
         this.getImage().setTranslateY(translateY);

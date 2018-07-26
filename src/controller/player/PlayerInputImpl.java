@@ -64,9 +64,9 @@ public class PlayerInputImpl implements PlayerInput {
     }
 
     /**
-     * Method that returns the value of repeat field.
+     * Returns true if a button is been pressed, false otherwise.
      * 
-     * @return repeat value
+     * @return repeat
      */
     private boolean isRepeat() {
         return this.repeat;
@@ -77,14 +77,14 @@ public class PlayerInputImpl implements PlayerInput {
     }
 
     /**
-     * Method that starts the current level's step sound.
+     * Starts the current level's step sound.
      */
     private void stepSound() {
         SoundManagerImpl.get().startEffect(LevelManagerImpl.get().chooseLevel().getStepSoundPath());
     }
 
     /**
-     * Method that returns an instance of PlayerInputImpl.
+     * Returns an instance of PlayerInputImpl.
      * 
      * @return an instance of PlayerInputImpl
      */

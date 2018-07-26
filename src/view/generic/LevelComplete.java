@@ -35,8 +35,8 @@ public class LevelComplete {
     private final ImageView backgroundImg;
 
     /**
-     * Constructor that creates the Level Complete . It creates all elements that appear
-     * on screen.
+     * Constructor that creates all elements that appear on screen in Level
+     * Complete.
      */
     public LevelComplete() {
         final StackPane root = new StackPane();
@@ -134,7 +134,7 @@ public class LevelComplete {
     }
 
     /**
-     * Sets right background image based on which level player has completed.
+     * Sets right background image based on which level the player has completed.
      */
     public void setBackground() {
         this.backgroundImg.setImage(new Image(getBackgroundImgPath()));
@@ -150,14 +150,14 @@ public class LevelComplete {
     /**
      * Getter of the background image's path.
      * 
-     * @return the background image's path
+     * @return backgroundImgPath
      */
     public String getBackgroundImgPath() {
         return this.backgroundImgPath;
     }
 
     /**
-     * Setter of the background image's path.
+     * Setter of backgroundImgPath.
      * 
      * @param backgroundImgPath
      *            the background image's path
@@ -170,7 +170,7 @@ public class LevelComplete {
     /**
      * Getter of the Level Complete's scene.
      * 
-     * @return the Level Complete's scene
+     * @return levelCompleteScene
      */
     public Scene getScene() {
         return this.levelCompleteScene;

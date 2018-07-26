@@ -99,7 +99,8 @@ public class LevelThree extends LevelImpl {
     }
 
     /**
-     * Reset level three adding level three's elements to the cleared grid and root.
+     * Resets level three adding level three's elements to the cleared grid and
+     * root.
      */
     public void resetLevelThree() {
         PlayerGraphicImpl.get().playerSetup(this.getCharStartCol(), this.getCharStartRow(), this.getGrid());

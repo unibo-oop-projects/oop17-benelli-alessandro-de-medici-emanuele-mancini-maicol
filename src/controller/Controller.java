@@ -7,7 +7,7 @@ package controller;
 public interface Controller {
 
     /**
-     * Method that closes the application.
+     * Closes the application.
      */
     void quit();
 }

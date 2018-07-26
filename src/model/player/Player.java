@@ -9,36 +9,36 @@ import java.awt.Point;
 public interface Player {
 
     /**
-     * Method called to move the player in the given direction.
+     * Moves the player to the given direction.
      * 
      * @param direction
-     *            which player has to move in
+     *            which player has to move to
      */
     void move(int direction);
 
     /**
-     * Method called to get the current player position.
+     * Getter of the current player's position.
      * 
      * @return a point which contains player's coordinates
      */
     Point getPlayerPosition();
 
     /**
-     * Method called to get the x coordinate of player's position.
+     * Getter of the x coordinate of player's position.
      * 
-     * @return the x coordinate of player's position
+     * @return characterX
      */
     int getCharacterX();
 
     /**
-     * Method called to get the y coordinate of player's position.
+     * Getter of the y coordinate of player's position.
      * 
-     * @return the y coordinate of player's position
+     * @return characterY
      */
     int getCharacterY();
 
     /**
-     * Method called to set the x coordinate of player's position.
+     * Setter of characterX.
      * 
      * @param x
      *            coordinate of player's position
@@ -46,7 +46,7 @@ public interface Player {
     void setCharacterX(int x);
 
     /**
-     * Method called to set the y coordinate of player's position.
+     * Setter of characterY.
      * 
      * @param y
      *            coordinate of player's position

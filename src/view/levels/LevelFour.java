@@ -76,7 +76,7 @@ public class LevelFour extends LevelImpl {
     }
 
     /**
-     * Reset level four adding level four's elements to the cleared grid and root.
+     * Resets level four adding level four's elements to the cleared grid and root.
      */
     public void resetLevelFour() {
         PlayerGraphicImpl.get().playerSetup(this.getCharStartCol(), this.getCharStartRow(), this.getGrid());

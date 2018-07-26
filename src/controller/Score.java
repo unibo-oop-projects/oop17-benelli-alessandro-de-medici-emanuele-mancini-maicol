@@ -15,7 +15,7 @@ public interface Score {
     void startScore();
 
     /**
-     * Adds score to the chosen Pane.
+     * Adds score's text to the chosen Pane.
      * 
      * @param root
      *            the chosen Pane
@@ -23,7 +23,7 @@ public interface Score {
     void addScoreToPane(Pane root);
 
     /**
-     * Adds leaderboard to the chosen Pane.
+     * Adds leaderboard's text to the chosen Pane.
      * 
      * @param root
      *            the chosen Pane
@@ -33,7 +33,7 @@ public interface Score {
     /**
      * Getter of the score's text.
      * 
-     * @return the textScore
+     * @return textScore
      */
     Text getText();
 

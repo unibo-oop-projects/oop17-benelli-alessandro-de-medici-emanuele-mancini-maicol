@@ -28,10 +28,8 @@ public class Tutorial {
     private static final Tutorial SINGLETON = new Tutorial();
     private final Scene tutorialScene;
 
-
     /**
-     * Constructor that creates the Tutorial. It creates all elements that appear
-     * on screen.
+     * Constructor that creates all elements that appear on screen in Tutorial.
      */
     public Tutorial() {
         final StackPane root = new StackPane();
@@ -84,7 +82,7 @@ public class Tutorial {
     /**
      * Getter of the Tutorial's scene.
      * 
-     * @return the Tutorial's scene
+     * @return tutorialScene
      */
     public Scene getScene() {
         return this.tutorialScene;

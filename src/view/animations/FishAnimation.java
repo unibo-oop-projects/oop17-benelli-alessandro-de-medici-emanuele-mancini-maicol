@@ -7,7 +7,7 @@ import javafx.animation.FadeTransition;
 import javafx.util.Duration;
 
 /**
- * Class that manages fishes' animation.
+ * Class that manages fish's animation.
  *
  */
 public class FishAnimation extends GeneralAnimationImpl {
@@ -80,7 +80,8 @@ public class FishAnimation extends GeneralAnimationImpl {
 
         Animation fishAnimation = new SpriteAnimation(getImage(), Duration.millis(1), 0, 8, 8, 0, 0, 26, 28);
         fishAnimation.play();
-        fishAnimation = new SpriteAnimation(getImage(), Duration.millis(1500), Animation.INDEFINITE, 8, 8, 0, 0, 26, 28);
+        fishAnimation = new SpriteAnimation(getImage(), Duration.millis(1500), Animation.INDEFINITE, 8, 8, 0, 0, 26,
+                28);
         fishAnimation.play();
 
         fishTimer.start();
@@ -108,8 +109,8 @@ public class FishAnimation extends GeneralAnimationImpl {
     private void setFishAnimationNoMove(final double translateX, final double tranlasteY) {
         Animation fishStaticAnimation = new SpriteAnimation(this.getImage(), Duration.millis(1), 0, 8, 8, 0, 0, 26, 26);
         fishStaticAnimation.play();
-        fishStaticAnimation = new SpriteAnimation(this.getImage(), Duration.millis(1500), Animation.INDEFINITE, 8, 8, 0, 0,
-                26, 26);
+        fishStaticAnimation = new SpriteAnimation(this.getImage(), Duration.millis(1500), Animation.INDEFINITE, 8, 8, 0,
+                0, 26, 26);
         fishStaticAnimation.play();
 
         this.getImage().setTranslateX(translateX);

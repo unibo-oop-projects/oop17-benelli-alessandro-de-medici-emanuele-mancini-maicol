@@ -7,6 +7,7 @@ import model.level.LevelImpl;
  *
  */
 public interface LevelManager {
+
     /**
      * Chooses which level should be displayed according to levelNumber field.
      * 
@@ -15,33 +16,33 @@ public interface LevelManager {
     LevelImpl chooseLevel();
 
     /**
-     * Reset levels clearing the grid and adding again the default level's elements
+     * Resets levels clearing the grid and adding again the default level's elements
      * to the cleared grid and root.
      */
     void resetLevel();
 
     /**
-     * Returns the value of the current level number.
+     * Getter of the current level number.
      * 
-     * @return the current level number
+     * @return levelNumber
      */
     int getLevelNumber();
 
     /**
-     * Sets the value of the current level number.
+     * Setter of levelNumber.
      * 
-     * @param levelNumber of the level that has to be set
+     * @param levelNumber
+     *            of the level that has to be set
      */
     void setLevelNumber(int levelNumber);
 
     /**
-     * Increase the value of current level number in order to become the next level
-     * number.
+     * Increases current level number in order to become the next one.
      */
     void nextLevel();
 
     /**
-     * Resets the value of current level number to the first level number.
+     * Resets the value of current level number to the first one.
      */
     void resetLevelNumber();
 }

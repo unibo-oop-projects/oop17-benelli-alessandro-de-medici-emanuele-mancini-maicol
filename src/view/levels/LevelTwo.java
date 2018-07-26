@@ -70,7 +70,7 @@ public class LevelTwo extends LevelImpl {
     }
 
     /**
-     * Reset level two adding level two's elements to the cleared grid and root.
+     * Resets level two adding level two's elements to the cleared grid and root.
      */
     public void resetLevelTwo() {
         PlayerGraphicImpl.get().playerSetup(this.getCharStartCol(), this.getCharStartRow(), this.getGrid());

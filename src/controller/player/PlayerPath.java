@@ -7,19 +7,18 @@ package controller.player;
 public interface PlayerPath {
 
     /**
-     * Method called to save player's path.
+     * Saves player's path.
      */
     void savePath();
 
     /**
-     * Method called to check if the player is on a tile that has already been
-     * touched. Besides, if the player is on the final tile, it calls the
-     * checkVictory method.
+     * Checks if the player is on a tile that has already been touched. Besides, if
+     * the player is on the final tile, it calls the checkVictory method.
      */
     void checkPath();
 
     /**
-     * Method called to check if player wants to move towards an obstacle.
+     * Checks if the player wants to move towards an obstacle.
      * 
      * @param x
      *            how much player moves on x axis
@@ -30,7 +29,7 @@ public interface PlayerPath {
     boolean checkObstacle(int x, int y);
 
     /**
-     * Method called to check if player wants to move towards a map bound.
+     * Checks if the player wants to move towards a map bound.
      * 
      * @param x
      *            how much player moves on x axis
@@ -41,12 +40,12 @@ public interface PlayerPath {
     boolean checkBound(int x, int y);
 
     /**
-     * Method called to clear playerPositions List.
+     * Clears playerPositions List.
      */
     void clearPath();
 
     /**
-     * Method called to get playerPositions List.
+     * Prints playerPositions List.
      */
     void getPlayerPath();
 }

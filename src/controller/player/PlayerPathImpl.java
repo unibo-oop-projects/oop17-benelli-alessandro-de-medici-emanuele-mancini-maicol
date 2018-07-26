@@ -11,7 +11,7 @@ import model.obstacle.ObstacleImpl;
 import model.player.PlayerImpl;
 
 /**
- * Class that manages player's path and collision with obstacles.
+ * Class that manages player's path and collisions with obstacles.
  *
  */
 public class PlayerPathImpl implements PlayerPath {
@@ -42,9 +42,7 @@ public class PlayerPathImpl implements PlayerPath {
         }
     }
 
-    /**
-     * Method called to check if player has touched all playable tiles of the level.
-     */
+    // Checks if the player has touched all playable tiles of the current level.
     private void checkVictory() {
         if (this.playerPositions.containsAll(LevelManagerImpl.get().chooseLevel().getPlayableMap())) {
             GameStatusImpl.get().success();
@@ -70,11 +68,12 @@ public class PlayerPathImpl implements PlayerPath {
                 || PlayerImpl.get().getCharacterY() + y < LevelManagerImpl.get().chooseLevel().getMapBoundMinY()
                 || PlayerImpl.get().getCharacterY() + y > LevelManagerImpl.get().chooseLevel().getMapBoundMaxY())
                 && !(PlayerImpl.get().getCharacterX() + x == LevelManagerImpl.get().chooseLevel().getCharStartCol()
-                        && PlayerImpl.get().getCharacterY() + y <= LevelManagerImpl.get().chooseLevel().getCharStartRow()
-                        && PlayerImpl.get().getCharacterX() + x == LevelManagerImpl.get().chooseLevel().getCharFinishCol()
-                        && PlayerImpl.get().getCharacterY() + y >= LevelManagerImpl.get().chooseLevel().getCharFinishRow())
-                                ? true
-                                : false;
+                        && PlayerImpl.get().getCharacterY() + y <= LevelManagerImpl.get().chooseLevel()
+                                .getCharStartRow()
+                        && PlayerImpl.get().getCharacterX() + x == LevelManagerImpl.get().chooseLevel()
+                                .getCharFinishCol()
+                        && PlayerImpl.get().getCharacterY() + y >= LevelManagerImpl.get().chooseLevel()
+                                .getCharFinishRow()) ? true : false;
     }
 
     public void clearPath() {
@@ -86,7 +85,7 @@ public class PlayerPathImpl implements PlayerPath {
     }
 
     /**
-     * Method that returns an instance of PlayerPathImpl.
+     * Returns an instance of PlayerPathImpl.
      * 
      * @return an instance of PlayerPathImpl
      */

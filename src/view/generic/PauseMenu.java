@@ -38,8 +38,7 @@ public class PauseMenu {
     private final Slider volumeSlider;
 
     /**
-     * Constructor that creates the Pause Menu. It creates all elements that appear
-     * on screen.
+     * Constructor that creates all elements that appear on screen in Pause Menu.
      */
     public PauseMenu() {
         final StackPane root = new StackPane();
@@ -81,8 +80,7 @@ public class PauseMenu {
         this.volumeSlider.setTranslateY(-Utilities.H / 13.2);
 
         this.volumeSlider.valueProperty().addListener(new ChangeListener<Number>() {
-            public void changed(final ObservableValue<? extends Number> ov, final Number oldVal,
-                    final Number newVal) {
+            public void changed(final ObservableValue<? extends Number> ov, final Number oldVal, final Number newVal) {
                 SoundManagerImpl.get().updateMusicVolume(newVal.doubleValue());
             }
         });
@@ -91,7 +89,6 @@ public class PauseMenu {
         root.getChildren().add(buttonContainer);
         root.getChildren().add(this.volumeSlider);
 
-        // menuBtn event
         menuBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(final ActionEvent e) {
@@ -144,7 +141,7 @@ public class PauseMenu {
     /**
      * Getter of the Pause Menu's scene.
      * 
-     * @return the Pause Menu's scene
+     * @return pauseScene
      */
     public Scene getScene() {
         return this.pauseScene;

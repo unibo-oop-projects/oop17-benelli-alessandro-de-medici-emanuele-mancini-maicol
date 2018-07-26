@@ -33,8 +33,7 @@ public class GameComplete {
     private final FadeTransition buttonContainerFadeIn;
 
     /**
-     * Constructor that creates the Game Complete. It creates all elements that appear
-     * on screen.
+     * Constructor that creates all elements that appear on screen in Game Complete.
      */
     public GameComplete() {
         final StackPane root = new StackPane();
@@ -137,7 +136,7 @@ public class GameComplete {
     /**
      * Getter of the Game Complete's scene.
      * 
-     * @return the Game Complete's scene
+     * @return gameCompleteScene
      */
     public Scene getScene() {
         return this.levelCompleteScene;

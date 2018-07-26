@@ -10,39 +10,27 @@ import javafx.scene.layout.GridPane;
 public interface PlayerGraphic {
 
     /**
-     * Method called to start UP player's animation.
-     * 
-     * @param duration
-     *            of the animation
+     * Starts player's UP animation.
      */
     void charUp();
 
     /**
-     * Method called to start DOWN player's animation.
-     * 
-     * @param duration
-     *            of the animation
+     * Starts player's DOWN animation.
      */
     void charDown();
 
     /**
-     * Method called to start LEFT player's animation.
-     * 
-     * @param duration
-     *            of the animation
+     * Starts player's LEFT animation.
      */
     void charLeft();
 
     /**
-     * Method called to start RIGHT player's animation.
-     * 
-     * @param duration
-     *            of the animation
+     * Starts player's RIGHT animation.
      */
     void charRight();
 
     /**
-     * Method called to set start player's position in the grid.
+     * Sets player's starting position in the grid.
      * 
      * @param column
      *            in which the player has to be placed in the grid
@@ -54,14 +42,14 @@ public interface PlayerGraphic {
     void playerSetup(int column, int row, GridPane grid);
 
     /**
-     * Method called to stop the current player's animation.
+     * Stops the player's current animation.
      */
     void stopAnimation();
 
     /**
-     * Method called to get the current player's image based on his last direction.
+     * Getter of the player's current image based on his last direction.
      * 
-     * @return current player's image
+     * @return charFrames
      */
     ImageView getCharFrames();
 }

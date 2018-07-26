@@ -10,7 +10,7 @@ import javafx.scene.layout.Pane;
 public interface GeneralAnimation {
 
     /**
-     * Sets width and height for animations.
+     * Setter of width and height for animations.
      * 
      * @param wTile
      *            animation's width
@@ -28,14 +28,14 @@ public interface GeneralAnimation {
     void addImageToPane(Pane root);
 
     /**
-     * Getter of the x.
+     * Getter of the value of position on x axis of the animations.
      * 
-     * @return x, value of position on x axis of the animations
+     * @return x
      */
     double getX();
 
     /**
-     * Setter of the x.
+     * Setter of x.
      * 
      * @param x
      *            value of position on x axis of the animations
@@ -43,14 +43,14 @@ public interface GeneralAnimation {
     void setX(double x);
 
     /**
-     * Getter of the y.
+     * Getter of the value of position on y axis of the animations.
      * 
-     * @return y, value of position on y axis of the animations
+     * @return y
      */
     double getY();
 
     /**
-     * Setter of the y.
+     * Setter of y.
      * 
      * @param y
      *            value of position on y axis of the animations
@@ -58,15 +58,14 @@ public interface GeneralAnimation {
     void setY(double y);
 
     /**
-     * Getter of the directionImage.
+     * Getter of the value from 0 to 3 that stands for north, east, south or west.
      * 
-     * @return directionImage, value from 0 to 3 that stands for north, east, south
-     *         or west
+     * @return directionImage
      */
     int getDirectionImage();
 
     /**
-     * Setter of the directionImage.
+     * Setter of directionImage.
      * 
      * @param directionImage
      *            value from 0 to 3 that stands for north, east, south or west
@@ -77,7 +76,7 @@ public interface GeneralAnimation {
     /**
      * Getter of the image.
      * 
-     * @return the image
+     * @return image
      */
     ImageView getImage();
 }

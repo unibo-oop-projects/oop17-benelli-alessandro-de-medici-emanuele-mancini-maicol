@@ -8,6 +8,10 @@ import javafx.stage.Stage;
 import utilities.Utilities;
 import view.menu.StartMenu;
 
+/**
+ * Starting class.
+ *
+ */
 public class MainWindow extends Application {
 
     public void start(final Stage stage) {

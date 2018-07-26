@@ -12,7 +12,7 @@ public interface PlayerInput {
      * Method called when player presses a button while playing.
      * 
      * @param event
-     *            KeyEvent of pressed button
+     *            KeyEvent of the pressed button
      */
     void keyPressed(KeyEvent event);
 
@@ -20,12 +20,12 @@ public interface PlayerInput {
      * Method called when player releases a button while playing.
      * 
      * @param event
-     *            KeyEvent of released button
+     *            KeyEvent of the released button
      */
     void keyReleased(KeyEvent event);
 
     /**
-     * Method called to set the value of repeat field.
+     * Setter of repeat.
      * 
      * @param repeat
      *            value to be set

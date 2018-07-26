@@ -1,7 +1,6 @@
 package view.animations;
 
 import java.util.Random;
-
 import controller.LevelManagerImpl;
 import javafx.animation.Animation;
 import javafx.animation.Animation.Status;
@@ -185,7 +184,6 @@ public class MovingDownAnimation extends GeneralAnimationImpl {
     }
 
     private void setMovingDownAnimationRandom(final double duration) {
-
         final FadeTransition movingDownFadeIn = new FadeTransition(Duration.millis(duration), this.getImage());
         movingDownFadeIn.setFromValue(0.0);
         movingDownFadeIn.setToValue(1.0);

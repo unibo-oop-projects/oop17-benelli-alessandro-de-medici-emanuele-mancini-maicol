@@ -111,6 +111,7 @@ public class ScoreImpl implements Score {
         }
     }
 
+    // Loads file where scores are saved.
     private void loadFile() throws IOException {
         checkFile();
 
@@ -147,6 +148,7 @@ public class ScoreImpl implements Score {
         }
     }
 
+    // Saves scores in the file.
     private void saveFile() throws IOException {
         checkFile();
 
@@ -159,6 +161,7 @@ public class ScoreImpl implements Score {
         }
     }
 
+    // Checks if the file exists.
     private void checkFile() throws IOException {
         if (!FILE.exists()) {
             final File parent = new File(HOME + SEPARATOR + APP_DIRECTORY);
@@ -173,6 +176,7 @@ public class ScoreImpl implements Score {
         }
     }
 
+    // Creates the file.
     private void createFile() throws IOException {
         try {
             FILE.createNewFile();

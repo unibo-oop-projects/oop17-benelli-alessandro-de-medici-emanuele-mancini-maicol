@@ -7,6 +7,7 @@ import java.awt.Toolkit;
  *
  */
 public final class Utilities {
+
     /**
      * Scaling factor for window's size.
      */

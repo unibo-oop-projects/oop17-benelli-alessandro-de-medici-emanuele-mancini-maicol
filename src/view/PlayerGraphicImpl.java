@@ -31,24 +31,24 @@ public class PlayerGraphicImpl implements PlayerGraphic {
     public void charUp() {
         this.character = new SpriteAnimation(this.getCharFrames(), Duration.millis(1), 0, 5, 6, 112, 288, 56, 96);
         this.character.play();
-        this.character = new SpriteAnimation(this.getCharFrames(), Duration.millis(Utilities.PLAYER_ANIMATION_DURATION_Y), 1,
-                5, 6, 112, 288, 56, 96);
+        this.character = new SpriteAnimation(this.getCharFrames(),
+                Duration.millis(Utilities.PLAYER_ANIMATION_DURATION_Y), 1, 5, 6, 112, 288, 56, 96);
         this.character.play();
     }
 
     public void charDown() {
         this.character = new SpriteAnimation(this.getCharFrames(), Duration.millis(1), 0, 5, 6, 112, 0, 56, 96);
         this.character.play();
-        this.character = new SpriteAnimation(this.getCharFrames(), Duration.millis(Utilities.PLAYER_ANIMATION_DURATION_Y), 1,
-                5, 6, 112, 0, 56, 96);
+        this.character = new SpriteAnimation(this.getCharFrames(),
+                Duration.millis(Utilities.PLAYER_ANIMATION_DURATION_Y), 1, 5, 6, 112, 0, 56, 96);
         this.character.play();
     }
 
     public void charLeft() {
         this.character = new SpriteAnimation(this.getCharFrames(), Duration.millis(1), 0, 4, 6, 112, 96, 56, 96);
         this.character.play();
-        this.character = new SpriteAnimation(this.getCharFrames(), Duration.millis(Utilities.PLAYER_ANIMATION_DURATION_X), 1,
-                4, 6, 112, 96, 56, 96);
+        this.character = new SpriteAnimation(this.getCharFrames(),
+                Duration.millis(Utilities.PLAYER_ANIMATION_DURATION_X), 1, 4, 6, 112, 96, 56, 96);
         this.character.play();
     }
 
@@ -88,7 +88,7 @@ public class PlayerGraphicImpl implements PlayerGraphic {
     }
 
     /**
-     * Method that returns an instance of PlayerGraphicImpl.
+     * Returns an instance of PlayerGraphicImpl.
      * 
      * @return an instance of PlayerGraphicImpl
      */

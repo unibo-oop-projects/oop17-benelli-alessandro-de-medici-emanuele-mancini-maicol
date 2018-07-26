@@ -18,10 +18,11 @@ import javafx.scene.layout.RowConstraints;
 import model.obstacle.ObstacleImpl;
 
 /**
- * Class that is used to be extended by each levels' class.
+ * Class that is extended by each level's class.
  *
  */
 public class LevelImpl implements Level {
+
     private final AnchorPane root;
     private final Scene gameScene;
     private final GridPane grid;
@@ -92,9 +93,10 @@ public class LevelImpl implements Level {
     }
 
     /**
-     * Sets the path of the tile's image.
+     * Setter of tilePath.
      * 
-     * @param tilePath image path
+     * @param tilePath
+     *            the path of the tile's image
      */
     protected void setTilePath(final String tilePath) {
         this.tilePath = tilePath;
@@ -109,9 +111,10 @@ public class LevelImpl implements Level {
     }
 
     /**
-     * Sets level's background image and size.
+     * Setter of backgroundPath. Sets level's background and its size.
      * 
-     * @param backgroundPath background's image path
+     * @param backgroundPath
+     *            background's image path
      */
     protected void setBackground(final String backgroundPath) {
         this.backgroundPath = backgroundPath;
@@ -127,12 +130,16 @@ public class LevelImpl implements Level {
     }
 
     /**
-     * Sets the values for the bounds of the playable map.
+     * Setter of the bounds of the playable map.
      * 
-     * @param mapBoundMinX minimum value of the x coordinate
-     * @param mapBoundMaxX maximum value of the x coordinate
-     * @param mapBoundMinY minimum value of the y coordinate
-     * @param mapBoundMaxY maximum value of the y coordinate
+     * @param mapBoundMinX
+     *            minimum value of the x coordinate
+     * @param mapBoundMaxX
+     *            maximum value of the x coordinate
+     * @param mapBoundMinY
+     *            minimum value of the y coordinate
+     * @param mapBoundMaxY
+     *            maximum value of the y coordinate
      */
     protected void setMapBounds(final int mapBoundMinX, final int mapBoundMaxX, final int mapBoundMinY,
             final int mapBoundMaxY) {
@@ -163,12 +170,16 @@ public class LevelImpl implements Level {
     }
 
     /**
-     * Sets the starting and ending positions of the player.
+     * Setter of the player's starting and ending positions.
      * 
-     * @param charStartCol  starting column
-     * @param charStartRow  starting row
-     * @param charFinishCol ending column
-     * @param charFinishRow ending row
+     * @param charStartCol
+     *            starting column
+     * @param charStartRow
+     *            starting row
+     * @param charFinishCol
+     *            ending column
+     * @param charFinishRow
+     *            ending row
      */
     protected void setCharStartFinish(final int charStartCol, final int charStartRow, final int charFinishCol,
             final int charFinishRow) {

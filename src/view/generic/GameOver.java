@@ -31,8 +31,7 @@ public class GameOver {
     private final FadeTransition buttonContainerFadeIn;
 
     /**
-     * Constructor that creates the Game Over. It creates all elements that appear
-     * on screen.
+     * Constructor that creates all elements that appear on screen in Game Over.
      */
     public GameOver() {
         final StackPane root = new StackPane();
@@ -126,7 +125,7 @@ public class GameOver {
     /**
      * Getter of the Game Over's scene.
      * 
-     * @return the Game Over's scene
+     * @return gameOverScene
      */
     public Scene getScene() {
         return this.gameOverScene;

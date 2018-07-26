@@ -34,8 +34,7 @@ public class StartMenu {
     private final Scene menuScene;
 
     /**
-     * Constructor that creates the Start Menu. It creates all elements that appear
-     * on screen.
+     * Constructor that creates all elements that appear on screen in Start Menu.
      */
     public StartMenu() {
         this.controller = new ControllerImpl();
@@ -147,7 +146,7 @@ public class StartMenu {
     /**
      * Getter of the Start Menu's scene.
      * 
-     * @return the Start Menu's scene
+     * @return menuScene
      */
     public Scene getScene() {
         return this.menuScene;

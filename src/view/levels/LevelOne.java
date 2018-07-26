@@ -60,7 +60,7 @@ public class LevelOne extends LevelImpl {
     }
 
     /**
-     * Reset level one adding level one's elements to the cleared grid and root.
+     * Resets level one adding level one's elements to the cleared grid and root.
      */
     public void resetLevelOne() {
         PlayerGraphicImpl.get().playerSetup(this.getCharStartCol(), this.getCharStartRow(), this.getGrid());

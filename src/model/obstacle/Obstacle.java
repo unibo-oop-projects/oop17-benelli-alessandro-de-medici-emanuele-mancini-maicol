@@ -11,27 +11,34 @@ import javafx.scene.layout.GridPane;
  *
  */
 public interface Obstacle {
+
     /**
-     * Sets obstacle's properties and add it to level's grid.
+     * Sets obstacle's properties and adds it to level's grid.
      * 
-     * @param filePath path of obstacle's image
-     * @param width    obstacle's width
-     * @param height   obstacle's height
-     * @param col      grid's column which the obstacle will be placed in
-     * @param row      grid's row which the obstacle will be placed in
-     * @param grid     grid which the obstacle will be added
+     * @param filePath
+     *            path of obstacle's image
+     * @param width
+     *            obstacle's width
+     * @param height
+     *            obstacle's height
+     * @param col
+     *            grid's column which the obstacle will be placed in
+     * @param row
+     *            grid's row which the obstacle will be placed in
+     * @param grid
+     *            grid which the obstacle will be added
      */
     void addObstacleToGrid(String filePath, double width, double height, int col, int row, GridPane grid);
 
     /**
      * Getter of obstacles' positions.
      * 
-     * @return obstacles' positions
+     * @return obstaclePositions
      */
     Map<Point, ImageView> getObstaclePositions();
 
     /**
-     * Clears all obstacles' positions.
+     * Clears obstaclePositions Map.
      */
     void clearObstaclePositions();
 }

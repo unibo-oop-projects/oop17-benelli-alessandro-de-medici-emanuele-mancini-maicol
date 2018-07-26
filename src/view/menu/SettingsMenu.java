@@ -31,8 +31,7 @@ public class SettingsMenu {
     private final Slider volumeSlider;
 
     /**
-     * Constructor that creates the Settings Menu. It creates all elements that
-     * appear on screen.
+     * Constructor that creates all elements that appear on screen in Settings Menu.
      */
     public SettingsMenu() {
         final StackPane root = new StackPane();
@@ -68,8 +67,7 @@ public class SettingsMenu {
         this.volumeSlider.setTranslateY(Utilities.H / 37);
 
         this.volumeSlider.valueProperty().addListener(new ChangeListener<Number>() {
-            public void changed(final ObservableValue<? extends Number> ov, final Number oldVal,
-                    final Number newVal) {
+            public void changed(final ObservableValue<? extends Number> ov, final Number oldVal, final Number newVal) {
                 SoundManagerImpl.get().updateMusicVolume(newVal.doubleValue());
             }
         });
@@ -104,7 +102,7 @@ public class SettingsMenu {
     /**
      * Getter of the Settings Menu's scene.
      * 
-     * @return the Settings Menu's scene
+     * @return settingsScene
      */
     public Scene getScene() {
         return this.settingsScene;

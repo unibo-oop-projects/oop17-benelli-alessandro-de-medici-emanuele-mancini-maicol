@@ -9,7 +9,7 @@ import java.io.IOException;
 public interface UserPreferences {
 
     /**
-     * Method called to load the given property from a file.
+     * Loads the given property from the file.
      * 
      * @param key
      *            property to load
@@ -20,7 +20,7 @@ public interface UserPreferences {
     String loadProperty(String key) throws IOException;
 
     /**
-     * Method called to save the given property and the given value on a file.
+     * Saves the given property and the given value on the file.
      * 
      * @param key
      *            property to save

@@ -30,10 +30,8 @@ public class GameStatusImpl implements GameStatus {
         SceneManager.get().sceneSetter(GameOver.get().getScene());
     }
 
-    /**
-     * Method called when player completes a level. Clear current level settings,
-     * set level number to next level and show GameComplete scene.
-     */
+    // Clears current level settings, sets level number to the next one and shows
+    // GameComplete scene when player completes a level.
     private void levelComplete() {
         PlayerPathImpl.get().clearPath();
         ObstacleImpl.get().clearObstaclePositions();
@@ -49,10 +47,8 @@ public class GameStatusImpl implements GameStatus {
         SceneManager.get().sceneSetter(LevelComplete.get().getScene());
     }
 
-    /**
-     * Method called when player completes the game. Clear current level settings,
-     * set level number to first level and show GameComplete scene.
-     */
+    // Clears current level settings, sets level number to the first one and shows
+    // GameComplete scene when player completes the game.
     private void gameComplete() {
         PlayerPathImpl.get().clearPath();
         ObstacleImpl.get().clearObstaclePositions();
@@ -92,7 +88,7 @@ public class GameStatusImpl implements GameStatus {
     }
 
     /**
-     * Method that returns an instance of GameStatusImpl.
+     * Returns an instance of GameStatusImpl.
      * 
      * @return an instance of GameStatusImpl
      */

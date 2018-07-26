@@ -53,12 +53,7 @@ public class UserPreferencesImpl implements UserPreferences {
         }
     }
 
-    /**
-     * Method called to check if FILE and his parent directory exists.
-     * 
-     * @throws IOException
-     *             if an input/output error occurs
-     */
+    // Checks if the file and his parent directory exists.
     private void checkFile() throws IOException {
         if (!FILE.exists()) {
             final File parent = new File(HOME + SEPARATOR + APP_DIRECTORY);
@@ -73,12 +68,7 @@ public class UserPreferencesImpl implements UserPreferences {
         }
     }
 
-    /**
-     * Method called to create FILE.
-     * 
-     * @throws IOException
-     *             if an input/output error occurs
-     */
+    // Creates the file.
     private void createFile() throws IOException {
         try {
             FILE.createNewFile();
@@ -88,7 +78,7 @@ public class UserPreferencesImpl implements UserPreferences {
     }
 
     /**
-     * Method that returns an instance of UserPreferencesImpl.
+     * Returns an instance of UserPreferencesImpl.
      * 
      * @return an instance of UserPreferencesImpl
      */
