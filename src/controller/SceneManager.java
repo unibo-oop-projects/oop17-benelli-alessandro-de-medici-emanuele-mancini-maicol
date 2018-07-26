@@ -19,18 +19,7 @@ public class SceneManager {
      *            to be set in the stage
      */
     public void sceneSetter(final Scene scene) {
-        final Scene currentScene = scene;
-
-        this.getApplicationStage().setScene(currentScene);
-    }
-
-    /**
-     * Method that returns the application stage.
-     * 
-     * @return the application stage
-     */
-    public Stage getApplicationStage() {
-        return this.applicationStage;
+        this.applicationStage.setScene(scene);
     }
 
     /**
