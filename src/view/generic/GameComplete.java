@@ -29,7 +29,7 @@ import view.menu.StartMenu;
 public class GameComplete {
 
     private static final GameComplete SINGLETON = new GameComplete();
-    private final Scene levelCompleteScene;
+    private final Scene gameCompleteScene;
     private final FadeTransition buttonContainerFadeIn;
 
     /**
@@ -37,7 +37,7 @@ public class GameComplete {
      */
     public GameComplete() {
         final StackPane root = new StackPane();
-        this.levelCompleteScene = new Scene(root);
+        this.gameCompleteScene = new Scene(root);
         final ImageView backgroundImg = new ImageView(new Image("/images/gameComplete.png"));
         final Button restartBtn = new Button("Restart");
         final Button menuBtn = new Button("Back to menu");
@@ -47,7 +47,7 @@ public class GameComplete {
         final FireworksAnimation firework2 = new FireworksAnimation(7, 7, -Utilities.W / 4, Utilities.H / 5, 1500);
         final FireworksAnimation firework3 = new FireworksAnimation(10, 10, Utilities.W / 4, -Utilities.H / 6, 1700);
 
-        this.levelCompleteScene.getStylesheets()
+        this.gameCompleteScene.getStylesheets()
                 .add(this.getClass().getResource("styleGameComplete.css").toExternalForm());
         restartBtn.setId("restartBtn");
         menuBtn.setId("menuBtn");
@@ -139,7 +139,7 @@ public class GameComplete {
      * @return gameCompleteScene
      */
     public Scene getScene() {
-        return this.levelCompleteScene;
+        return this.gameCompleteScene;
     }
 
     /**

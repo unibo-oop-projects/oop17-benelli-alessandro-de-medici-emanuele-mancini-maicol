@@ -47,44 +47,44 @@ public class ScoreImpl implements Score {
      * Constructor.
      */
     public ScoreImpl() {
-        textScore = new Text();
-        textLeaderboard = new Text();
-        decimalFormat = new DecimalFormat("#0.00");
-        scoresList = new ArrayList<Double>();
+        this.textScore = new Text();
+        this.textLeaderboard = new Text();
+        this.decimalFormat = new DecimalFormat("#0.00");
+        this.scoresList = new ArrayList<Double>();
     }
 
     public void startScore() {
         if (!this.isRunning) {
             this.isRunning = true;
-            scoreTimer = new Timeline(new KeyFrame(Duration.millis(1), new EventHandler<ActionEvent>() {
+            this.scoreTimer = new Timeline(new KeyFrame(Duration.millis(1), new EventHandler<ActionEvent>() {
                 @Override
                 public void handle(final ActionEvent event) {
                     time += 0.001;
                     textScore.setText("Time: " + decimalFormat.format(time));
                 }
             }));
-            scoreTimer.setCycleCount(Timeline.INDEFINITE);
-            scoreTimer.play();
+            this.scoreTimer.setCycleCount(Timeline.INDEFINITE);
+            this.scoreTimer.play();
         }
     }
 
     public void addScoreToPane(final Pane root) {
-        textScore
+        this.textScore
                 .setStyle(String.format("-fx-font-size: %dpx;" + " -fx-fill: #fea056;" + " -fx-font-family: \"Impact\";"
                         + " -fx-stroke: #323232;\n" + " -fx-stroke-width: 2px;", (int) (Utilities.H / 24)));
 
-        root.getChildren().add(textScore);
-        textScore.setTranslateY(Utilities.H / 21);
-        textScore.setTranslateX(Utilities.W / 42);
+        root.getChildren().add(this.textScore);
+        this.textScore.setTranslateY(Utilities.H / 21);
+        this.textScore.setTranslateX(Utilities.W / 42);
     }
 
     public void addLeaderboardToPane(final Pane root) {
-        textLeaderboard
+        this.textLeaderboard
                 .setStyle(String.format("-fx-font-size: %dpx;" + " -fx-fill: #fea056;" + " -fx-font-family: \"Impact\";"
                         + " -fx-stroke: #323232;\n" + " -fx-stroke-width: 2px;", (int) (Utilities.H / 16)));
 
-        root.getChildren().add(textLeaderboard);
-        textLeaderboard.setTranslateY(Utilities.H / 4.5);
+        root.getChildren().add(this.textLeaderboard);
+        this.textLeaderboard.setTranslateY(Utilities.H / 4.5);
     }
 
     public Text getText() {
@@ -94,18 +94,18 @@ public class ScoreImpl implements Score {
     public void stopTimer() {
         if (this.isRunning) {
             this.isRunning = false;
-            scoreTimer.stop();
+            this.scoreTimer.stop();
         }
     }
 
     public void resetTimer() {
-        time = 0;
+        this.time = 0;
     }
 
     public void leaderboard() {
         try {
-            saveFile();
-            loadFile();
+            this.saveFile();
+            this.loadFile();
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -113,15 +113,15 @@ public class ScoreImpl implements Score {
 
     // Loads file where scores are saved.
     private void loadFile() throws IOException {
-        checkFile();
+        this.checkFile();
 
         try {
             final FileReader fileReader = new FileReader(FILE);
             final BufferedReader bufferedReader = new BufferedReader(fileReader);
-            scoresList.clear();
+            this.scoresList.clear();
 
             for (String line = bufferedReader.readLine(); line != null; line = bufferedReader.readLine()) {
-                scoresList.add(Double.parseDouble(line));
+                this.scoresList.add(Double.parseDouble(line));
             }
 
             fileReader.close();
@@ -132,29 +132,30 @@ public class ScoreImpl implements Score {
             e.printStackTrace();
         }
 
-        Collections.sort(scoresList);
+        Collections.sort(this.scoresList);
 
-        for (int i = 0; i < scoresList.size(); i++) {
-            if (scoresList.get(i).equals(time)) {
+        for (int i = 0; i < this.scoresList.size(); i++) {
+            if (this.scoresList.get(i).equals(this.time)) {
                 if (i == 0) {
-                    textLeaderboard.setText("NEW RECORD!" + System.getProperty("line.separator") + "Time: "
-                            + decimalFormat.format(time) + " s");
+                    this.textLeaderboard.setText("NEW RECORD!" + System.getProperty("line.separator") + "Time: "
+                            + this.decimalFormat.format(this.time) + " s");
                 } else {
-                    textLeaderboard.setText("Position in leaderboard: " + (i + 1) + System.getProperty("line.separator")
-                            + "Time: " + decimalFormat.format(time) + " s");
+                    this.textLeaderboard
+                            .setText("Position in leaderboard: " + (i + 1) + System.getProperty("line.separator")
+                                    + "Time: " + this.decimalFormat.format(this.time) + " s");
                 }
-                textLeaderboard.setTextAlignment(TextAlignment.CENTER);
+                this.textLeaderboard.setTextAlignment(TextAlignment.CENTER);
             }
         }
     }
 
     // Saves scores in the file.
     private void saveFile() throws IOException {
-        checkFile();
+        this.checkFile();
 
         try {
             final Writer output = new BufferedWriter(new FileWriter(FILE, true));
-            output.write(Double.toString(time) + System.getProperty("line.separator"));
+            output.write(Double.toString(this.time) + System.getProperty("line.separator"));
             output.close();
         } catch (IOException e) {
             throw new IOException("Unable to save score");
@@ -168,10 +169,10 @@ public class ScoreImpl implements Score {
             if (!parent.exists()) {
                 final boolean ret = parent.mkdir();
                 if (ret) {
-                    createFile();
+                    this.createFile();
                 }
             } else {
-                createFile();
+                this.createFile();
             }
         }
     }
