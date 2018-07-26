@@ -2,7 +2,7 @@ package view.generic;
 
 import controller.LevelManagerImpl;
 import controller.SceneManager;
-import controller.Score;
+import controller.ScoreImpl;
 import controller.SoundManagerImpl;
 import controller.player.PlayerInputImpl;
 import javafx.animation.FadeTransition;
@@ -96,7 +96,7 @@ public class GameOver {
                 LevelManagerImpl.get().resetLevel();
                 PlayerInputImpl.get().setRepeat(false);
                 LevelManagerImpl.get().chooseLevel().playMusic();
-                Score.get().startScore();
+                ScoreImpl.get().startScore();
                 SceneManager.get().sceneSetter(LevelManagerImpl.get().chooseLevel().getGameScene());
             }
         });

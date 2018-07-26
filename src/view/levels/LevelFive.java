@@ -1,6 +1,6 @@
 package view.levels;
 
-import controller.Score;
+import controller.ScoreImpl;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import model.level.LevelImpl;
@@ -83,7 +83,7 @@ public class LevelFive extends LevelImpl {
         this.getRoot().getChildren().add(imageTV3);
         this.getRoot().getChildren().add(this.getBackground());
         this.getRoot().getChildren().add(this.getGrid());
-        Score.get().addScoreToPane(this.getRoot());
+        ScoreImpl.get().addScoreToPane(this.getRoot());
 
         this.inputEvent();
     }
@@ -113,7 +113,7 @@ public class LevelFive extends LevelImpl {
         ObstacleImpl.get().addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 16, 11, this.getGrid());
         ObstacleImpl.get().addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 13, 9, this.getGrid());
 
-        Score.get().addScoreToPane(this.getRoot());
+        ScoreImpl.get().addScoreToPane(this.getRoot());
         this.getRoot().getChildren().add(this.getGrid());
     }
 

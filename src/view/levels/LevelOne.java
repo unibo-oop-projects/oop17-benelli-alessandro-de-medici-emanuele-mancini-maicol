@@ -1,6 +1,6 @@
 package view.levels;
 
-import controller.Score;
+import controller.ScoreImpl;
 import model.level.LevelImpl;
 import model.obstacle.ObstacleImpl;
 import utilities.Utilities;
@@ -54,7 +54,7 @@ public class LevelOne extends LevelImpl {
         movingFish.addImageToPane(this.getRoot());
         movingWaterFlowers.addImageToPane(this.getRoot());
         this.getRoot().getChildren().add(this.getGrid());
-        Score.get().addScoreToPane(this.getRoot());
+        ScoreImpl.get().addScoreToPane(this.getRoot());
 
         this.inputEvent();
     }
@@ -72,7 +72,7 @@ public class LevelOne extends LevelImpl {
         ObstacleImpl.get().addObstacleToGrid(this.obstacleBarrelPath, 21, 14.61, 8, 10, this.getGrid());
         ObstacleImpl.get().addObstacleToGrid(this.obstacleBarrelPath, 21, 14.61, 9, 10, this.getGrid());
 
-        Score.get().addScoreToPane(this.getRoot());
+        ScoreImpl.get().addScoreToPane(this.getRoot());
 
         this.getRoot().getChildren().add(this.getGrid());
     }

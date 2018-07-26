@@ -2,7 +2,7 @@ package view.generic;
 
 import controller.LevelManagerImpl;
 import controller.SceneManager;
-import controller.Score;
+import controller.ScoreImpl;
 import controller.SoundManagerImpl;
 import controller.player.PlayerInputImpl;
 import javafx.animation.FadeTransition;
@@ -78,12 +78,12 @@ public class GameComplete {
         firework1.addImageToPane(root);
         firework2.addImageToPane(root);
         firework3.addImageToPane(root);
-        Score.get().addLeaderboardToPane(root);
+        ScoreImpl.get().addLeaderboardToPane(root);
 
         menuBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(final ActionEvent e) {
-                Score.get().resetTimer();
+                ScoreImpl.get().resetTimer();
                 LevelManagerImpl.get().resetLevelNumber();
                 SoundManagerImpl.get().stopMusic();
                 LevelManagerImpl.get().resetLevel();
@@ -107,7 +107,7 @@ public class GameComplete {
                 LevelManagerImpl.get().resetLevel();
                 PlayerInputImpl.get().setRepeat(false);
                 LevelManagerImpl.get().chooseLevel().playMusic();
-                Score.get().startScore();
+                ScoreImpl.get().startScore();
                 SceneManager.get().sceneSetter(LevelManagerImpl.get().chooseLevel().getGameScene());
             }
         });

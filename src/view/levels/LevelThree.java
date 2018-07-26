@@ -1,6 +1,6 @@
 package view.levels;
 
-import controller.Score;
+import controller.ScoreImpl;
 import model.level.LevelImpl;
 import model.obstacle.ObstacleImpl;
 import utilities.Utilities;
@@ -93,7 +93,7 @@ public class LevelThree extends LevelImpl {
         snowBall18.addImageToPane(this.getRoot());
         snowBall19.addImageToPane(this.getRoot());
         snowBall20.addImageToPane(this.getRoot());
-        Score.get().addScoreToPane(this.getRoot());
+        ScoreImpl.get().addScoreToPane(this.getRoot());
 
         this.inputEvent();
     }
@@ -111,7 +111,7 @@ public class LevelThree extends LevelImpl {
         ObstacleImpl.get().addObstacleToGrid(this.obstacleBranchPath, 21, 21, 14, 9, this.getGrid());
         ObstacleImpl.get().addObstacleToGrid(this.obstacleBinPath, 21, 11.5, 9, 8, this.getGrid());
 
-        Score.get().addScoreToPane(this.getRoot());
+        ScoreImpl.get().addScoreToPane(this.getRoot());
 
         this.getRoot().getChildren().add(this.getGrid());
     }

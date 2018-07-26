@@ -1,6 +1,6 @@
 package view.levels;
 
-import controller.Score;
+import controller.ScoreImpl;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import model.level.LevelImpl;
@@ -70,7 +70,7 @@ public class LevelFour extends LevelImpl {
         smoke2.addImageToPane(this.getRoot());
         cat.addImageToPane(this.getRoot());
         this.getRoot().getChildren().add(this.getGrid());
-        Score.get().addScoreToPane(this.getRoot());
+        ScoreImpl.get().addScoreToPane(this.getRoot());
 
         this.inputEvent();
     }
@@ -90,7 +90,7 @@ public class LevelFour extends LevelImpl {
         ObstacleImpl.get().addObstacleToGrid(this.obstacleWhiteBlackBallsPath, 21, 21, 11, 11, this.getGrid());
         ObstacleImpl.get().addObstacleToGrid(this.obstacleOrangeBlueBallsPath, 21, 21, 15, 11, this.getGrid());
 
-        Score.get().addScoreToPane(this.getRoot());
+        ScoreImpl.get().addScoreToPane(this.getRoot());
 
         this.getRoot().getChildren().add(this.getGrid());
     }

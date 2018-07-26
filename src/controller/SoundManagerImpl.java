@@ -6,6 +6,10 @@ import javafx.scene.media.MediaPlayer;
 import utilities.UserPreferencesImpl;
 import utilities.Utilities;
 
+/**
+ * Class that manages which music and sound has to be played.
+ * 
+ */
 public class SoundManagerImpl implements SoundManager {
 
     private static final SoundManagerImpl SINGLETON = new SoundManagerImpl();
@@ -14,6 +18,9 @@ public class SoundManagerImpl implements SoundManager {
     private boolean isPlaying;
     private double musicVolume;
 
+    /**
+     * Constructor.
+     */
     public SoundManagerImpl() {
         musicVolume = Utilities.MUSIC_VOLUME;
     }
@@ -93,6 +100,11 @@ public class SoundManagerImpl implements SoundManager {
         }
     }
 
+    /**
+     * Returns an instance of SoundManagerImpl.
+     * 
+     * @return an instance of SoundManagerImpl
+     */
     public static SoundManagerImpl get() {
         return SINGLETON;
     }

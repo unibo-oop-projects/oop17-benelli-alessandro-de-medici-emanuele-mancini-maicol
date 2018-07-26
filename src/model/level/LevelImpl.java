@@ -3,7 +3,7 @@ package model.level;
 import java.awt.Point;
 import java.util.ArrayList;
 import java.util.List;
-import controller.Score;
+import controller.ScoreImpl;
 import controller.SoundManagerImpl;
 import controller.player.PlayerInputImpl;
 import javafx.event.EventHandler;
@@ -88,7 +88,7 @@ public class LevelImpl implements Level {
     public void resetGrid() {
         this.grid.getChildren().clear();
         this.root.getChildren().remove(this.grid);
-        this.root.getChildren().remove(Score.get().getText());
+        this.root.getChildren().remove(ScoreImpl.get().getText());
     }
 
     /**

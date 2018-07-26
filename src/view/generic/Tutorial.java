@@ -2,7 +2,7 @@ package view.generic;
 
 import controller.LevelManagerImpl;
 import controller.SceneManager;
-import controller.Score;
+import controller.ScoreImpl;
 import controller.SoundManagerImpl;
 import javafx.animation.FadeTransition;
 import javafx.event.ActionEvent;
@@ -68,7 +68,7 @@ public class Tutorial {
             @Override
             public void handle(final ActionEvent e) {
                 LevelManagerImpl.get().chooseLevel().playMusic();
-                Score.get().startScore();
+                ScoreImpl.get().startScore();
                 SceneManager.get().sceneSetter(LevelManagerImpl.get().chooseLevel().getGameScene());
             }
         });

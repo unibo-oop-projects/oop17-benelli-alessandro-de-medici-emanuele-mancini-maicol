@@ -4,7 +4,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 
 /**
- * GeneralAnimation interface.
+ * GeneralAnimationImpl interface.
  *
  */
 public interface GeneralAnimation {

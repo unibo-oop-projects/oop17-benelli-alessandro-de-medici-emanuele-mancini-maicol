@@ -20,8 +20,8 @@ public class GameStatusImpl implements GameStatus {
     public void gameOver() {
         PlayerPathImpl.get().clearPath();
         ObstacleImpl.get().clearObstaclePositions();
-        Score.get().stopTimer();
-        Score.get().resetTimer();
+        ScoreImpl.get().stopTimer();
+        ScoreImpl.get().resetTimer();
         LevelManagerImpl.get().resetLevelNumber();
         SoundManagerImpl.get().stopMusic();
         SoundManagerImpl.get().stopEffect();
@@ -39,7 +39,7 @@ public class GameStatusImpl implements GameStatus {
         ObstacleImpl.get().clearObstaclePositions();
         LevelComplete.get().setBackgroundImgPath(LevelManagerImpl.get().chooseLevel().getBackgroundPath());
         LevelManagerImpl.get().chooseLevel().resetGrid();
-        Score.get().stopTimer();
+        ScoreImpl.get().stopTimer();
         LevelManagerImpl.get().nextLevel();
         SoundManagerImpl.get().stopMusic();
         SoundManagerImpl.get().stopEffect();
@@ -56,9 +56,9 @@ public class GameStatusImpl implements GameStatus {
     private void gameComplete() {
         PlayerPathImpl.get().clearPath();
         ObstacleImpl.get().clearObstaclePositions();
-        Score.get().stopTimer();
-        Score.get().leaderboard();
-        Score.get().resetTimer();
+        ScoreImpl.get().stopTimer();
+        ScoreImpl.get().leaderboard();
+        ScoreImpl.get().resetTimer();
         LevelManagerImpl.get().resetLevelNumber();
         SoundManagerImpl.get().stopMusic();
         SoundManagerImpl.get().stopEffect();
@@ -68,7 +68,7 @@ public class GameStatusImpl implements GameStatus {
     }
 
     public void gamePause() {
-        Score.get().stopTimer();
+        ScoreImpl.get().stopTimer();
         this.setGamePause(true);
         SoundManagerImpl.get().stopEffect();
         PauseMenu.get().updateVolumeSlider();
