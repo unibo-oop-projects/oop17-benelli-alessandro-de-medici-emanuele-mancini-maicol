@@ -7,10 +7,6 @@ import java.awt.Toolkit;
  *
  */
 public final class Utilities {
-
-    private Utilities() {
-    }
-
     /**
      * Scaling factor for window's size.
      */
@@ -60,4 +56,7 @@ public final class Utilities {
      * Value of total levels.
      */
     public static final int TOTAL_LEVELS = 5;
+
+    private Utilities() {
+    }
 }

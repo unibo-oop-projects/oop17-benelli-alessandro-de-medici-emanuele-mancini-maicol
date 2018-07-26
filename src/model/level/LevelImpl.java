@@ -22,8 +22,8 @@ import model.obstacle.ObstacleImpl;
  *
  */
 public class LevelImpl implements Level {
-    private AnchorPane root;
-    private Scene gameScene;
+    private final AnchorPane root;
+    private final Scene gameScene;
     private final GridPane grid;
     private ImageView background;
     private String backgroundPath;
