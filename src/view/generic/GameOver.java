@@ -1,6 +1,6 @@
 package view.generic;
 
-import controller.LevelManager;
+import controller.LevelManagerImpl;
 import controller.SceneManager;
 import controller.Score;
 import controller.SoundManagerImpl;
@@ -73,9 +73,9 @@ public class GameOver {
         menuBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(final ActionEvent e) {
-                LevelManager.get().resetLevelNumber();
+                LevelManagerImpl.get().resetLevelNumber();
                 SoundManagerImpl.get().stopMusic();
-                LevelManager.get().resetLevel();
+                LevelManagerImpl.get().resetLevel();
                 PlayerInputImpl.get().setRepeat(false);
                 StartMenu.get().soundRestart();
                 SceneManager.get().sceneSetter(StartMenu.get().getScene());
@@ -93,11 +93,11 @@ public class GameOver {
             @Override
             public void handle(final ActionEvent e) {
                 SoundManagerImpl.get().stopMusic();
-                LevelManager.get().resetLevel();
+                LevelManagerImpl.get().resetLevel();
                 PlayerInputImpl.get().setRepeat(false);
-                LevelManager.get().chooseLevel().playMusic();
+                LevelManagerImpl.get().chooseLevel().playMusic();
                 Score.get().startScore();
-                SceneManager.get().sceneSetter(LevelManager.get().chooseLevel().getGameScene());
+                SceneManager.get().sceneSetter(LevelManagerImpl.get().chooseLevel().getGameScene());
             }
         });
 

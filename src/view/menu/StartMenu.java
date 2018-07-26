@@ -1,5 +1,6 @@
 package view.menu;
 
+import controller.Controller;
 import controller.ControllerImpl;
 import controller.SceneManager;
 import controller.SoundManagerImpl;
@@ -29,6 +30,7 @@ import view.generic.Tutorial;
 public class StartMenu {
 
     private static final StartMenu SINGLETON = new StartMenu();
+    private final Controller controller;
     private final Scene menuScene;
 
     /**
@@ -36,6 +38,7 @@ public class StartMenu {
      * on screen.
      */
     public StartMenu() {
+        this.controller = new ControllerImpl();
         final StackPane root = new StackPane();
         this.menuScene = new Scene(root);
         final Button startBtn = new Button("Play!");
@@ -108,7 +111,7 @@ public class StartMenu {
         quitBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(final ActionEvent e) {
-                ControllerImpl.get().quit();
+                controller.quit();
             }
         });
 

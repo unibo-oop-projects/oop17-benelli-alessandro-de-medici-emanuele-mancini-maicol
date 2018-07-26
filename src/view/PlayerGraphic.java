@@ -15,7 +15,7 @@ public interface PlayerGraphic {
      * @param duration
      *            of the animation
      */
-    void charUp(double duration);
+    void charUp();
 
     /**
      * Method called to start DOWN player's animation.
@@ -23,7 +23,7 @@ public interface PlayerGraphic {
      * @param duration
      *            of the animation
      */
-    void charDown(double duration);
+    void charDown();
 
     /**
      * Method called to start LEFT player's animation.
@@ -31,7 +31,7 @@ public interface PlayerGraphic {
      * @param duration
      *            of the animation
      */
-    void charLeft(double duration);
+    void charLeft();
 
     /**
      * Method called to start RIGHT player's animation.
@@ -39,7 +39,7 @@ public interface PlayerGraphic {
      * @param duration
      *            of the animation
      */
-    void charRight(double duration);
+    void charRight();
 
     /**
      * Method called to set start player's position in the grid.

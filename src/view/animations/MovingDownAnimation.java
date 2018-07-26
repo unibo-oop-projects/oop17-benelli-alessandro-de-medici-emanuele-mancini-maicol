@@ -2,7 +2,7 @@ package view.animations;
 
 import java.util.Random;
 
-import controller.LevelManager;
+import controller.LevelManagerImpl;
 import javafx.animation.Animation;
 import javafx.animation.Animation.Status;
 import javafx.animation.AnimationTimer;
@@ -47,7 +47,7 @@ public class MovingDownAnimation extends GeneralAnimationImpl {
     public MovingDownAnimation(final double wTile, final double hTile, final double startX, final double startY,
             final int duration, final double rotateAngle, final String path) {
         super(path);
-        this.levelNumberStart = LevelManager.get().getLevelNumber();
+        this.levelNumberStart = LevelManagerImpl.get().getLevelNumber();
         this.r = new Random();
         this.setImageDimension(wTile, hTile);
 
@@ -59,7 +59,7 @@ public class MovingDownAnimation extends GeneralAnimationImpl {
 
             @Override
             public void handle(final long now) {
-                levelNumberNext = LevelManager.get().getLevelNumber();
+                levelNumberNext = LevelManagerImpl.get().getLevelNumber();
 
                 if (levelNumberStart == levelNumberNext) {
                     if (getDirectionImage() == 0) {
@@ -109,7 +109,7 @@ public class MovingDownAnimation extends GeneralAnimationImpl {
             final String path) {
         super(path);
 
-        this.levelNumberStart = LevelManager.get().getLevelNumber();
+        this.levelNumberStart = LevelManagerImpl.get().getLevelNumber();
         this.r = new Random();
         this.setImageDimension(wTile, hTile);
         this.getImage().setRotate(rotateAngle);
@@ -132,7 +132,7 @@ public class MovingDownAnimation extends GeneralAnimationImpl {
         movingDownTimer = new AnimationTimer() {
             @Override
             public void handle(final long now) {
-                levelNumberNext = LevelManager.get().getLevelNumber();
+                levelNumberNext = LevelManagerImpl.get().getLevelNumber();
 
                 if (levelNumberStart == levelNumberNext) {
                     if (getDirectionImage() == 0) {

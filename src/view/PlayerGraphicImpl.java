@@ -28,31 +28,35 @@ public class PlayerGraphicImpl implements PlayerGraphic {
         this.charFrames = new ImageView(new Image("/charAnimationFrame/charMovement.png"));
     }
 
-    public void charUp(final double duration) {
-        this.character = new SpriteAnimation(this.charFrames, Duration.millis(1), 0, 5, 6, 112, 288, 56, 96);
+    public void charUp() {
+        this.character = new SpriteAnimation(this.getCharFrames(), Duration.millis(1), 0, 5, 6, 112, 288, 56, 96);
         this.character.play();
-        this.character = new SpriteAnimation(this.charFrames, Duration.millis(duration), 1, 5, 6, 112, 288, 56, 96);
-        this.character.play();
-    }
-
-    public void charDown(final double duration) {
-        this.character = new SpriteAnimation(this.charFrames, Duration.millis(1), 0, 5, 6, 112, 0, 56, 96);
-        this.character.play();
-        this.character = new SpriteAnimation(this.charFrames, Duration.millis(duration), 1, 5, 6, 112, 0, 56, 96);
+        this.character = new SpriteAnimation(this.getCharFrames(), Duration.millis(Utilities.PLAYER_ANIMATION_DURATION_Y), 1,
+                5, 6, 112, 288, 56, 96);
         this.character.play();
     }
 
-    public void charLeft(final double duration) {
-        this.character = new SpriteAnimation(this.charFrames, Duration.millis(1), 0, 4, 6, 112, 96, 56, 96);
+    public void charDown() {
+        this.character = new SpriteAnimation(this.getCharFrames(), Duration.millis(1), 0, 5, 6, 112, 0, 56, 96);
         this.character.play();
-        this.character = new SpriteAnimation(this.charFrames, Duration.millis(duration), 1, 4, 6, 112, 96, 56, 96);
+        this.character = new SpriteAnimation(this.getCharFrames(), Duration.millis(Utilities.PLAYER_ANIMATION_DURATION_Y), 1,
+                5, 6, 112, 0, 56, 96);
         this.character.play();
     }
 
-    public void charRight(final double duration) {
-        this.character = new SpriteAnimation(this.charFrames, Duration.millis(1), 0, 4, 6, 112, 192, 56, 96);
+    public void charLeft() {
+        this.character = new SpriteAnimation(this.getCharFrames(), Duration.millis(1), 0, 4, 6, 112, 96, 56, 96);
         this.character.play();
-        this.character = new SpriteAnimation(this.charFrames, Duration.millis(duration), 1, 4, 6, 112, 192, 56, 96);
+        this.character = new SpriteAnimation(this.getCharFrames(), Duration.millis(Utilities.PLAYER_ANIMATION_DURATION_X), 1,
+                4, 6, 112, 96, 56, 96);
+        this.character.play();
+    }
+
+    public void charRight() {
+        this.character = new SpriteAnimation(this.getCharFrames(), Duration.millis(1), 0, 4, 6, 112, 192, 56, 96);
+        this.character.play();
+        this.character = new SpriteAnimation(this.getCharFrames(),
+                Duration.millis(Utilities.PLAYER_ANIMATION_DURATION_X), 1, 4, 6, 112, 192, 56, 96);
         this.character.play();
     }
 
@@ -71,7 +75,8 @@ public class PlayerGraphicImpl implements PlayerGraphic {
         PlayerImpl.get().setCharacterX(GridPane.getColumnIndex(this.charFrames));
         PlayerImpl.get().setCharacterY(GridPane.getRowIndex(this.charFrames));
 
-        this.charDown(1);
+        this.character = new SpriteAnimation(this.charFrames, Duration.millis(1), 0, 5, 6, 112, 0, 56, 96);
+        this.character.play();
     }
 
     public void stopAnimation() {

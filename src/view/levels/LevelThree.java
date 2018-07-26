@@ -2,12 +2,16 @@ package view.levels;
 
 import controller.Score;
 import model.level.LevelImpl;
-import model.obstacle.Obstacle;
+import model.obstacle.ObstacleImpl;
 import utilities.Utilities;
 import view.PlayerGraphicImpl;
 import view.animations.FishAnimation;
 import view.animations.MovingDownAnimation;
 
+/**
+ * Class of level three.
+ *
+ */
 public class LevelThree extends LevelImpl {
 
     private static final LevelThree SINGLETON = new LevelThree();
@@ -15,6 +19,9 @@ public class LevelThree extends LevelImpl {
     private final String obstacleBushPath;
     private final String obstacleBranchPath;
 
+    /**
+     * Constructor.
+     */
     public LevelThree() {
         super();
 
@@ -54,58 +61,66 @@ public class LevelThree extends LevelImpl {
 
         PlayerGraphicImpl.get().playerSetup(this.getCharStartCol(), this.getCharStartRow(), this.getGrid());
 
-        Obstacle.get().addObstacleToGrid(this.obstacleBushPath, 21, 21, 7, 11, this.getGrid());
-        Obstacle.get().addObstacleToGrid(this.obstacleBranchPath, 21, 21, 13, 11, this.getGrid());
-        Obstacle.get().addObstacleToGrid(this.obstacleBranchPath, 21, 21, 10, 9, this.getGrid());
-        Obstacle.get().addObstacleToGrid(this.obstacleBushPath, 21, 21, 13, 9, this.getGrid());
-        Obstacle.get().addObstacleToGrid(this.obstacleBranchPath, 21, 21, 14, 9, this.getGrid());
-        Obstacle.get().addObstacleToGrid(this.obstacleBinPath, 21, 11.5, 9, 8, this.getGrid());
+        ObstacleImpl.get().addObstacleToGrid(this.obstacleBushPath, 21, 21, 7, 11, this.getGrid());
+        ObstacleImpl.get().addObstacleToGrid(this.obstacleBranchPath, 21, 21, 13, 11, this.getGrid());
+        ObstacleImpl.get().addObstacleToGrid(this.obstacleBranchPath, 21, 21, 10, 9, this.getGrid());
+        ObstacleImpl.get().addObstacleToGrid(this.obstacleBushPath, 21, 21, 13, 9, this.getGrid());
+        ObstacleImpl.get().addObstacleToGrid(this.obstacleBranchPath, 21, 21, 14, 9, this.getGrid());
+        ObstacleImpl.get().addObstacleToGrid(this.obstacleBinPath, 21, 11.5, 9, 8, this.getGrid());
 
         this.setPlayableMap();
 
-        this.root.getChildren().add(this.background);
-        noMovingFish.addImageToPane(this.root);
-        this.root.getChildren().add(this.getGrid());
-        snowBall1.addImageToPane(this.root);
-        snowBall2.addImageToPane(this.root);
-        snowBall3.addImageToPane(this.root);
-        snowBall4.addImageToPane(this.root);
-        snowBall5.addImageToPane(this.root);
-        snowBall6.addImageToPane(this.root);
-        snowBall7.addImageToPane(this.root);
-        snowBall8.addImageToPane(this.root);
-        snowBall9.addImageToPane(this.root);
-        snowBall10.addImageToPane(this.root);
-        snowBall11.addImageToPane(this.root);
-        snowBall12.addImageToPane(this.root);
-        snowBall13.addImageToPane(this.root);
-        snowBall14.addImageToPane(this.root);
-        snowBall15.addImageToPane(this.root);
-        snowBall16.addImageToPane(this.root);
-        snowBall17.addImageToPane(this.root);
-        snowBall18.addImageToPane(this.root);
-        snowBall19.addImageToPane(this.root);
-        snowBall20.addImageToPane(this.root);
-        Score.get().addScoreToPane(this.root);
+        this.getRoot().getChildren().add(this.getBackground());
+        noMovingFish.addImageToPane(this.getRoot());
+        this.getRoot().getChildren().add(this.getGrid());
+        snowBall1.addImageToPane(this.getRoot());
+        snowBall2.addImageToPane(this.getRoot());
+        snowBall3.addImageToPane(this.getRoot());
+        snowBall4.addImageToPane(this.getRoot());
+        snowBall5.addImageToPane(this.getRoot());
+        snowBall6.addImageToPane(this.getRoot());
+        snowBall7.addImageToPane(this.getRoot());
+        snowBall8.addImageToPane(this.getRoot());
+        snowBall9.addImageToPane(this.getRoot());
+        snowBall10.addImageToPane(this.getRoot());
+        snowBall11.addImageToPane(this.getRoot());
+        snowBall12.addImageToPane(this.getRoot());
+        snowBall13.addImageToPane(this.getRoot());
+        snowBall14.addImageToPane(this.getRoot());
+        snowBall15.addImageToPane(this.getRoot());
+        snowBall16.addImageToPane(this.getRoot());
+        snowBall17.addImageToPane(this.getRoot());
+        snowBall18.addImageToPane(this.getRoot());
+        snowBall19.addImageToPane(this.getRoot());
+        snowBall20.addImageToPane(this.getRoot());
+        Score.get().addScoreToPane(this.getRoot());
 
         this.inputEvent();
     }
 
+    /**
+     * Reset level three adding level three's elements to the cleared grid and root.
+     */
     public void resetLevelThree() {
         PlayerGraphicImpl.get().playerSetup(this.getCharStartCol(), this.getCharStartRow(), this.getGrid());
 
-        Obstacle.get().addObstacleToGrid(this.obstacleBushPath, 21, 21, 7, 11, this.getGrid());
-        Obstacle.get().addObstacleToGrid(this.obstacleBranchPath, 21, 21, 13, 11, this.getGrid());
-        Obstacle.get().addObstacleToGrid(this.obstacleBranchPath, 21, 21, 10, 9, this.getGrid());
-        Obstacle.get().addObstacleToGrid(this.obstacleBushPath, 21, 21, 13, 9, this.getGrid());
-        Obstacle.get().addObstacleToGrid(this.obstacleBranchPath, 21, 21, 14, 9, this.getGrid());
-        Obstacle.get().addObstacleToGrid(this.obstacleBinPath, 21, 11.5, 9, 8, this.getGrid());
+        ObstacleImpl.get().addObstacleToGrid(this.obstacleBushPath, 21, 21, 7, 11, this.getGrid());
+        ObstacleImpl.get().addObstacleToGrid(this.obstacleBranchPath, 21, 21, 13, 11, this.getGrid());
+        ObstacleImpl.get().addObstacleToGrid(this.obstacleBranchPath, 21, 21, 10, 9, this.getGrid());
+        ObstacleImpl.get().addObstacleToGrid(this.obstacleBushPath, 21, 21, 13, 9, this.getGrid());
+        ObstacleImpl.get().addObstacleToGrid(this.obstacleBranchPath, 21, 21, 14, 9, this.getGrid());
+        ObstacleImpl.get().addObstacleToGrid(this.obstacleBinPath, 21, 11.5, 9, 8, this.getGrid());
 
-        Score.get().addScoreToPane(this.root);
+        Score.get().addScoreToPane(this.getRoot());
 
-        this.root.getChildren().add(this.getGrid());
+        this.getRoot().getChildren().add(this.getGrid());
     }
 
+    /**
+     * Returns an instance of LevelThree.
+     * 
+     * @return an instance of LevelThree
+     */
     public static LevelThree get() {
         return SINGLETON;
     }

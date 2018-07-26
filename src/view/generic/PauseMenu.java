@@ -1,7 +1,7 @@
 package view.generic;
 
 import controller.GameStatusImpl;
-import controller.LevelManager;
+import controller.LevelManagerImpl;
 import controller.SceneManager;
 import controller.Score;
 import controller.SoundManagerImpl;
@@ -23,7 +23,7 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.util.Duration;
-import model.obstacle.Obstacle;
+import model.obstacle.ObstacleImpl;
 import utilities.Utilities;
 import view.menu.StartMenu;
 
@@ -97,11 +97,11 @@ public class PauseMenu {
             public void handle(final ActionEvent e) {
                 GameStatusImpl.get().setGamePause(false);
                 PlayerPathImpl.get().clearPath();
-                Obstacle.get().clearObstaclePositions();
+                ObstacleImpl.get().clearObstaclePositions();
                 Score.get().resetTimer();
-                LevelManager.get().resetLevelNumber();
+                LevelManagerImpl.get().resetLevelNumber();
                 SoundManagerImpl.get().stopMusic();
-                LevelManager.get().resetLevel();
+                LevelManagerImpl.get().resetLevel();
                 PlayerInputImpl.get().setRepeat(false);
                 StartMenu.get().soundRestart();
                 SceneManager.get().sceneSetter(StartMenu.get().getScene());
@@ -118,10 +118,10 @@ public class PauseMenu {
         gameBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(final ActionEvent e) {
-                LevelManager.get().chooseLevel().playMusic();
+                LevelManagerImpl.get().chooseLevel().playMusic();
                 Score.get().startScore();
                 GameStatusImpl.get().setGamePause(false);
-                SceneManager.get().sceneSetter(LevelManager.get().chooseLevel().getGameScene());
+                SceneManager.get().sceneSetter(LevelManagerImpl.get().chooseLevel().getGameScene());
             }
         });
 

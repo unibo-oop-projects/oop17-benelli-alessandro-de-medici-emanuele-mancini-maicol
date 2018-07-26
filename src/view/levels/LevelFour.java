@@ -4,12 +4,16 @@ import controller.Score;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import model.level.LevelImpl;
-import model.obstacle.Obstacle;
+import model.obstacle.ObstacleImpl;
 import utilities.Utilities;
 import view.PlayerGraphicImpl;
 import view.animations.CatAnimation;
 import view.animations.MovingUpAnimation;
 
+/**
+ * Class of level four.
+ *
+ */
 public class LevelFour extends LevelImpl {
 
     private static final LevelFour SINGLETON = new LevelFour();
@@ -17,6 +21,9 @@ public class LevelFour extends LevelImpl {
     private final String obstacleRedYellowBallsPath;
     private final String obstacleWhiteBlackBallsPath;
 
+    /**
+     * Constructor.
+     */
     public LevelFour() {
         super();
 
@@ -46,45 +53,53 @@ public class LevelFour extends LevelImpl {
 
         PlayerGraphicImpl.get().playerSetup(this.getCharStartCol(), this.getCharStartRow(), this.getGrid());
 
-        Obstacle.get().addObstacleToGrid(this.obstacleOrangeBlueBallsPath, 21, 21, 7, 14, this.getGrid());
-        Obstacle.get().addObstacleToGrid(this.obstacleRedYellowBallsPath, 21, 21, 14, 14, this.getGrid());
-        Obstacle.get().addObstacleToGrid(this.obstacleWhiteBlackBallsPath, 21, 21, 9, 13, this.getGrid());
-        Obstacle.get().addObstacleToGrid(this.obstacleRedYellowBallsPath, 21, 21, 12, 13, this.getGrid());
-        Obstacle.get().addObstacleToGrid(this.obstacleOrangeBlueBallsPath, 21, 21, 6, 12, this.getGrid());
-        Obstacle.get().addObstacleToGrid(this.obstacleRedYellowBallsPath, 21, 21, 15, 12, this.getGrid());
-        Obstacle.get().addObstacleToGrid(this.obstacleWhiteBlackBallsPath, 21, 21, 11, 11, this.getGrid());
-        Obstacle.get().addObstacleToGrid(this.obstacleOrangeBlueBallsPath, 21, 21, 15, 11, this.getGrid());
+        ObstacleImpl.get().addObstacleToGrid(this.obstacleOrangeBlueBallsPath, 21, 21, 7, 14, this.getGrid());
+        ObstacleImpl.get().addObstacleToGrid(this.obstacleRedYellowBallsPath, 21, 21, 14, 14, this.getGrid());
+        ObstacleImpl.get().addObstacleToGrid(this.obstacleWhiteBlackBallsPath, 21, 21, 9, 13, this.getGrid());
+        ObstacleImpl.get().addObstacleToGrid(this.obstacleRedYellowBallsPath, 21, 21, 12, 13, this.getGrid());
+        ObstacleImpl.get().addObstacleToGrid(this.obstacleOrangeBlueBallsPath, 21, 21, 6, 12, this.getGrid());
+        ObstacleImpl.get().addObstacleToGrid(this.obstacleRedYellowBallsPath, 21, 21, 15, 12, this.getGrid());
+        ObstacleImpl.get().addObstacleToGrid(this.obstacleWhiteBlackBallsPath, 21, 21, 11, 11, this.getGrid());
+        ObstacleImpl.get().addObstacleToGrid(this.obstacleOrangeBlueBallsPath, 21, 21, 15, 11, this.getGrid());
 
         this.setPlayableMap();
 
-        this.root.getChildren().add(imageTV);
-        this.root.getChildren().add(this.background);
-        smoke1.addImageToPane(this.root);
-        smoke2.addImageToPane(this.root);
-        cat.addImageToPane(this.root);
-        this.root.getChildren().add(this.getGrid());
-        Score.get().addScoreToPane(this.root);
+        this.getRoot().getChildren().add(imageTV);
+        this.getRoot().getChildren().add(this.getBackground());
+        smoke1.addImageToPane(this.getRoot());
+        smoke2.addImageToPane(this.getRoot());
+        cat.addImageToPane(this.getRoot());
+        this.getRoot().getChildren().add(this.getGrid());
+        Score.get().addScoreToPane(this.getRoot());
 
         this.inputEvent();
     }
 
+    /**
+     * Reset level four adding level four's elements to the cleared grid and root.
+     */
     public void resetLevelFour() {
         PlayerGraphicImpl.get().playerSetup(this.getCharStartCol(), this.getCharStartRow(), this.getGrid());
 
-        Obstacle.get().addObstacleToGrid(this.obstacleOrangeBlueBallsPath, 21, 21, 7, 14, this.getGrid());
-        Obstacle.get().addObstacleToGrid(this.obstacleRedYellowBallsPath, 21, 21, 14, 14, this.getGrid());
-        Obstacle.get().addObstacleToGrid(this.obstacleWhiteBlackBallsPath, 21, 21, 9, 13, this.getGrid());
-        Obstacle.get().addObstacleToGrid(this.obstacleRedYellowBallsPath, 21, 21, 12, 13, this.getGrid());
-        Obstacle.get().addObstacleToGrid(this.obstacleOrangeBlueBallsPath, 21, 21, 6, 12, this.getGrid());
-        Obstacle.get().addObstacleToGrid(this.obstacleRedYellowBallsPath, 21, 21, 15, 12, this.getGrid());
-        Obstacle.get().addObstacleToGrid(this.obstacleWhiteBlackBallsPath, 21, 21, 11, 11, this.getGrid());
-        Obstacle.get().addObstacleToGrid(this.obstacleOrangeBlueBallsPath, 21, 21, 15, 11, this.getGrid());
+        ObstacleImpl.get().addObstacleToGrid(this.obstacleOrangeBlueBallsPath, 21, 21, 7, 14, this.getGrid());
+        ObstacleImpl.get().addObstacleToGrid(this.obstacleRedYellowBallsPath, 21, 21, 14, 14, this.getGrid());
+        ObstacleImpl.get().addObstacleToGrid(this.obstacleWhiteBlackBallsPath, 21, 21, 9, 13, this.getGrid());
+        ObstacleImpl.get().addObstacleToGrid(this.obstacleRedYellowBallsPath, 21, 21, 12, 13, this.getGrid());
+        ObstacleImpl.get().addObstacleToGrid(this.obstacleOrangeBlueBallsPath, 21, 21, 6, 12, this.getGrid());
+        ObstacleImpl.get().addObstacleToGrid(this.obstacleRedYellowBallsPath, 21, 21, 15, 12, this.getGrid());
+        ObstacleImpl.get().addObstacleToGrid(this.obstacleWhiteBlackBallsPath, 21, 21, 11, 11, this.getGrid());
+        ObstacleImpl.get().addObstacleToGrid(this.obstacleOrangeBlueBallsPath, 21, 21, 15, 11, this.getGrid());
 
-        Score.get().addScoreToPane(this.root);
+        Score.get().addScoreToPane(this.getRoot());
 
-        this.root.getChildren().add(this.getGrid());
+        this.getRoot().getChildren().add(this.getGrid());
     }
 
+    /**
+     * Returns an instance of LevelFour.
+     * 
+     * @return an instance of LevelFour
+     */
     public static LevelFour get() {
         return SINGLETON;
     }

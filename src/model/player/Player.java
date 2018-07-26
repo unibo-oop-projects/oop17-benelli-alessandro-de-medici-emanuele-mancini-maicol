@@ -28,14 +28,14 @@ public interface Player {
      * 
      * @return the x coordinate of player's position
      */
-    Integer getCharacterX();
+    int getCharacterX();
 
     /**
      * Method called to get the y coordinate of player's position.
      * 
      * @return the y coordinate of player's position
      */
-    Integer getCharacterY();
+    int getCharacterY();
 
     /**
      * Method called to set the x coordinate of player's position.
@@ -43,7 +43,7 @@ public interface Player {
      * @param x
      *            coordinate of player's position
      */
-    void setCharacterX(Integer x);
+    void setCharacterX(int x);
 
     /**
      * Method called to set the y coordinate of player's position.
@@ -51,5 +51,5 @@ public interface Player {
      * @param y
      *            coordinate of player's position
      */
-    void setCharacterY(Integer y);
+    void setCharacterY(int y);
 }
