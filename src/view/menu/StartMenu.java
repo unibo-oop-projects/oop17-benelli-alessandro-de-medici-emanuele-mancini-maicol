@@ -27,6 +27,7 @@ import view.generic.Tutorial;
  * Class of Start Menu.
  *
  */
+// CHECKSTYLE: MagicNumber OFF
 public final class StartMenu {
 
     private static final StartMenu SINGLETON = new StartMenu();

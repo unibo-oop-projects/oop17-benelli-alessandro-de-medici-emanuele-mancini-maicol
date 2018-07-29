@@ -23,6 +23,7 @@ import utilities.Utilities;
  * Class of Tutorial.
  *
  */
+// CHECKSTYLE: MagicNumber OFF
 public final class Tutorial {
 
     private static final Tutorial SINGLETON = new Tutorial();

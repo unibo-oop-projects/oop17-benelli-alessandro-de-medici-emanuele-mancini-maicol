@@ -25,6 +25,7 @@ import utilities.Utilities;
  * Class that manages score.
  *
  */
+// CHECKSTYLE: MagicNumber OFF
 public final class ScoreImpl implements Score {
 
     private static final ScoreImpl SINGLETON = new ScoreImpl();
@@ -93,6 +94,11 @@ public final class ScoreImpl implements Score {
     @Override
     public Text getText() {
         return this.textScore;
+    }
+
+    @Override
+    public double getTime() {
+        return this.time;
     }
 
     @Override

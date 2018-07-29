@@ -24,6 +24,7 @@ import utilities.Utilities;
  * Class of Settings Menu.
  *
  */
+// CHECKSTYLE: MagicNumber OFF
 public final class SettingsMenu {
 
     private static final SettingsMenu SINGLETON = new SettingsMenu();

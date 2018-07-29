@@ -15,6 +15,7 @@ import utilities.Utilities;
  * Class that manages moving down animations.
  *
  */
+// CHECKSTYLE: MagicNumber OFF
 public final class MovingDownAnimation extends GeneralAnimationImpl {
 
     private final int levelNumberStart;

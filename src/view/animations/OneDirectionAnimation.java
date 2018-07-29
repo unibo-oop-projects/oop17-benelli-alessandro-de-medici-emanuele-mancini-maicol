@@ -6,6 +6,7 @@ import javafx.animation.AnimationTimer;
  * Class that manages moving animations in one direction.
  *
  */
+// CHECKSTYLE: MagicNumber OFF
 public final class OneDirectionAnimation extends GeneralAnimationImpl {
 
     private long lastUpdate;

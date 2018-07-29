@@ -13,6 +13,7 @@ import javafx.util.Duration;
  * Class that manages moving up animations.
  *
  */
+// CHECKSTYLE: MagicNumber OFF
 public final class MovingUpAnimation extends GeneralAnimationImpl {
 
     private final int levelNumberStart;

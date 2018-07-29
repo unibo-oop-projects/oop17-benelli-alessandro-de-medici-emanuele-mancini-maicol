@@ -25,6 +25,7 @@ import view.menu.StartMenu;
  * Class of Game Over.
  *
  */
+// CHECKSTYLE: MagicNumber OFF
 public final class GameOver {
     private static final GameOver SINGLETON = new GameOver();
     private final Scene gameOverScene;

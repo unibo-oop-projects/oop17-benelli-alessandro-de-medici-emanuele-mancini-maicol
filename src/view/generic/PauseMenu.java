@@ -31,6 +31,7 @@ import view.menu.StartMenu;
  * Class of Pause Menu.
  *
  */
+// CHECKSTYLE: MagicNumber OFF
 public final class PauseMenu {
 
     private static final PauseMenu SINGLETON = new PauseMenu();

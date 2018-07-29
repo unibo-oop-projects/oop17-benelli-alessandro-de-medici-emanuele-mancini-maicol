@@ -26,6 +26,7 @@ import view.menu.StartMenu;
  * Class of Level Complete.
  *
  */
+// CHECKSTYLE: MagicNumber OFF
 public final class LevelComplete {
 
     private static final LevelComplete SINGLETON = new LevelComplete();

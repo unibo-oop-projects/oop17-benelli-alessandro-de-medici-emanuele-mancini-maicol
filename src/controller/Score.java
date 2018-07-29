@@ -52,4 +52,11 @@ public interface Score {
      * from the file.
      */
     void leaderboard();
+
+    /**
+     * Getter of the time.
+     * 
+     * @return time
+     */
+    double getTime();
 }

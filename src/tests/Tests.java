@@ -8,6 +8,7 @@ import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 import controller.LevelManagerImpl;
+import controller.ScoreImpl;
 import controller.player.PlayerPathImpl;
 import javafx.application.Platform;
 import javafx.embed.swing.JFXPanel;
@@ -42,7 +43,8 @@ public final class Tests {
      */
     @Test
     public void resultTest() {
-        // Test score
+        // Start Score Timer
+        ScoreImpl.get().startScore();
 
         // Test music path
 
@@ -217,5 +219,9 @@ public final class Tests {
                 LevelManagerImpl.get().chooseLevel().getPlayableMap().isEmpty());
         // Test playerPositions List
         assertTrue("LevelFive's playerPositions isn't empty", PlayerPathImpl.get().getPlayerPath().isEmpty());
+
+        // Test Score Timer
+        ScoreImpl.get().stopTimer();
+        assertTrue("Score Timer issues", ScoreImpl.get().getTime() > 0);
     }
 }

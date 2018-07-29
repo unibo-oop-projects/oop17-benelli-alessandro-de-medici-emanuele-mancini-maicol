@@ -10,6 +10,7 @@ import javafx.util.Duration;
  * Class that manages fish's animation.
  *
  */
+// CHECKSTYLE: MagicNumber OFF
 public final class FishAnimation extends GeneralAnimationImpl {
 
     /**
