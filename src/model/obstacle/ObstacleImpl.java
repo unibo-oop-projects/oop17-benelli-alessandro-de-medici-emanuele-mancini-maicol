@@ -29,8 +29,8 @@ public final class ObstacleImpl implements Obstacle {
     public void addObstacleToGrid(final String filePath, final double width, final double height, final int col,
             final int row, final GridPane grid) {
         final ImageView setImage = new ImageView(new Image(filePath));
-        setImage.setFitWidth((double) Utilities.W / width);
-        setImage.setFitHeight((double) Utilities.H / height);
+        setImage.setFitWidth(Utilities.W / width);
+        setImage.setFitHeight(Utilities.H / height);
         GridPane.setValignment(setImage, VPos.BOTTOM);
         grid.add(setImage, col, row);
         this.obstaclePositions.put(new Point(col, row), setImage);

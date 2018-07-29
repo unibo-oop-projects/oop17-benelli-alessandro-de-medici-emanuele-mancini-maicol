@@ -274,12 +274,14 @@ public class LevelImpl implements Level {
      */
     protected void inputEvent() {
         this.getGameScene().setOnKeyPressed(new EventHandler<KeyEvent>() {
+            @Override
             public void handle(final KeyEvent event) {
                 PlayerInputImpl.get().keyPressed(event);
             }
         });
 
         this.getGameScene().setOnKeyReleased(new EventHandler<KeyEvent>() {
+            @Override
             public void handle(final KeyEvent event) {
                 PlayerInputImpl.get().keyReleased(event);
             }
