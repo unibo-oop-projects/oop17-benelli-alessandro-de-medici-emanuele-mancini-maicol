@@ -86,8 +86,8 @@ public final class PlayerPathImpl implements PlayerPath {
     }
 
     @Override
-    public void getPlayerPath() {
-        this.playerPositions.toString();
+    public List<Point> getPlayerPath() {
+        return this.playerPositions;
     }
 
     /**
