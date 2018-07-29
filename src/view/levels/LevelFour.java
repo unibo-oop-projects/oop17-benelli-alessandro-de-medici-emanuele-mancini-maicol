@@ -14,7 +14,7 @@ import view.animations.MovingUpAnimation;
  * Class of level four.
  *
  */
-//CHECKSTYLE: MagicNumber OFF
+// CHECKSTYLE: MagicNumber OFF
 public final class LevelFour extends LevelImpl {
 
     private static final LevelFour SINGLETON = new LevelFour();

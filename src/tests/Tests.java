@@ -59,8 +59,8 @@ public final class Tests {
         assertEquals("LevelOne's step sound path doesn't match",
                 LevelManagerImpl.get().chooseLevel().getStepSoundPath(), "/songs/stepSound.mp3");
         // Test music path
-        assertEquals("LevelOne's music path doesn't match",
-                LevelManagerImpl.get().chooseLevel().getMusicPath(), "/songs/levelOneMusic.mp3");
+        assertEquals("LevelOne's music path doesn't match", LevelManagerImpl.get().chooseLevel().getMusicPath(),
+                "/songs/levelOneMusic.mp3");
         // Test number of obstacles
         assertEquals("LevelOne's obstacles number doesn't match", ObstacleImpl.get().getObstaclePositions().size(), 6);
         // Test map bounds
@@ -98,8 +98,8 @@ public final class Tests {
         assertEquals("LevelTwo's step sound path doesn't match",
                 LevelManagerImpl.get().chooseLevel().getStepSoundPath(), "/songs/stepGrass.mp3");
         // Test music path
-        assertEquals("LevelTwo's music path doesn't match",
-                LevelManagerImpl.get().chooseLevel().getMusicPath(), "/songs/levelTwoMusic.mp3");
+        assertEquals("LevelTwo's music path doesn't match", LevelManagerImpl.get().chooseLevel().getMusicPath(),
+                "/songs/levelTwoMusic.mp3");
         // Test number of obstacles
         assertEquals("LevelTwo's obstacles number doesn't match", ObstacleImpl.get().getObstaclePositions().size(), 6);
         // Test map bounds
@@ -137,8 +137,8 @@ public final class Tests {
         assertEquals("LevelThree's step sound path doesn't match",
                 LevelManagerImpl.get().chooseLevel().getStepSoundPath(), "/songs/stepSnow.mp3");
         // Test music path
-        assertEquals("LevelThree's music path doesn't match",
-                LevelManagerImpl.get().chooseLevel().getMusicPath(), "/songs/levelThreeMusic.mp3");
+        assertEquals("LevelThree's music path doesn't match", LevelManagerImpl.get().chooseLevel().getMusicPath(),
+                "/songs/levelThreeMusic.mp3");
         // Test number of obstacles
         assertEquals("LevelThree's obstacles number doesn't match", ObstacleImpl.get().getObstaclePositions().size(),
                 6);
@@ -178,8 +178,8 @@ public final class Tests {
         assertEquals("LevelFour's step sound path doesn't match",
                 LevelManagerImpl.get().chooseLevel().getStepSoundPath(), "/songs/stepSound.mp3");
         // Test music path
-        assertEquals("LevelFour's music path doesn't match",
-                LevelManagerImpl.get().chooseLevel().getMusicPath(), "/songs/levelFourMusic.mp3");
+        assertEquals("LevelFour's music path doesn't match", LevelManagerImpl.get().chooseLevel().getMusicPath(),
+                "/songs/levelFourMusic.mp3");
         // Test number of obstacles
         assertEquals("LevelFour's obstacles number doesn't match", ObstacleImpl.get().getObstaclePositions().size(), 8);
         // Test map bounds
@@ -219,8 +219,8 @@ public final class Tests {
         assertEquals("LevelFive's step sound path doesn't match",
                 LevelManagerImpl.get().chooseLevel().getStepSoundPath(), "/songs/stepSound.mp3");
         // Test music path
-        assertEquals("LevelFive's music path doesn't match",
-                LevelManagerImpl.get().chooseLevel().getMusicPath(), "/songs/levelFiveMusic.mp3");
+        assertEquals("LevelFive's music path doesn't match", LevelManagerImpl.get().chooseLevel().getMusicPath(),
+                "/songs/levelFiveMusic.mp3");
         // Test number of obstacles
         assertEquals("LevelFive's obstacles number doesn't match", ObstacleImpl.get().getObstaclePositions().size(),
                 18);

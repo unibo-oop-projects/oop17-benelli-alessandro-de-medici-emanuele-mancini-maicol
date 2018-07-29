@@ -152,14 +152,16 @@ public interface Level {
     /**
      * Setter of stepSoundPath.
      * 
-     * @param stepSoundPath level's step sound path
+     * @param stepSoundPath
+     *            level's step sound path
      */
     void setStepSoundPath(String stepSoundPath);
 
     /**
      * Setter of musicPath.
      * 
-     * @param musicPath level's music path
+     * @param musicPath
+     *            level's music path
      */
     void setMusicPath(String musicPath);
 

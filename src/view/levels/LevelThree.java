@@ -12,7 +12,7 @@ import view.animations.MovingDownAnimation;
  * Class of level three.
  *
  */
-//CHECKSTYLE: MagicNumber OFF
+// CHECKSTYLE: MagicNumber OFF
 public final class LevelThree extends LevelImpl {
 
     private static final LevelThree SINGLETON = new LevelThree();

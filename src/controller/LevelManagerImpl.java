@@ -13,7 +13,7 @@ import view.levels.LevelTwo;
  * reset.
  *
  */
-//CHECKSTYLE: MagicNumber OFF
+// CHECKSTYLE: MagicNumber OFF
 public final class LevelManagerImpl implements LevelManager {
 
     private static final LevelManagerImpl SINGLETON = new LevelManagerImpl();
