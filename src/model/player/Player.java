@@ -2,6 +2,8 @@ package model.player;
 
 import java.awt.Point;
 
+import utilities.Directions;
+
 /**
  * PlayerImpl interface.
  *
@@ -14,7 +16,7 @@ public interface Player {
      * @param direction
      *            which player has to move to
      */
-    void move(int direction);
+    void move(Directions direction);
 
     /**
      * Getter of the current player's position.

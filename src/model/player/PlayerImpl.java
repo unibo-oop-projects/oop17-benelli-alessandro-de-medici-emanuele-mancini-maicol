@@ -8,12 +8,14 @@ import model.obstacle.ObstacleImpl;
 import view.PlayerGraphicImpl;
 import controller.LevelManagerImpl;
 import controller.player.PlayerPathImpl;
+import utilities.Directions;
 import utilities.Utilities;
 
 /**
  * Class that manages player's movement.
  *
  */
+// CHECKSTYLE: MagicNumber OFF
 public final class PlayerImpl implements Player {
 
     private static final PlayerImpl SINGLETON = new PlayerImpl();
@@ -21,24 +23,24 @@ public final class PlayerImpl implements Player {
     private int characterY;
 
     @Override
-    public void move(final int direction) {
+    public void move(final Directions direction) {
         switch (direction) {
-        case 1:
+        case UP:
             PlayerGraphicImpl.get().stopAnimation();
             this.updatePlayerPosition(0, -Utilities.PLAYER_MOVEMENT_DELTA);
             PlayerGraphicImpl.get().charUp();
             break;
-        case 2:
+        case DOWN:
             PlayerGraphicImpl.get().stopAnimation();
             this.updatePlayerPosition(0, Utilities.PLAYER_MOVEMENT_DELTA);
             PlayerGraphicImpl.get().charDown();
             break;
-        case 3:
+        case LEFT:
             PlayerGraphicImpl.get().stopAnimation();
             this.updatePlayerPosition(-Utilities.PLAYER_MOVEMENT_DELTA, 0);
             PlayerGraphicImpl.get().charLeft();
             break;
-        case 4:
+        case RIGHT:
             PlayerGraphicImpl.get().stopAnimation();
             this.updatePlayerPosition(Utilities.PLAYER_MOVEMENT_DELTA, 0);
             PlayerGraphicImpl.get().charRight();

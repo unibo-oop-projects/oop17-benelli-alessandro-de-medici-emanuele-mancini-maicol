@@ -7,6 +7,7 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import model.player.Player;
 import model.player.PlayerImpl;
+import utilities.Directions;
 
 /**
  * Class that manages player input while playing.
@@ -25,25 +26,25 @@ public final class PlayerInputImpl implements PlayerInput {
             case W:
             case UP:
                 this.stepSound();
-                PLAYER.move(1);
+                PLAYER.move(Directions.UP);
                 this.setRepeat(true);
                 break;
             case S:
             case DOWN:
                 this.stepSound();
-                PLAYER.move(2);
+                PLAYER.move(Directions.DOWN);
                 this.setRepeat(true);
                 break;
             case A:
             case LEFT:
                 this.stepSound();
-                PLAYER.move(3);
+                PLAYER.move(Directions.LEFT);
                 this.setRepeat(true);
                 break;
             case D:
             case RIGHT:
                 this.stepSound();
-                PLAYER.move(4);
+                PLAYER.move(Directions.RIGHT);
                 this.setRepeat(true);
                 break;
             case ESCAPE:
