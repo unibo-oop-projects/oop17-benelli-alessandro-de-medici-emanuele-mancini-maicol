@@ -99,8 +99,7 @@ public class LevelImpl implements Level {
     /**
      * Setter of tilePath.
      * 
-     * @param tilePath
-     *            the path of the tile's image
+     * @param tilePath the path of the tile's image
      */
     protected void setTilePath(final String tilePath) {
         this.tilePath = tilePath;
@@ -119,8 +118,7 @@ public class LevelImpl implements Level {
     /**
      * Setter of backgroundPath. Sets level's background and its size.
      * 
-     * @param backgroundPath
-     *            background's image path
+     * @param backgroundPath background's image path
      */
     protected void setBackground(final String backgroundPath) {
         this.backgroundPath = backgroundPath;
@@ -139,14 +137,10 @@ public class LevelImpl implements Level {
     /**
      * Setter of the bounds of the playable map.
      * 
-     * @param mapBoundMinX
-     *            minimum value of the x coordinate
-     * @param mapBoundMaxX
-     *            maximum value of the x coordinate
-     * @param mapBoundMinY
-     *            minimum value of the y coordinate
-     * @param mapBoundMaxY
-     *            maximum value of the y coordinate
+     * @param mapBoundMinX minimum value of the x coordinate
+     * @param mapBoundMaxX maximum value of the x coordinate
+     * @param mapBoundMinY minimum value of the y coordinate
+     * @param mapBoundMaxY maximum value of the y coordinate
      */
     protected void setMapBounds(final int mapBoundMinX, final int mapBoundMaxX, final int mapBoundMinY,
             final int mapBoundMaxY) {
@@ -181,14 +175,10 @@ public class LevelImpl implements Level {
     /**
      * Setter of the player's starting and ending positions.
      * 
-     * @param charStartCol
-     *            starting column
-     * @param charStartRow
-     *            starting row
-     * @param charFinishCol
-     *            ending column
-     * @param charFinishRow
-     *            ending row
+     * @param charStartCol  starting column
+     * @param charStartRow  starting row
+     * @param charFinishCol ending column
+     * @param charFinishRow ending row
      */
     protected void setCharStartFinish(final int charStartCol, final int charStartRow, final int charFinishCol,
             final int charFinishRow) {
@@ -252,6 +242,11 @@ public class LevelImpl implements Level {
     @Override
     public final void setStepSoundPath(final String stepSoundPath) {
         this.stepSoundPath = stepSoundPath;
+    }
+
+    @Override
+    public final String getMusicPath() {
+        return this.musicPath;
     }
 
     @Override

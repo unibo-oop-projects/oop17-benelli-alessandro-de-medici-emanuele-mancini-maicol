@@ -12,6 +12,7 @@ import view.animations.OneDirectionAnimation;
  * Class of level one.
  *
  */
+//CHECKSTYLE: MagicNumber OFF
 public final class LevelOne extends LevelImpl {
 
     private static final LevelOne SINGLETON = new LevelOne();

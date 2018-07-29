@@ -12,6 +12,7 @@ import view.PlayerGraphicImpl;
  * Class of level five.
  *
  */
+//CHECKSTYLE: MagicNumber OFF
 public final class LevelFive extends LevelImpl {
 
     private static final LevelFive SINGLETON = new LevelFive();

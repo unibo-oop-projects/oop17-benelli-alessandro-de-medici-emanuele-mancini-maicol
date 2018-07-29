@@ -143,18 +143,23 @@ public interface Level {
     String getStepSoundPath();
 
     /**
+     * Getter of level's music path.
+     * 
+     * @return musicPath
+     */
+    String getMusicPath();
+
+    /**
      * Setter of stepSoundPath.
      * 
-     * @param stepSoundPath
-     *            level's step sound path
+     * @param stepSoundPath level's step sound path
      */
     void setStepSoundPath(String stepSoundPath);
 
     /**
      * Setter of musicPath.
      * 
-     * @param musicPath
-     *            level's music path
+     * @param musicPath level's music path
      */
     void setMusicPath(String musicPath);
 
@@ -162,4 +167,5 @@ public interface Level {
      * Starts the music.
      */
     void playMusic();
+
 }

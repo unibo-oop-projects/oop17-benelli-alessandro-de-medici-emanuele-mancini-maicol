@@ -46,8 +46,6 @@ public final class Tests {
         // Start Score Timer
         ScoreImpl.get().startScore();
 
-        // Test music path
-
         // Test LevelOne
         ObstacleImpl.get().clearObstaclePositions();
         LevelManagerImpl.get().resetLevelNumber();
@@ -57,6 +55,12 @@ public final class Tests {
         // Test background path
         assertEquals("LevelOne's background path doesn't match",
                 LevelManagerImpl.get().chooseLevel().getBackgroundPath(), "/levelOne/levelOne.png");
+        // Test step sound path
+        assertEquals("LevelOne's step sound path doesn't match",
+                LevelManagerImpl.get().chooseLevel().getStepSoundPath(), "/songs/stepSound.mp3");
+        // Test music path
+        assertEquals("LevelOne's music path doesn't match",
+                LevelManagerImpl.get().chooseLevel().getMusicPath(), "/songs/levelOneMusic.mp3");
         // Test number of obstacles
         assertEquals("LevelOne's obstacles number doesn't match", ObstacleImpl.get().getObstaclePositions().size(), 6);
         // Test map bounds
@@ -73,9 +77,9 @@ public final class Tests {
                 LevelManagerImpl.get().chooseLevel().getCharStartCol(), 10);
         assertEquals("LevelOne's player's starting row doesn't match",
                 LevelManagerImpl.get().chooseLevel().getCharStartRow(), 16);
-        assertEquals("LevelOne's player's finishing column doesn't match",
+        assertEquals("LevelOne's player's ending column doesn't match",
                 LevelManagerImpl.get().chooseLevel().getCharFinishCol(), 10);
-        assertEquals("LevelOne's player's finishing row doesn't match",
+        assertEquals("LevelOne's player's ending row doesn't match",
                 LevelManagerImpl.get().chooseLevel().getCharFinishRow(), 8);
         // Test playableMap List
         assertFalse("LevelOne's playableMap is empty", LevelManagerImpl.get().chooseLevel().getPlayableMap().isEmpty());
@@ -90,6 +94,12 @@ public final class Tests {
         // Test background path
         assertEquals("LevelTwo's background path doesn't match",
                 LevelManagerImpl.get().chooseLevel().getBackgroundPath(), "/levelTwo/levelTwo.png");
+        // Test step sound path
+        assertEquals("LevelTwo's step sound path doesn't match",
+                LevelManagerImpl.get().chooseLevel().getStepSoundPath(), "/songs/stepGrass.mp3");
+        // Test music path
+        assertEquals("LevelTwo's music path doesn't match",
+                LevelManagerImpl.get().chooseLevel().getMusicPath(), "/songs/levelTwoMusic.mp3");
         // Test number of obstacles
         assertEquals("LevelTwo's obstacles number doesn't match", ObstacleImpl.get().getObstaclePositions().size(), 6);
         // Test map bounds
@@ -106,9 +116,9 @@ public final class Tests {
                 LevelManagerImpl.get().chooseLevel().getCharStartCol(), 10);
         assertEquals("LevelTwo's player's starting row doesn't match",
                 LevelManagerImpl.get().chooseLevel().getCharStartRow(), 13);
-        assertEquals("LevelTwo's player's finishing column doesn't match",
+        assertEquals("LevelTwo's player's ending column doesn't match",
                 LevelManagerImpl.get().chooseLevel().getCharFinishCol(), 10);
-        assertEquals("LevelTwo's player's finishing row doesn't match",
+        assertEquals("LevelTwo's player's ending row doesn't match",
                 LevelManagerImpl.get().chooseLevel().getCharFinishRow(), 6);
         // Test playableMap List
         assertFalse("LevelTwo's playableMap is empty", LevelManagerImpl.get().chooseLevel().getPlayableMap().isEmpty());
@@ -123,6 +133,12 @@ public final class Tests {
         // Test background path
         assertEquals("LevelThree's background path doesn't match",
                 LevelManagerImpl.get().chooseLevel().getBackgroundPath(), "/levelThree/levelThree.png");
+        // Test step sound path
+        assertEquals("LevelThree's step sound path doesn't match",
+                LevelManagerImpl.get().chooseLevel().getStepSoundPath(), "/songs/stepSnow.mp3");
+        // Test music path
+        assertEquals("LevelThree's music path doesn't match",
+                LevelManagerImpl.get().chooseLevel().getMusicPath(), "/songs/levelThreeMusic.mp3");
         // Test number of obstacles
         assertEquals("LevelThree's obstacles number doesn't match", ObstacleImpl.get().getObstaclePositions().size(),
                 6);
@@ -140,9 +156,9 @@ public final class Tests {
                 LevelManagerImpl.get().chooseLevel().getCharStartCol(), 10);
         assertEquals("LevelThree's player's starting row doesn't match",
                 LevelManagerImpl.get().chooseLevel().getCharStartRow(), 13);
-        assertEquals("LevelThree's player's finishing column doesn't match",
+        assertEquals("LevelThree's player's ending column doesn't match",
                 LevelManagerImpl.get().chooseLevel().getCharFinishCol(), 10);
-        assertEquals("LevelThree's player's finishing row doesn't match",
+        assertEquals("LevelThree's player's ending row doesn't match",
                 LevelManagerImpl.get().chooseLevel().getCharFinishRow(), 6);
         // Test playableMap List
         assertFalse("LevelThree's playableMap is empty",
@@ -158,6 +174,12 @@ public final class Tests {
         // Test background path
         assertEquals("LevelFour's background path doesn't match",
                 LevelManagerImpl.get().chooseLevel().getBackgroundPath(), "/levelFour/levelFour.png");
+        // Test step sound path
+        assertEquals("LevelFour's step sound path doesn't match",
+                LevelManagerImpl.get().chooseLevel().getStepSoundPath(), "/songs/stepSound.mp3");
+        // Test music path
+        assertEquals("LevelFour's music path doesn't match",
+                LevelManagerImpl.get().chooseLevel().getMusicPath(), "/songs/levelFourMusic.mp3");
         // Test number of obstacles
         assertEquals("LevelFour's obstacles number doesn't match", ObstacleImpl.get().getObstaclePositions().size(), 8);
         // Test map bounds
@@ -174,9 +196,9 @@ public final class Tests {
                 LevelManagerImpl.get().chooseLevel().getCharStartCol(), 10);
         assertEquals("LevelFour's player's starting row doesn't match",
                 LevelManagerImpl.get().chooseLevel().getCharStartRow(), 15);
-        assertEquals("LevelFour's player's finishing column doesn't match",
+        assertEquals("LevelFour's player's ending column doesn't match",
                 LevelManagerImpl.get().chooseLevel().getCharFinishCol(), 10);
-        assertEquals("LevelFour's player's finishing row doesn't match",
+        assertEquals("LevelFour's player's ending row doesn't match",
                 LevelManagerImpl.get().chooseLevel().getCharFinishRow(), 9);
         // Test playableMap List
         assertFalse("LevelFour's playableMap is empty",
@@ -193,6 +215,12 @@ public final class Tests {
         // Test background path
         assertEquals("LevelFive's background path doesn't match",
                 LevelManagerImpl.get().chooseLevel().getBackgroundPath(), "/levelFive/levelFive.png");
+        // Test step sound path
+        assertEquals("LevelFive's step sound path doesn't match",
+                LevelManagerImpl.get().chooseLevel().getStepSoundPath(), "/songs/stepSound.mp3");
+        // Test music path
+        assertEquals("LevelFive's music path doesn't match",
+                LevelManagerImpl.get().chooseLevel().getMusicPath(), "/songs/levelFiveMusic.mp3");
         // Test number of obstacles
         assertEquals("LevelFive's obstacles number doesn't match", ObstacleImpl.get().getObstaclePositions().size(),
                 18);
@@ -210,9 +238,9 @@ public final class Tests {
                 LevelManagerImpl.get().chooseLevel().getCharStartCol(), 10);
         assertEquals("LevelFive's player's starting row doesn't match",
                 LevelManagerImpl.get().chooseLevel().getCharStartRow(), 15);
-        assertEquals("LevelFive's player's finishing column doesn't match",
+        assertEquals("LevelFive's player's ending column doesn't match",
                 LevelManagerImpl.get().chooseLevel().getCharFinishCol(), 10);
-        assertEquals("LevelFive's player's finishing row doesn't match",
+        assertEquals("LevelFive's player's ending row doesn't match",
                 LevelManagerImpl.get().chooseLevel().getCharFinishRow(), 7);
         // Test playableMap List
         assertFalse("LevelFive's playableMap is empty",
