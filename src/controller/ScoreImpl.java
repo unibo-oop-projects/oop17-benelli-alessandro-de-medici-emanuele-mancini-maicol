@@ -11,6 +11,8 @@ import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+
+import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.event.ActionEvent;
@@ -65,7 +67,7 @@ public final class ScoreImpl implements Score {
                     textScore.setText("Time: " + decimalFormat.format(time));
                 }
             }));
-            this.scoreTimer.setCycleCount(Timeline.INDEFINITE);
+            this.scoreTimer.setCycleCount(Animation.INDEFINITE);
             this.scoreTimer.play();
         }
     }

@@ -28,8 +28,8 @@ public class GeneralAnimationImpl implements GeneralAnimation {
 
     @Override
     public final void setImageDimension(final double wTile, final double hTile) {
-        this.getImage().setFitWidth((double) Utilities.W / (wTile));
-        this.getImage().setFitHeight((double) Utilities.H / (hTile));
+        this.getImage().setFitWidth(Utilities.W / (wTile));
+        this.getImage().setFitHeight(Utilities.H / (hTile));
     }
 
     @Override

@@ -81,6 +81,7 @@ public final class PauseMenu {
         this.volumeSlider.setTranslateY(-Utilities.H / 13.2);
 
         this.volumeSlider.valueProperty().addListener(new ChangeListener<Number>() {
+            @Override
             public void changed(final ObservableValue<? extends Number> ov, final Number oldVal, final Number newVal) {
                 SoundManagerImpl.get().updateMusicVolume(newVal.doubleValue());
             }

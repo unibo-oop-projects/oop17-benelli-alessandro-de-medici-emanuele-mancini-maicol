@@ -67,8 +67,8 @@ public final class PlayerGraphicImpl implements PlayerGraphic {
 
     @Override
     public void playerSetup(final int column, final int row, final GridPane grid) {
-        this.charFrames.setFitWidth((double) Utilities.W / 21.5);
-        this.charFrames.setFitHeight((double) Utilities.H / 12);
+        this.charFrames.setFitWidth(Utilities.W / 21.5);
+        this.charFrames.setFitHeight(Utilities.H / 12);
 
         if (GameStatusImpl.get().isGamePause()) {
             grid.add(this.charFrames, PlayerImpl.get().getCharacterX(), PlayerImpl.get().getCharacterY());
