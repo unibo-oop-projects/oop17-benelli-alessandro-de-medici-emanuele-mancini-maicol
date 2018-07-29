@@ -5,6 +5,7 @@ import java.util.Map;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import model.obstacle.ObstacleImpl;
+import view.PlayerGraphic;
 import view.PlayerGraphicImpl;
 import controller.LevelManagerImpl;
 import controller.player.PlayerPathImpl;
@@ -19,6 +20,7 @@ import utilities.Utilities;
 public final class PlayerImpl implements Player {
 
     private static final PlayerImpl SINGLETON = new PlayerImpl();
+    private static final PlayerGraphic PLAYER_GRAPHIC = PlayerGraphicImpl.get();
     private int characterX;
     private int characterY;
 
@@ -26,24 +28,24 @@ public final class PlayerImpl implements Player {
     public void move(final Directions direction) {
         switch (direction) {
         case UP:
-            PlayerGraphicImpl.get().stopAnimation();
+            PLAYER_GRAPHIC.stopAnimation();
             this.updatePlayerPosition(0, -Utilities.PLAYER_MOVEMENT_DELTA);
-            PlayerGraphicImpl.get().charUp();
+            PLAYER_GRAPHIC.charUp();
             break;
         case DOWN:
-            PlayerGraphicImpl.get().stopAnimation();
+            PLAYER_GRAPHIC.stopAnimation();
             this.updatePlayerPosition(0, Utilities.PLAYER_MOVEMENT_DELTA);
-            PlayerGraphicImpl.get().charDown();
+            PLAYER_GRAPHIC.charDown();
             break;
         case LEFT:
-            PlayerGraphicImpl.get().stopAnimation();
+            PLAYER_GRAPHIC.stopAnimation();
             this.updatePlayerPosition(-Utilities.PLAYER_MOVEMENT_DELTA, 0);
-            PlayerGraphicImpl.get().charLeft();
+            PLAYER_GRAPHIC.charLeft();
             break;
         case RIGHT:
-            PlayerGraphicImpl.get().stopAnimation();
+            PLAYER_GRAPHIC.stopAnimation();
             this.updatePlayerPosition(Utilities.PLAYER_MOVEMENT_DELTA, 0);
-            PlayerGraphicImpl.get().charRight();
+            PLAYER_GRAPHIC.charRight();
             break;
         default:
             break;
@@ -59,8 +61,7 @@ public final class PlayerImpl implements Player {
     private void updatePlayerPosition(final int x, final int y) {
         if (!PlayerPathImpl.get().checkBound(x, y) && !PlayerPathImpl.get().checkObstacle(x, y)) {
             PlayerPathImpl.get().savePath();
-            LevelManagerImpl.get().chooseLevel().getGrid().getChildren()
-                    .remove(PlayerGraphicImpl.get().getCharFrames());
+            LevelManagerImpl.get().chooseLevel().getGrid().getChildren().remove(PLAYER_GRAPHIC.getCharFrames());
             LevelManagerImpl
                     .get().chooseLevel().getGrid().add(
                             new ImageView(new Image(LevelManagerImpl.get().chooseLevel().getTilePath(),
@@ -68,8 +69,8 @@ public final class PlayerImpl implements Player {
                             this.getCharacterX(), this.getCharacterY());
             this.setCharacterX(this.getCharacterX() + x);
             this.setCharacterY(this.getCharacterY() + y);
-            LevelManagerImpl.get().chooseLevel().getGrid().add(PlayerGraphicImpl.get().getCharFrames(),
-                    this.getCharacterX(), this.getCharacterY());
+            LevelManagerImpl.get().chooseLevel().getGrid().add(PLAYER_GRAPHIC.getCharFrames(), this.getCharacterX(),
+                    this.getCharacterY());
             this.updateObstacleLayer();
             PlayerPathImpl.get().checkPath();
         }
