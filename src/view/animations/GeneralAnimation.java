@@ -2,6 +2,7 @@ package view.animations;
 
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
+import utilities.Directions;
 
 /**
  * GeneralAnimationImpl interface.
@@ -62,7 +63,7 @@ public interface GeneralAnimation {
      * 
      * @return directionImage
      */
-    int getDirectionImage();
+    Directions getDirectionImage();
 
     /**
      * Setter of directionImage.
@@ -71,7 +72,7 @@ public interface GeneralAnimation {
      *            value from 0 to 3 that stands for north, east, south or west
      */
 
-    void setDirectionImage(int directionImage);
+    void setDirectionImage(Directions directionImage);
 
     /**
      * Getter of the image.

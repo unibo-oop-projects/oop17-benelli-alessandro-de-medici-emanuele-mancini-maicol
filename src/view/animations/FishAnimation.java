@@ -1,10 +1,11 @@
 package view.animations;
 
-import java.util.concurrent.ThreadLocalRandom;
+import java.util.Random;
 import javafx.animation.Animation;
 import javafx.animation.AnimationTimer;
 import javafx.animation.FadeTransition;
 import javafx.util.Duration;
+import utilities.Directions;
 
 /**
  * Class that manages fish's animation.
@@ -12,6 +13,9 @@ import javafx.util.Duration;
  */
 // CHECKSTYLE: MagicNumber OFF
 public final class FishAnimation extends GeneralAnimationImpl {
+
+    private int idx;
+    private Directions random;
 
     /**
      * Constructor that creates a moving animation.
@@ -35,45 +39,53 @@ public final class FishAnimation extends GeneralAnimationImpl {
         this.setX(westLimit);
         this.setY(northLimit);
 
-        this.setDirectionImage(0);
+        this.setDirectionImage(Directions.UP);
         this.setImageDimension(wTile, hTile);
 
         final AnimationTimer fishTimer = new AnimationTimer() {
             @Override
             public void handle(final long now) {
 
-                if (getDirectionImage() == 0) {
+                if (getDirectionImage() == Directions.UP) {
                     setY(getY() + 0.7);
                     getImage().setTranslateY(getY());
                     getImage().setTranslateX(getX());
                     getImage().setRotate(0);
                     if (getY() >= (int) southLimit) {
-                        setDirectionImage(ThreadLocalRandom.current().nextInt(0, 4));
+                        idx = new Random().nextInt(Directions.values().length);
+                        random = Directions.values()[idx];
+                        setDirectionImage(random);
                     }
 
-                } else if (getDirectionImage() == 1) {
+                } else if (getDirectionImage() == Directions.DOWN) {
                     setY(getY() - 0.7);
                     getImage().setTranslateY(getY());
                     getImage().setTranslateX(getX());
                     getImage().setRotate(180);
                     if (getY() <= (int) northLimit) {
-                        setDirectionImage(ThreadLocalRandom.current().nextInt(0, 4));
+                        idx = new Random().nextInt(Directions.values().length);
+                        random = Directions.values()[idx];
+                        setDirectionImage(random);
                     }
-                } else if (getDirectionImage() == 2) {
+                } else if (getDirectionImage() == Directions.RIGHT) {
                     setX(getX() + 0.7);
                     getImage().setTranslateY(getY());
                     getImage().setTranslateX(getX());
                     getImage().setRotate(270);
                     if (getX() >= (int) eastLimit) {
-                        setDirectionImage(ThreadLocalRandom.current().nextInt(0, 4));
+                        idx = new Random().nextInt(Directions.values().length);
+                        random = Directions.values()[idx];
+                        setDirectionImage(random);
                     }
-                } else if (getDirectionImage() == 3) {
+                } else if (getDirectionImage() == Directions.LEFT) {
                     setX(getX() - 0.7);
                     getImage().setTranslateY(getY());
                     getImage().setTranslateX(getX());
                     getImage().setRotate(90);
                     if (getX() <= (int) westLimit) {
-                        setDirectionImage(ThreadLocalRandom.current().nextInt(0, 4));
+                        idx = new Random().nextInt(Directions.values().length);
+                        random = Directions.values()[idx];
+                        setDirectionImage(random);
                     }
                 }
             }
@@ -102,7 +114,7 @@ public final class FishAnimation extends GeneralAnimationImpl {
      */
     public FishAnimation(final double wTile, final double hTile, final double translateX, final double translateY) {
         super("/fishAnimationFrame/fishFrame.png");
-        this.setDirectionImage(0);
+        this.setDirectionImage(Directions.UP);
         this.setImageDimension(wTile, hTile);
         this.setFishAnimationNoMove(translateX, translateY);
     }

@@ -1,6 +1,7 @@
 package view.animations;
 
 import javafx.animation.AnimationTimer;
+import utilities.Directions;
 
 /**
  * Class that manages moving animations in one direction.
@@ -33,7 +34,8 @@ public final class OneDirectionAnimation extends GeneralAnimationImpl {
             final double translateY, final double rotateAngle, final double animationSpeed) {
         super(path);
         this.setImageDimension(wTile, hTile);
-        this.setDirectionImage(0);
+        this.setDirectionImage(Directions.RIGHT);
+
         this.lastUpdate = 0;
         this.setX(translateX);
         this.setY(translateY);
@@ -45,22 +47,22 @@ public final class OneDirectionAnimation extends GeneralAnimationImpl {
             public void handle(final long now) {
                 if (now - lastUpdate >= animationSpeed) {
 
-                    if (getDirectionImage() == 0) {
+                    if (getDirectionImage() == Directions.RIGHT) {
                         setX(getX() + 0.1);
                         getImage().setTranslateX(getX());
                         getImage().setTranslateY(getY());
                         lastUpdate = now;
                         if (getX() >= (int) (translateX + 5)) {
-                            setDirectionImage(1);
+                            setDirectionImage(Directions.LEFT);
                         }
 
-                    } else if (getDirectionImage() == 1) {
+                    } else if (getDirectionImage() == Directions.LEFT) {
                         setX(getX() - 0.1);
                         getImage().setTranslateX(getX());
                         getImage().setTranslateY(getY());
                         lastUpdate = now;
                         if (getX() <= (int) (translateX - 5)) {
-                            setDirectionImage(0);
+                            setDirectionImage(Directions.RIGHT);
                         }
                     }
                 }

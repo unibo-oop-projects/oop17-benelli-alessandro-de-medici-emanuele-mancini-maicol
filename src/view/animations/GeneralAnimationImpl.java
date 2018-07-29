@@ -3,6 +3,7 @@ package view.animations;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
+import utilities.Directions;
 import utilities.Utilities;
 
 /**
@@ -13,7 +14,7 @@ public class GeneralAnimationImpl implements GeneralAnimation {
     private double x;
     private double y;
     private final ImageView image;
-    private int directionImage;
+    private Directions directionImage;
 
     /**
      * Constructor that selects the image's path.
@@ -48,7 +49,7 @@ public class GeneralAnimationImpl implements GeneralAnimation {
 
     @Override
     public final double getY() {
-        return y;
+        return this.y;
     }
 
     @Override
@@ -57,12 +58,12 @@ public class GeneralAnimationImpl implements GeneralAnimation {
     }
 
     @Override
-    public final int getDirectionImage() {
-        return directionImage;
+    public final Directions getDirectionImage() {
+        return this.directionImage;
     }
 
     @Override
-    public final void setDirectionImage(final int directionImage) {
+    public final void setDirectionImage(final Directions directionImage) {
         this.directionImage = directionImage;
     }
 

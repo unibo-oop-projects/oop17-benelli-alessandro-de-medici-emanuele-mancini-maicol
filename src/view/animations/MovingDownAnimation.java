@@ -9,6 +9,7 @@ import javafx.animation.FadeTransition;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.util.Duration;
+import utilities.Directions;
 import utilities.Utilities;
 
 /**
@@ -50,6 +51,7 @@ public final class MovingDownAnimation extends GeneralAnimationImpl {
         this.levelNumberStart = LevelManagerImpl.get().getLevelNumber();
         this.r = new Random();
         this.setImageDimension(wTile, hTile);
+        this.setDirectionImage(Directions.RIGHT);
 
         this.movingDownFadeOut = new FadeTransition(Duration.millis(duration), this.getImage());
         this.movingDownFadeOut.setFromValue(1.0);
@@ -62,22 +64,22 @@ public final class MovingDownAnimation extends GeneralAnimationImpl {
                 levelNumberNext = LevelManagerImpl.get().getLevelNumber();
 
                 if (levelNumberStart == levelNumberNext) {
-                    if (getDirectionImage() == 0) {
+                    if (getDirectionImage() == Directions.RIGHT) {
                         setY(getY() + 0.2);
                         setX(getX() + 0.1);
                         getImage().setTranslateY(getY());
                         getImage().setTranslateX(getX());
                         if (getX() >= (int) (startX + 3)) {
-                            setDirectionImage(1);
+                            setDirectionImage(Directions.LEFT);
                         }
 
-                    } else if (getDirectionImage() == 1) {
+                    } else if (getDirectionImage() == Directions.LEFT) {
                         setY(getY() + 0.2);
                         setX(getX() - 0.1);
                         getImage().setTranslateY(getY());
                         getImage().setTranslateX(getX());
                         if (getX() <= (int) (startX - 3)) {
-                            setDirectionImage(0);
+                            setDirectionImage(Directions.RIGHT);
                         }
                     }
 
@@ -113,6 +115,7 @@ public final class MovingDownAnimation extends GeneralAnimationImpl {
         this.r = new Random();
         this.setImageDimension(wTile, hTile);
         this.getImage().setRotate(rotateAngle);
+        this.setDirectionImage(Directions.RIGHT);
 
         this.movingDownFadeOut = new FadeTransition(Duration.millis(duration), this.getImage());
         this.movingDownFadeOut.setFromValue(1.0);
@@ -135,22 +138,22 @@ public final class MovingDownAnimation extends GeneralAnimationImpl {
                 levelNumberNext = LevelManagerImpl.get().getLevelNumber();
 
                 if (levelNumberStart == levelNumberNext) {
-                    if (getDirectionImage() == 0) {
+                    if (getDirectionImage() == Directions.RIGHT) {
                         setY(getY() + 0.2);
                         setX(getX() + 0.1);
                         getImage().setTranslateY(getY());
                         getImage().setTranslateX(getX());
                         if (getX() >= (int) (startMovingDownX + 3)) {
-                            setDirectionImage(1);
+                            setDirectionImage(Directions.LEFT);
                         }
 
-                    } else if (getDirectionImage() == 1) {
+                    } else if (getDirectionImage() == Directions.LEFT) {
                         setY(getY() + 0.2);
                         setX(getX() - 0.1);
                         getImage().setTranslateY(getY());
                         getImage().setTranslateX(getX());
                         if (getX() <= (int) (startMovingDownX - 3)) {
-                            setDirectionImage(0);
+                            setDirectionImage(Directions.RIGHT);
                         }
                     }
 
