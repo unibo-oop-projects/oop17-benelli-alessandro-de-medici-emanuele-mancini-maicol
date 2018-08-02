@@ -9,7 +9,8 @@ import javafx.scene.input.KeyEvent;
 public interface PlayerInput {
 
     /**
-     * Method called when player presses a button while playing. Stops and runs player's animation and step sound.
+     * Method called when player presses a button while playing. Stops and runs
+     * player's animation and step sound.
      * 
      * @param event
      *            KeyEvent of the pressed button

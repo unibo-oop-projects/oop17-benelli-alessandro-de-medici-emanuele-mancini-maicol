@@ -4,6 +4,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
+import java.awt.Point;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
@@ -13,6 +14,7 @@ import controller.player.PlayerPathImpl;
 import javafx.application.Platform;
 import javafx.embed.swing.JFXPanel;
 import model.obstacle.ObstacleImpl;
+import model.player.PlayerImpl;
 import utilities.Utilities;
 
 /**
@@ -247,6 +249,14 @@ public final class Tests {
                 LevelManagerImpl.get().chooseLevel().getPlayableMap().isEmpty());
         // Test playerPositions List
         assertTrue("LevelFive's playerPositions isn't empty", PlayerPathImpl.get().getPlayerPath().isEmpty());
+
+        // Test player position in the grid
+        PlayerImpl.get().setPlayerPosition(3, 5);
+        assertTrue("Player position not set or get correctly",
+                PlayerImpl.get().getPlayerPosition().equals(new Point(3, 5)));
+        // Test obstacles' collision
+        PlayerImpl.get().setPlayerPosition(10, 14);
+        assertTrue("Obstacle's collision not detected", PlayerPathImpl.get().checkObstacle(1, 0));
 
         // Test Score Timer
         ScoreImpl.get().stopTimer();
