@@ -71,15 +71,15 @@ public final class PlayerGraphicImpl implements PlayerGraphic {
         this.charFrames.setFitHeight(Utilities.H / 12);
 
         if (GameStatusImpl.get().isGamePause()) {
-            grid.add(this.charFrames, PlayerImpl.get().getCharacterX(), PlayerImpl.get().getCharacterY());
+            grid.add(this.charFrames, PlayerImpl.get().getPlayerPosition().x, PlayerImpl.get().getPlayerPosition().y);
         } else {
             grid.add(this.charFrames, column, row);
         }
 
         GridPane.setValignment(this.charFrames, VPos.BOTTOM);
 
-        PlayerImpl.get().setCharacterX(GridPane.getColumnIndex(this.charFrames));
-        PlayerImpl.get().setCharacterY(GridPane.getRowIndex(this.charFrames));
+        PlayerImpl.get().setPlayerPosition(GridPane.getColumnIndex(this.charFrames),
+                GridPane.getRowIndex(this.charFrames));
 
         this.character = new SpriteAnimation(this.charFrames, Duration.millis(1), 0, 5, 6, 112, 0, 56, 96);
         this.character.play();

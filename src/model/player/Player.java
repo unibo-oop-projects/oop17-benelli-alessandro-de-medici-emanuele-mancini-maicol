@@ -26,32 +26,12 @@ public interface Player {
     Point getPlayerPosition();
 
     /**
-     * Getter of the x coordinate of player's position.
-     * 
-     * @return characterX
-     */
-    int getCharacterX();
-
-    /**
-     * Getter of the y coordinate of player's position.
-     * 
-     * @return characterY
-     */
-    int getCharacterY();
-
-    /**
-     * Setter of characterX.
+     * Setter of position.
      * 
      * @param x
      *            coordinate of player's position
-     */
-    void setCharacterX(int x);
-
-    /**
-     * Setter of characterY.
-     * 
      * @param y
      *            coordinate of player's position
      */
-    void setCharacterY(int y);
+    void setPlayerPosition(int x, int y);
 }

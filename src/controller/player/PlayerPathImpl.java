@@ -55,7 +55,8 @@ public final class PlayerPathImpl implements PlayerPath {
 
     @Override
     public boolean checkObstacle(final int x, final int y) {
-        final Point point = new Point(PlayerImpl.get().getCharacterX() + x, PlayerImpl.get().getCharacterY() + y);
+        final Point point = new Point(PlayerImpl.get().getPlayerPosition().x + x,
+                PlayerImpl.get().getPlayerPosition().y + y);
 
         for (final Map.Entry<Point, ImageView> obstacle : ObstacleImpl.get().getObstaclePositions().entrySet()) {
             if ((obstacle.getKey()).equals(point)) {
@@ -67,16 +68,17 @@ public final class PlayerPathImpl implements PlayerPath {
 
     @Override
     public boolean checkBound(final int x, final int y) {
-        return (PlayerImpl.get().getCharacterX() + x < LevelManagerImpl.get().chooseLevel().getMapBoundMinX()
-                || PlayerImpl.get().getCharacterX() + x > LevelManagerImpl.get().chooseLevel().getMapBoundMaxX()
-                || PlayerImpl.get().getCharacterY() + y < LevelManagerImpl.get().chooseLevel().getMapBoundMinY()
-                || PlayerImpl.get().getCharacterY() + y > LevelManagerImpl.get().chooseLevel().getMapBoundMaxY())
-                && !(PlayerImpl.get().getCharacterX() + x == LevelManagerImpl.get().chooseLevel().getCharStartCol()
-                        && PlayerImpl.get().getCharacterY() + y <= LevelManagerImpl.get().chooseLevel()
+        return (PlayerImpl.get().getPlayerPosition().x + x < LevelManagerImpl.get().chooseLevel().getMapBoundMinX()
+                || PlayerImpl.get().getPlayerPosition().x + x > LevelManagerImpl.get().chooseLevel().getMapBoundMaxX()
+                || PlayerImpl.get().getPlayerPosition().y + y < LevelManagerImpl.get().chooseLevel().getMapBoundMinY()
+                || PlayerImpl.get().getPlayerPosition().y + y > LevelManagerImpl.get().chooseLevel().getMapBoundMaxY())
+                && !(PlayerImpl.get().getPlayerPosition().x + x == LevelManagerImpl.get().chooseLevel()
+                        .getCharStartCol()
+                        && PlayerImpl.get().getPlayerPosition().y + y <= LevelManagerImpl.get().chooseLevel()
                                 .getCharStartRow()
-                        && PlayerImpl.get().getCharacterX() + x == LevelManagerImpl.get().chooseLevel()
+                        && PlayerImpl.get().getPlayerPosition().x + x == LevelManagerImpl.get().chooseLevel()
                                 .getCharFinishCol()
-                        && PlayerImpl.get().getCharacterY() + y >= LevelManagerImpl.get().chooseLevel()
+                        && PlayerImpl.get().getPlayerPosition().y + y >= LevelManagerImpl.get().chooseLevel()
                                 .getCharFinishRow()) ? true : false;
     }
 

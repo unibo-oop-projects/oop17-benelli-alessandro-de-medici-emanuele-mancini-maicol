@@ -8,6 +8,8 @@ import javafx.scene.input.KeyEvent;
 import model.player.Player;
 import model.player.PlayerImpl;
 import utilities.Directions;
+import view.PlayerGraphic;
+import view.PlayerGraphicImpl;
 
 /**
  * Class that manages player input while playing.
@@ -17,6 +19,7 @@ public final class PlayerInputImpl implements PlayerInput {
 
     private static final PlayerInputImpl SINGLETON = new PlayerInputImpl();
     private static final Player PLAYER = PlayerImpl.get();
+    private static final PlayerGraphic PLAYER_GRAPHIC = PlayerGraphicImpl.get();
     private boolean repeat;
 
     @Override
@@ -26,25 +29,33 @@ public final class PlayerInputImpl implements PlayerInput {
             case W:
             case UP:
                 this.stepSound();
+                PLAYER_GRAPHIC.stopAnimation();
                 PLAYER.move(Directions.UP);
+                PLAYER_GRAPHIC.charUp();
                 this.setRepeat(true);
                 break;
             case S:
             case DOWN:
                 this.stepSound();
+                PLAYER_GRAPHIC.stopAnimation();
                 PLAYER.move(Directions.DOWN);
+                PLAYER_GRAPHIC.charDown();
                 this.setRepeat(true);
                 break;
             case A:
             case LEFT:
                 this.stepSound();
+                PLAYER_GRAPHIC.stopAnimation();
                 PLAYER.move(Directions.LEFT);
+                PLAYER_GRAPHIC.charLeft();
                 this.setRepeat(true);
                 break;
             case D:
             case RIGHT:
                 this.stepSound();
+                PLAYER_GRAPHIC.stopAnimation();
                 PLAYER.move(Directions.RIGHT);
+                PLAYER_GRAPHIC.charRight();
                 this.setRepeat(true);
                 break;
             case ESCAPE:
