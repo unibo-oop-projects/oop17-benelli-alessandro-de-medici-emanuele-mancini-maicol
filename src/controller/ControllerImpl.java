@@ -1,6 +1,6 @@
 package controller;
 
-import com.sun.javafx.application.LauncherImpl;
+import javafx.application.Application;
 import javafx.application.Platform;
 import view.MainWindow;
 
@@ -14,10 +14,10 @@ public final class ControllerImpl implements Controller {
      * Main method.
      * 
      * @param args
-     *            ignored
+     *            the command line arguments
      */
     public static void main(final String[] args) {
-        LauncherImpl.launchApplication(MainWindow.class, args);
+        Application.launch(MainWindow.class, args);
     }
 
     @Override
