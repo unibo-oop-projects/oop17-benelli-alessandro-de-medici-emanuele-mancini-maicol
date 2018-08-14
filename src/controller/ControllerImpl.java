@@ -10,6 +10,8 @@ import view.MainWindow;
  */
 public final class ControllerImpl implements Controller {
 
+    private static boolean unix;
+
     /**
      * Main method.
      * 
@@ -17,11 +19,17 @@ public final class ControllerImpl implements Controller {
      *            the command line arguments
      */
     public static void main(final String[] args) {
+        unix = System.getProperty("os.name").contains("nux");
         Application.launch(MainWindow.class, args);
     }
 
     @Override
     public void quit() {
         Platform.exit();
+    }
+
+    @Override
+    public boolean isUnix() {
+        return unix;
     }
 }

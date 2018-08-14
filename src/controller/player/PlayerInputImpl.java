@@ -1,5 +1,6 @@
 package controller.player;
 
+import controller.ControllerImpl;
 import controller.GameStatusImpl;
 import controller.LevelManagerImpl;
 import controller.SoundManagerImpl;
@@ -20,6 +21,7 @@ public final class PlayerInputImpl implements PlayerInput {
     private static final PlayerInputImpl SINGLETON = new PlayerInputImpl();
     private static final Player PLAYER = PlayerImpl.get();
     private static final PlayerGraphic PLAYER_GRAPHIC = PlayerGraphicImpl.get();
+    private final boolean isUnix = new ControllerImpl().isUnix();
     private boolean repeat;
 
     @Override
@@ -89,7 +91,9 @@ public final class PlayerInputImpl implements PlayerInput {
 
     // Starts the current level's step sound.
     private void stepSound() {
-        SoundManagerImpl.get().startEffect(LevelManagerImpl.get().chooseLevel().getStepSoundPath());
+        if (!isUnix) {
+            SoundManagerImpl.get().startEffect(LevelManagerImpl.get().chooseLevel().getStepSoundPath());
+        }
     }
 
     /**
