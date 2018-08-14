@@ -60,23 +60,23 @@ public final class LevelManagerImpl implements LevelManager {
     public void resetLevel() {
         if (this.getLevelNumber() == 1) {
             LevelOne.get().resetGrid();
-            LevelOne.get().resetLevelOne();
+            LevelOne.get().resetCurrentLevel();
         }
         if (this.getLevelNumber() == 2) {
             LevelTwo.get().resetGrid();
-            LevelTwo.get().resetLevelTwo();
+            LevelTwo.get().resetCurrentLevel();
         }
         if (this.getLevelNumber() == 3) {
             LevelThree.get().resetGrid();
-            LevelThree.get().resetLevelThree();
+            LevelThree.get().resetCurrentLevel();
         }
         if (this.getLevelNumber() == 4) {
             LevelFour.get().resetGrid();
-            LevelFour.get().resetLevelFour();
+            LevelFour.get().resetCurrentLevel();
         }
         if (this.getLevelNumber() == 5) {
             LevelFive.get().resetGrid();
-            LevelFive.get().resetLevelFive();
+            LevelFive.get().resetCurrentLevel();
         }
     }
 

@@ -21,7 +21,7 @@ import model.obstacle.ObstacleImpl;
  * Class that is extended by each level's class.
  *
  */
-public class LevelImpl implements Level {
+public abstract class LevelImpl implements Level {
 
     private final AnchorPane root;
     private final Scene gameScene;

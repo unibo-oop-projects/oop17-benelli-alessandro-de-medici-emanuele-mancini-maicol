@@ -170,4 +170,9 @@ public interface Level {
      */
     void playMusic();
 
+    /**
+     * Resets current level adding its elements to the cleared grid and root.
+     */
+    void resetCurrentLevel();
+
 }

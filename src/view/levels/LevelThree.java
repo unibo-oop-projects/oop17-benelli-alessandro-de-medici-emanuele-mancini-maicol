@@ -99,11 +99,8 @@ public final class LevelThree extends LevelImpl {
         this.inputEvent();
     }
 
-    /**
-     * Resets level three adding level three's elements to the cleared grid and
-     * root.
-     */
-    public void resetLevelThree() {
+    @Override
+    public void resetCurrentLevel() {
         PlayerGraphicImpl.get().playerSetup(this.getCharStartCol(), this.getCharStartRow(), this.getGrid());
 
         ObstacleImpl.get().addObstacleToGrid(this.obstacleBushPath, 21, 21, 7, 11, this.getGrid());

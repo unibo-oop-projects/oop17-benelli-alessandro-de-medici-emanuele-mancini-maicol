@@ -76,10 +76,8 @@ public final class LevelFour extends LevelImpl {
         this.inputEvent();
     }
 
-    /**
-     * Resets level four adding level four's elements to the cleared grid and root.
-     */
-    public void resetLevelFour() {
+    @Override
+    public void resetCurrentLevel() {
         PlayerGraphicImpl.get().playerSetup(this.getCharStartCol(), this.getCharStartRow(), this.getGrid());
 
         ObstacleImpl.get().addObstacleToGrid(this.obstacleOrangeBlueBallsPath, 21, 21, 7, 14, this.getGrid());

@@ -60,10 +60,8 @@ public final class LevelOne extends LevelImpl {
         this.inputEvent();
     }
 
-    /**
-     * Resets level one adding level one's elements to the cleared grid and root.
-     */
-    public void resetLevelOne() {
+    @Override
+    public void resetCurrentLevel() {
         PlayerGraphicImpl.get().playerSetup(this.getCharStartCol(), this.getCharStartRow(), this.getGrid());
 
         ObstacleImpl.get().addObstacleToGrid(this.obstacleBarrelPath, 21, 14.61, 11, 14, this.getGrid());

@@ -89,10 +89,8 @@ public final class LevelFive extends LevelImpl {
         this.inputEvent();
     }
 
-    /**
-     * Resets level five adding level five's elements to the cleared grid and root.
-     */
-    public void resetLevelFive() {
+    @Override
+    public void resetCurrentLevel() {
         PlayerGraphicImpl.get().playerSetup(this.getCharStartCol(), this.getCharStartRow(), this.getGrid());
 
         ObstacleImpl.get().addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 4, 14, this.getGrid());

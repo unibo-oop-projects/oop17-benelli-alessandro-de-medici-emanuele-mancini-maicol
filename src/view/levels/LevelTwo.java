@@ -70,10 +70,8 @@ public final class LevelTwo extends LevelImpl {
         this.inputEvent();
     }
 
-    /**
-     * Resets level two adding level two's elements to the cleared grid and root.
-     */
-    public void resetLevelTwo() {
+    @Override
+    public void resetCurrentLevel() {
         PlayerGraphicImpl.get().playerSetup(this.getCharStartCol(), this.getCharStartRow(), this.getGrid());
 
         ObstacleImpl.get().addObstacleToGrid(this.obstacleFlowersPath, 21, 21, 6, 8, this.getGrid());
