@@ -1,6 +1,7 @@
 package controller.player;
 
 import java.awt.Point;
+import java.util.AbstractList;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -9,6 +10,9 @@ import controller.LevelManagerImpl;
 import javafx.scene.image.ImageView;
 import model.obstacle.ObstacleImpl;
 import model.player.PlayerImpl;
+import utilities.Aggregate;
+import utilities.ConcreteAggregate;
+import utilities.MyIterator;
 
 /**
  * Class that manages player's path and collisions with obstacles.
@@ -17,6 +21,7 @@ import model.player.PlayerImpl;
 public final class PlayerPathImpl implements PlayerPath {
 
     private static final PlayerPathImpl SINGLETON = new PlayerPathImpl();
+    private final Aggregate aggregate = new ConcreteAggregate();
     private final List<Point> playerPositions;
 
     /**
@@ -33,10 +38,10 @@ public final class PlayerPathImpl implements PlayerPath {
 
     @Override
     public void checkPath() {
-        for (int i = 0; i < (this.playerPositions.size() - 1); i++) {
-            if (this.playerPositions.get(i).equals(PlayerImpl.get().getPlayerPosition())) {
-                GameStatusImpl.get().gameOver();
-            }
+        final MyIterator iterator = this.aggregate.createIterator((AbstractList<?>) this.playerPositions);
+
+        if (iterator.isEqual(PlayerImpl.get().getPlayerPosition())) {
+            GameStatusImpl.get().gameOver();
         }
 
         if (PlayerImpl.get().getPlayerPosition().equals(LevelManagerImpl.get().chooseLevel().getEndPosition())) {
