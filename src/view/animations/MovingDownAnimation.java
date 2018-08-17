@@ -72,7 +72,6 @@ public final class MovingDownAnimation extends GeneralAnimationImpl {
                         if (getX() >= (int) (startX + 3)) {
                             setDirectionImage(Directions.LEFT);
                         }
-
                     } else if (getDirectionImage() == Directions.LEFT) {
                         setY(getY() + 0.2);
                         setX(getX() - 0.1);
@@ -146,7 +145,6 @@ public final class MovingDownAnimation extends GeneralAnimationImpl {
                         if (getX() >= (int) (startMovingDownX + 3)) {
                             setDirectionImage(Directions.LEFT);
                         }
-
                     } else if (getDirectionImage() == Directions.LEFT) {
                         setY(getY() + 0.2);
                         setX(getX() - 0.1);
@@ -212,7 +210,6 @@ public final class MovingDownAnimation extends GeneralAnimationImpl {
                 }
             }
         });
-
         this.movingDownTimer.start();
     }
 }

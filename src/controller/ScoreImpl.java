@@ -149,19 +149,19 @@ public final class ScoreImpl implements Score {
 
         Collections.sort(this.scoresList);
 
-        for (int i = 0; i < this.scoresList.size(); i++) {
-            if (this.scoresList.get(i).equals(this.time)) {
-                if (i == 0) {
+        scoresList.stream().forEach(score -> {
+            if (score.equals(this.time)) {
+                if (score.equals(this.scoresList.get(0))) {
                     this.textLeaderboard.setText("NEW RECORD!" + System.getProperty("line.separator") + "Time: "
                             + this.decimalFormat.format(this.time) + " s");
                 } else {
-                    this.textLeaderboard
-                            .setText("Position in leaderboard: " + (i + 1) + System.getProperty("line.separator")
-                                    + "Time: " + this.decimalFormat.format(this.time) + " s");
+                    this.textLeaderboard.setText("Position in leaderboard: " + (this.scoresList.lastIndexOf(score) + 1)
+                            + System.getProperty("line.separator") + "Time: " + this.decimalFormat.format(this.time)
+                            + " s");
                 }
                 this.textLeaderboard.setTextAlignment(TextAlignment.CENTER);
             }
-        }
+        });
     }
 
     // Saves scores in the file.
