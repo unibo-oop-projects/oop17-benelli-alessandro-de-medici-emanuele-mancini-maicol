@@ -46,7 +46,6 @@ public final class OneDirectionAnimation extends GeneralAnimationImpl {
             @Override
             public void handle(final long now) {
                 if (now - lastUpdate >= animationSpeed) {
-
                     if (getDirectionImage() == Directions.RIGHT) {
                         setX(getX() + 0.1);
                         getImage().setTranslateX(getX());
@@ -55,7 +54,6 @@ public final class OneDirectionAnimation extends GeneralAnimationImpl {
                         if (getX() >= (int) (translateX + 5)) {
                             setDirectionImage(Directions.LEFT);
                         }
-
                     } else if (getDirectionImage() == Directions.LEFT) {
                         setX(getX() - 0.1);
                         getImage().setTranslateX(getX());
