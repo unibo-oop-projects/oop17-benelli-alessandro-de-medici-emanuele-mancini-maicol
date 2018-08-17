@@ -3,6 +3,7 @@ package controller;
 import java.io.IOException;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
+import utilities.UserPreferences;
 import utilities.UserPreferencesImpl;
 import utilities.Utilities;
 
@@ -13,6 +14,7 @@ import utilities.Utilities;
 public final class SoundManagerImpl implements SoundManager {
 
     private static final SoundManagerImpl SINGLETON = new SoundManagerImpl();
+    private final UserPreferences userPreferences;
     private MediaPlayer musicPlayer;
     private MediaPlayer effectPlayer;
     private boolean isPlaying;
@@ -21,8 +23,9 @@ public final class SoundManagerImpl implements SoundManager {
     /**
      * Constructor.
      */
-    public SoundManagerImpl() {
+    private SoundManagerImpl() {
         musicVolume = Utilities.MUSIC_VOLUME;
+        this.userPreferences = UserPreferencesImpl.get();
     }
 
     @Override
@@ -89,7 +92,7 @@ public final class SoundManagerImpl implements SoundManager {
         String ret = null;
 
         try {
-            ret = UserPreferencesImpl.get().loadProperty("sound_volume");
+            ret = this.userPreferences.loadProperty("sound_volume");
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -102,7 +105,7 @@ public final class SoundManagerImpl implements SoundManager {
     @Override
     public void saveSoundVolume() {
         try {
-            UserPreferencesImpl.get().saveProperty("sound_volume", String.valueOf(this.musicVolume));
+            this.userPreferences.saveProperty("sound_volume", String.valueOf(this.musicVolume));
         } catch (IOException e) {
             e.printStackTrace();
         }

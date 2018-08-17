@@ -1,11 +1,17 @@
 package view.generic;
 
+import controller.GameStatus;
 import controller.GameStatusImpl;
+import controller.LevelManager;
 import controller.LevelManagerImpl;
 import controller.SceneManager;
+import controller.Score;
 import controller.ScoreImpl;
+import controller.SoundManager;
 import controller.SoundManagerImpl;
+import controller.player.PlayerInput;
 import controller.player.PlayerInputImpl;
+import controller.player.PlayerPath;
 import controller.player.PlayerPathImpl;
 import javafx.animation.FadeTransition;
 import javafx.beans.value.ChangeListener;
@@ -23,6 +29,7 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.util.Duration;
+import model.obstacle.Obstacle;
 import model.obstacle.ObstacleImpl;
 import utilities.Utilities;
 import view.menu.StartMenu;
@@ -35,13 +42,27 @@ import view.menu.StartMenu;
 public final class PauseMenu {
 
     private static final PauseMenu SINGLETON = new PauseMenu();
+    private final SoundManager soundManager;
+    private final GameStatus gameStatus;
+    private final LevelManager levelManager;
+    private final PlayerPath playerPath;
+    private final Score score;
+    private final Obstacle obstacle;
+    private final PlayerInput playerInput;
     private final Scene pauseScene;
     private final Slider volumeSlider;
 
     /**
      * Constructor that creates all elements that appear on screen in Pause Menu.
      */
-    public PauseMenu() {
+    private PauseMenu() {
+        this.soundManager = SoundManagerImpl.get();
+        this.gameStatus = GameStatusImpl.get();
+        this.levelManager = LevelManagerImpl.get();
+        this.playerPath = PlayerPathImpl.get();
+        this.score = ScoreImpl.get();
+        this.obstacle = ObstacleImpl.get();
+        this.playerInput = PlayerInputImpl.get();
         final StackPane root = new StackPane();
         this.pauseScene = new Scene(root);
         final Button gameBtn = new Button("Back to game");
@@ -83,7 +104,7 @@ public final class PauseMenu {
         this.volumeSlider.valueProperty().addListener(new ChangeListener<Number>() {
             @Override
             public void changed(final ObservableValue<? extends Number> ov, final Number oldVal, final Number newVal) {
-                SoundManagerImpl.get().updateMusicVolume(newVal.doubleValue());
+                soundManager.updateMusicVolume(newVal.doubleValue());
             }
         });
 
@@ -94,14 +115,14 @@ public final class PauseMenu {
         menuBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(final ActionEvent e) {
-                GameStatusImpl.get().setGamePause(false);
-                PlayerPathImpl.get().clearPath();
-                ObstacleImpl.get().clearObstaclePositions();
-                ScoreImpl.get().resetTimer();
-                LevelManagerImpl.get().resetLevelNumber();
-                SoundManagerImpl.get().stopMusic();
-                LevelManagerImpl.get().resetLevel();
-                PlayerInputImpl.get().setRepeat(false);
+                gameStatus.setGamePause(false);
+                playerPath.clearPath();
+                obstacle.clearObstaclePositions();
+                score.resetTimer();
+                levelManager.resetLevelNumber();
+                soundManager.stopMusic();
+                levelManager.resetLevel();
+                playerInput.setRepeat(false);
                 StartMenu.get().soundRestart();
                 SceneManager.get().sceneSetter(StartMenu.get().getScene());
             }
@@ -110,24 +131,24 @@ public final class PauseMenu {
         menuBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
             @Override
             public void handle(final MouseEvent e) {
-                SoundManagerImpl.get().startEffect("/songs/buttonSound.mp3");
+                soundManager.startEffect("/songs/buttonSound.mp3");
             }
         });
 
         gameBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(final ActionEvent e) {
-                LevelManagerImpl.get().chooseLevel().playMusic();
-                ScoreImpl.get().startScore();
-                GameStatusImpl.get().setGamePause(false);
-                SceneManager.get().sceneSetter(LevelManagerImpl.get().chooseLevel().getGameScene());
+                levelManager.chooseLevel().playMusic();
+                score.startScore();
+                gameStatus.setGamePause(false);
+                SceneManager.get().sceneSetter(levelManager.chooseLevel().getGameScene());
             }
         });
 
         gameBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
             @Override
             public void handle(final MouseEvent e) {
-                SoundManagerImpl.get().startEffect("/songs/buttonSound.mp3");
+                soundManager.startEffect("/songs/buttonSound.mp3");
             }
         });
     }
@@ -137,7 +158,7 @@ public final class PauseMenu {
      * preferred volume.
      */
     public void updateVolumeSlider() {
-        this.volumeSlider.setValue(SoundManagerImpl.get().getMusicVolume());
+        this.volumeSlider.setValue(this.soundManager.getMusicVolume());
     }
 
     /**

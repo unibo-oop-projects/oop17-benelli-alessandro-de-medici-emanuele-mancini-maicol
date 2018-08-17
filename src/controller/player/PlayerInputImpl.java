@@ -2,7 +2,9 @@ package controller.player;
 
 import controller.ControllerImpl;
 import controller.GameStatusImpl;
+import controller.LevelManager;
 import controller.LevelManagerImpl;
+import controller.SoundManager;
 import controller.SoundManagerImpl;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
@@ -19,10 +21,22 @@ import view.PlayerGraphicImpl;
 public final class PlayerInputImpl implements PlayerInput {
 
     private static final PlayerInputImpl SINGLETON = new PlayerInputImpl();
-    private static final Player PLAYER = PlayerImpl.get();
-    private static final PlayerGraphic PLAYER_GRAPHIC = PlayerGraphicImpl.get();
+    private final Player player;
+    private final PlayerGraphic playerGraphic;
+    private final SoundManager soundManager;
+    private final LevelManager levelManager;
     private final boolean isUnix = new ControllerImpl().isUnix();
     private boolean repeat;
+
+    /**
+     * Constructor.
+     */
+    private PlayerInputImpl() {
+        this.player = PlayerImpl.get();
+        this.playerGraphic = PlayerGraphicImpl.get();
+        this.soundManager = SoundManagerImpl.get();
+        this.levelManager = LevelManagerImpl.get();
+    }
 
     @Override
     public void keyPressed(final KeyEvent event) {
@@ -31,33 +45,37 @@ public final class PlayerInputImpl implements PlayerInput {
             case W:
             case UP:
                 this.stepSound();
-                PLAYER_GRAPHIC.stopAnimation();
-                PLAYER.move(Directions.UP);
-                PLAYER_GRAPHIC.charUp();
+                this.playerGraphic.stopAnimation();
+                this.player.setCharFrame(this.playerGraphic.getCharFrames());
+                this.player.move(Directions.UP);
+                this.playerGraphic.charUp();
                 this.setRepeat(true);
                 break;
             case S:
             case DOWN:
                 this.stepSound();
-                PLAYER_GRAPHIC.stopAnimation();
-                PLAYER.move(Directions.DOWN);
-                PLAYER_GRAPHIC.charDown();
+                this.playerGraphic.stopAnimation();
+                this.player.setCharFrame(this.playerGraphic.getCharFrames());
+                this.player.move(Directions.DOWN);
+                this.playerGraphic.charDown();
                 this.setRepeat(true);
                 break;
             case A:
             case LEFT:
                 this.stepSound();
-                PLAYER_GRAPHIC.stopAnimation();
-                PLAYER.move(Directions.LEFT);
-                PLAYER_GRAPHIC.charLeft();
+                this.playerGraphic.stopAnimation();
+                this.player.setCharFrame(this.playerGraphic.getCharFrames());
+                this.player.move(Directions.LEFT);
+                this.playerGraphic.charLeft();
                 this.setRepeat(true);
                 break;
             case D:
             case RIGHT:
                 this.stepSound();
-                PLAYER_GRAPHIC.stopAnimation();
-                PLAYER.move(Directions.RIGHT);
-                PLAYER_GRAPHIC.charRight();
+                this.playerGraphic.stopAnimation();
+                this.player.setCharFrame(this.playerGraphic.getCharFrames());
+                this.player.move(Directions.RIGHT);
+                this.playerGraphic.charRight();
                 this.setRepeat(true);
                 break;
             case ESCAPE:
@@ -79,7 +97,7 @@ public final class PlayerInputImpl implements PlayerInput {
         }
     }
 
-    // Returns true if a button is been pressed, false otherwise.
+    // Returns true if a button has been pressed, false otherwise.
     private boolean isRepeat() {
         return this.repeat;
     }
@@ -92,7 +110,7 @@ public final class PlayerInputImpl implements PlayerInput {
     // Starts the current level's step sound.
     private void stepSound() {
         if (!isUnix) {
-            SoundManagerImpl.get().startEffect(LevelManagerImpl.get().chooseLevel().getStepSoundPath());
+            this.soundManager.startEffect(this.levelManager.chooseLevel().getStepSoundPath());
         }
     }
 

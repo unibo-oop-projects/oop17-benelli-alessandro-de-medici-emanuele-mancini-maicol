@@ -1,6 +1,7 @@
 package view.menu;
 
 import controller.SceneManager;
+import controller.SoundManager;
 import controller.SoundManagerImpl;
 import javafx.animation.FadeTransition;
 import javafx.beans.value.ChangeListener;
@@ -28,13 +29,15 @@ import utilities.Utilities;
 public final class SettingsMenu {
 
     private static final SettingsMenu SINGLETON = new SettingsMenu();
+    private final SoundManager soundManager;
     private final Scene settingsScene;
     private final Slider volumeSlider;
 
     /**
      * Constructor that creates all elements that appear on screen in Settings Menu.
      */
-    public SettingsMenu() {
+    private SettingsMenu() {
+        this.soundManager = SoundManagerImpl.get();
         final StackPane root = new StackPane();
         this.settingsScene = new Scene(root);
         final Button returnBtn = new Button("Back to menu");
@@ -70,7 +73,7 @@ public final class SettingsMenu {
         this.volumeSlider.valueProperty().addListener(new ChangeListener<Number>() {
             @Override
             public void changed(final ObservableValue<? extends Number> ov, final Number oldVal, final Number newVal) {
-                SoundManagerImpl.get().updateMusicVolume(newVal.doubleValue());
+                soundManager.updateMusicVolume(newVal.doubleValue());
             }
         });
 
@@ -88,7 +91,7 @@ public final class SettingsMenu {
         returnBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
             @Override
             public void handle(final MouseEvent e) {
-                SoundManagerImpl.get().startEffect("/songs/buttonSound.mp3");
+                soundManager.startEffect("/songs/buttonSound.mp3");
             }
         });
     }
@@ -98,7 +101,7 @@ public final class SettingsMenu {
      * preferred volume.
      */
     public void updateVolumeSlider() {
-        this.volumeSlider.setValue(SoundManagerImpl.get().getMusicVolume());
+        this.volumeSlider.setValue(this.soundManager.getMusicVolume());
     }
 
     /**

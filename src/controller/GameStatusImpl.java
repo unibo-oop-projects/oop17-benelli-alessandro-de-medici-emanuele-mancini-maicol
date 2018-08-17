@@ -1,6 +1,8 @@
 package controller;
 
+import controller.player.PlayerPath;
 import controller.player.PlayerPathImpl;
+import model.obstacle.Obstacle;
 import model.obstacle.ObstacleImpl;
 import utilities.Utilities;
 import view.generic.GameComplete;
@@ -16,16 +18,32 @@ public final class GameStatusImpl implements GameStatus {
 
     private static final GameStatusImpl SINGLETON = new GameStatusImpl();
     private boolean gamePauseStatus;
+    private final PlayerPath playerPath;
+    private final Obstacle obstacle;
+    private final Score score;
+    private final LevelManager levelManager;
+    private final SoundManager soundManager;
+
+    /**
+     * Constructor.
+     */
+    private GameStatusImpl() {
+        this.playerPath = PlayerPathImpl.get();
+        this.obstacle = ObstacleImpl.get();
+        this.score = ScoreImpl.get();
+        this.levelManager = LevelManagerImpl.get();
+        this.soundManager = SoundManagerImpl.get();
+    }
 
     @Override
     public void gameOver() {
-        PlayerPathImpl.get().clearPath();
-        ObstacleImpl.get().clearObstaclePositions();
-        ScoreImpl.get().stopTimer();
-        ScoreImpl.get().resetTimer();
-        LevelManagerImpl.get().resetLevelNumber();
-        SoundManagerImpl.get().stopMusic();
-        SoundManagerImpl.get().stopEffect();
+        this.playerPath.clearPath();
+        this.obstacle.clearObstaclePositions();
+        this.score.stopTimer();
+        this.score.resetTimer();
+        this.levelManager.resetLevelNumber();
+        this.soundManager.stopMusic();
+        this.soundManager.stopEffect();
         GameOver.get().soundStart();
         GameOver.get().fadeStart();
         SceneManager.get().sceneSetter(GameOver.get().getScene());
@@ -34,14 +52,14 @@ public final class GameStatusImpl implements GameStatus {
     // Clears current level settings, sets level number to the next one and shows
     // GameComplete scene when player completes a level.
     private void levelComplete() {
-        PlayerPathImpl.get().clearPath();
-        ObstacleImpl.get().clearObstaclePositions();
+        this.playerPath.clearPath();
+        this.obstacle.clearObstaclePositions();
         LevelComplete.get().setBackgroundImgPath(LevelManagerImpl.get().chooseLevel().getBackgroundPath());
-        LevelManagerImpl.get().chooseLevel().resetGrid();
-        ScoreImpl.get().stopTimer();
-        LevelManagerImpl.get().nextLevel();
-        SoundManagerImpl.get().stopMusic();
-        SoundManagerImpl.get().stopEffect();
+        this.levelManager.chooseLevel().resetGrid();
+        this.score.stopTimer();
+        this.levelManager.nextLevel();
+        this.soundManager.stopMusic();
+        this.soundManager.stopEffect();
         LevelComplete.get().soundStart();
         LevelComplete.get().fadeStart();
         LevelComplete.get().setBackground();
@@ -51,14 +69,14 @@ public final class GameStatusImpl implements GameStatus {
     // Clears current level settings, sets level number to the first one and shows
     // GameComplete scene when player completes the game.
     private void gameComplete() {
-        PlayerPathImpl.get().clearPath();
-        ObstacleImpl.get().clearObstaclePositions();
-        ScoreImpl.get().stopTimer();
-        ScoreImpl.get().leaderboard();
-        ScoreImpl.get().resetTimer();
-        LevelManagerImpl.get().resetLevelNumber();
-        SoundManagerImpl.get().stopMusic();
-        SoundManagerImpl.get().stopEffect();
+        this.playerPath.clearPath();
+        this.obstacle.clearObstaclePositions();
+        this.score.stopTimer();
+        this.score.leaderboard();
+        this.score.resetTimer();
+        this.levelManager.resetLevelNumber();
+        this.soundManager.stopMusic();
+        this.soundManager.stopEffect();
         GameComplete.get().soundStart();
         GameComplete.get().fadeStart();
         SceneManager.get().sceneSetter(GameComplete.get().getScene());
@@ -66,16 +84,16 @@ public final class GameStatusImpl implements GameStatus {
 
     @Override
     public void gamePause() {
-        ScoreImpl.get().stopTimer();
+        this.score.stopTimer();
         this.setGamePause(true);
-        SoundManagerImpl.get().stopEffect();
+        this.soundManager.stopEffect();
         PauseMenu.get().updateVolumeSlider();
         SceneManager.get().sceneSetter(PauseMenu.get().getScene());
     }
 
     @Override
     public void success() {
-        if (LevelManagerImpl.get().getLevelNumber() == Utilities.TOTAL_LEVELS) {
+        if (this.levelManager.getLevelNumber() == Utilities.TOTAL_LEVELS) {
             this.gameComplete();
         } else {
             this.levelComplete();

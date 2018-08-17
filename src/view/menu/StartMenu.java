@@ -3,6 +3,7 @@ package view.menu;
 import controller.Controller;
 import controller.ControllerImpl;
 import controller.SceneManager;
+import controller.SoundManager;
 import controller.SoundManagerImpl;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -32,13 +33,15 @@ public final class StartMenu {
 
     private static final StartMenu SINGLETON = new StartMenu();
     private final Controller controller;
+    private final SoundManager soundManager;
     private final Scene menuScene;
 
     /**
      * Constructor that creates all elements that appear on screen in Start Menu.
      */
-    public StartMenu() {
+    private StartMenu() {
         this.controller = new ControllerImpl();
+        this.soundManager = SoundManagerImpl.get();
         final StackPane root = new StackPane();
         this.menuScene = new Scene(root);
         final Button startBtn = new Button("Play!");
@@ -55,7 +58,7 @@ public final class StartMenu {
         final CharAnimation noMovingChar = new CharAnimation(42, 21, (Utilities.W / 42) * 20, Utilities.H / 10,
                 "/charAnimationFrame/char.png");
 
-        SoundManagerImpl.get().startMusic("/songs/menuMusic.mp3", true);
+        this.soundManager.startMusic("/songs/menuMusic.mp3", true);
 
         this.menuScene.getStylesheets().add(this.getClass().getResource("styleStartMenu.css").toExternalForm());
         startBtn.setId("startBtn");
@@ -95,7 +98,7 @@ public final class StartMenu {
         startBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(final ActionEvent e) {
-                SoundManagerImpl.get().stopMusic();
+                soundManager.stopMusic();
                 SceneManager.get().sceneSetter(Tutorial.get().getScene());
             }
         });
@@ -118,21 +121,21 @@ public final class StartMenu {
         startBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
             @Override
             public void handle(final MouseEvent e) {
-                SoundManagerImpl.get().startEffect("/songs/buttonSound.mp3");
+                soundManager.startEffect("/songs/buttonSound.mp3");
             }
         });
 
         settingsBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
             @Override
             public void handle(final MouseEvent e) {
-                SoundManagerImpl.get().startEffect("/songs/buttonSound.mp3");
+                soundManager.startEffect("/songs/buttonSound.mp3");
             }
         });
 
         quitBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
             @Override
             public void handle(final MouseEvent e) {
-                SoundManagerImpl.get().startEffect("/songs/buttonSound.mp3");
+                soundManager.startEffect("/songs/buttonSound.mp3");
             }
         });
     }
@@ -141,7 +144,7 @@ public final class StartMenu {
      * Restarts Start Menu's music.
      */
     public void soundRestart() {
-        SoundManagerImpl.get().startMusic("/songs/menuMusic.mp3", true);
+        this.soundManager.startMusic("/songs/menuMusic.mp3", true);
     }
 
     /**

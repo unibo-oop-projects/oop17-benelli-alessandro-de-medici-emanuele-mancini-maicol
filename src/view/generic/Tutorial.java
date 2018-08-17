@@ -1,8 +1,11 @@
 package view.generic;
 
+import controller.LevelManager;
 import controller.LevelManagerImpl;
 import controller.SceneManager;
+import controller.Score;
 import controller.ScoreImpl;
+import controller.SoundManager;
 import controller.SoundManagerImpl;
 import javafx.animation.FadeTransition;
 import javafx.event.ActionEvent;
@@ -27,12 +30,18 @@ import utilities.Utilities;
 public final class Tutorial {
 
     private static final Tutorial SINGLETON = new Tutorial();
+    private final LevelManager levelManager;
+    private final Score score;
+    private final SoundManager soundManager;
     private final Scene tutorialScene;
 
     /**
      * Constructor that creates all elements that appear on screen in Tutorial.
      */
-    public Tutorial() {
+    private Tutorial() {
+        this.levelManager = LevelManagerImpl.get();
+        this.soundManager = SoundManagerImpl.get();
+        this.score = ScoreImpl.get();
         final StackPane root = new StackPane();
         this.tutorialScene = new Scene(root);
         final ImageView backgroundImg = new ImageView(new Image("/images/tutorial.png"));
@@ -66,16 +75,16 @@ public final class Tutorial {
         continueBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(final ActionEvent e) {
-                LevelManagerImpl.get().chooseLevel().playMusic();
-                ScoreImpl.get().startScore();
-                SceneManager.get().sceneSetter(LevelManagerImpl.get().chooseLevel().getGameScene());
+                levelManager.chooseLevel().playMusic();
+                score.startScore();
+                SceneManager.get().sceneSetter(levelManager.chooseLevel().getGameScene());
             }
         });
 
         continueBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
             @Override
             public void handle(final MouseEvent e) {
-                SoundManagerImpl.get().startEffect("/songs/buttonSound.mp3");
+                soundManager.startEffect("/songs/buttonSound.mp3");
             }
         });
     }

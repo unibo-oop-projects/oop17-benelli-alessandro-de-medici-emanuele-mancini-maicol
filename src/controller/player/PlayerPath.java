@@ -11,33 +11,37 @@ public interface PlayerPath {
 
     /**
      * Saves player's path.
+     * 
+     * @param position
+     *            of the player
      */
-    void savePath();
+    void savePath(Point position);
 
     /**
      * Checks if the player is on a tile that has already been touched. Besides, if
      * the player is on the final tile, it calls the checkVictory method.
+     * 
+     * @param position
+     *            of the player
      */
-    void checkPath();
+    void checkPath(Point position);
 
     /**
      * Checks if the player wants to move towards an obstacle.
      * 
-     * @param x
-     *            how much player moves on x axis
-     * @param y
-     *            how much player moves on y axis
+     * @param position
+     *            point of player's coordinates where he wants to move
      * @return true if there will be a collision, false otherwise
      */
-    boolean checkObstacle(int x, int y);
+    boolean checkObstacle(Point position);
 
     /**
      * Checks if the player wants to move towards a map bound.
      * 
      * @param x
-     *            how much player moves on x axis
+     *            player's x coordinate plus how much he moves on x axis
      * @param y
-     *            how much player moves on y axis
+     *            player's y coordinate plus how much he moves on y axis
      * @return true if there will be a collision, false otherwise
      */
     boolean checkBound(int x, int y);

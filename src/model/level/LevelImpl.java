@@ -3,8 +3,11 @@ package model.level;
 import java.awt.Point;
 import java.util.ArrayList;
 import java.util.List;
+import controller.Score;
 import controller.ScoreImpl;
+import controller.SoundManager;
 import controller.SoundManagerImpl;
+import controller.player.PlayerInput;
 import controller.player.PlayerInputImpl;
 import javafx.event.EventHandler;
 import javafx.scene.Scene;
@@ -15,6 +18,7 @@ import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.RowConstraints;
+import model.obstacle.Obstacle;
 import model.obstacle.ObstacleImpl;
 
 /**
@@ -26,6 +30,10 @@ public abstract class LevelImpl implements Level {
     private final AnchorPane root;
     private final Scene gameScene;
     private final GridPane grid;
+    private final Obstacle obstacle;
+    private final Score score;
+    private final SoundManager soundManager;
+    private PlayerInput playerInput;
     private ImageView background;
     private String backgroundPath;
     private String tilePath;
@@ -49,6 +57,9 @@ public abstract class LevelImpl implements Level {
         this.root = new AnchorPane();
         this.gameScene = new Scene(this.root);
         this.grid = new GridPane();
+        this.obstacle = ObstacleImpl.get();
+        this.score = ScoreImpl.get();
+        this.soundManager = SoundManagerImpl.get();
         this.playableMap = new ArrayList<Point>();
 
         final int numRow = 21;
@@ -93,7 +104,7 @@ public abstract class LevelImpl implements Level {
     public final void resetGrid() {
         this.grid.getChildren().clear();
         this.root.getChildren().remove(this.grid);
-        this.root.getChildren().remove(ScoreImpl.get().getText());
+        this.root.getChildren().remove(this.score.getText());
     }
 
     /**
@@ -165,7 +176,7 @@ public abstract class LevelImpl implements Level {
                 this.playableMap.add(new Point(x, y));
             }
         }
-        this.playableMap.removeAll(ObstacleImpl.get().getObstaclePositions().keySet());
+        this.playableMap.removeAll(this.obstacle.getObstaclePositions().keySet());
     }
 
     @Override
@@ -266,24 +277,26 @@ public abstract class LevelImpl implements Level {
 
     @Override
     public final void playMusic() {
-        SoundManagerImpl.get().startMusic(this.musicPath, true);
+        this.soundManager.startMusic(this.musicPath, true);
     }
 
     /**
      * Handles player's input.
      */
     protected void inputEvent() {
+        this.playerInput = PlayerInputImpl.get();
+
         this.getGameScene().setOnKeyPressed(new EventHandler<KeyEvent>() {
             @Override
             public void handle(final KeyEvent event) {
-                PlayerInputImpl.get().keyPressed(event);
+                playerInput.keyPressed(event);
             }
         });
 
         this.getGameScene().setOnKeyReleased(new EventHandler<KeyEvent>() {
             @Override
             public void handle(final KeyEvent event) {
-                PlayerInputImpl.get().keyReleased(event);
+                playerInput.keyReleased(event);
             }
         });
     }

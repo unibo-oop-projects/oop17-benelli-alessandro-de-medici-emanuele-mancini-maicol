@@ -4,9 +4,11 @@ import java.awt.Point;
 import java.util.Map;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import model.obstacle.Obstacle;
 import model.obstacle.ObstacleImpl;
-import view.PlayerGraphicImpl;
+import controller.LevelManager;
 import controller.LevelManagerImpl;
+import controller.player.PlayerPath;
 import controller.player.PlayerPathImpl;
 import utilities.Directions;
 import utilities.Utilities;
@@ -19,7 +21,20 @@ import utilities.Utilities;
 public final class PlayerImpl implements Player {
 
     private static final PlayerImpl SINGLETON = new PlayerImpl();
+    private final PlayerPath playerPath;
+    private final LevelManager levelManager;
+    private final Obstacle obstacle;
     private final Point position = new Point();
+    private ImageView charFrame;
+
+    /**
+     * Constructor.
+     */
+    private PlayerImpl() {
+        this.playerPath = PlayerPathImpl.get();
+        this.levelManager = LevelManagerImpl.get();
+        this.obstacle = ObstacleImpl.get();
+    }
 
     @Override
     public void move(final Directions direction) {
@@ -53,27 +68,28 @@ public final class PlayerImpl implements Player {
 
     // Moves the player by the given x and y parameters.
     private void updatePlayerPosition(final int x, final int y) {
-        if (!PlayerPathImpl.get().checkBound(x, y) && !PlayerPathImpl.get().checkObstacle(x, y)) {
-            PlayerPathImpl.get().savePath();
-            LevelManagerImpl.get().chooseLevel().getGrid().getChildren()
-                    .remove(PlayerGraphicImpl.get().getCharFrames());
-            LevelManagerImpl
-                    .get().chooseLevel().getGrid().add(
-                            new ImageView(new Image(LevelManagerImpl.get().chooseLevel().getTilePath(),
-                                    Utilities.W / 22, Utilities.H / 22, false, false)),
+        if (!this.playerPath.checkBound(this.getPlayerPosition().x + x, this.getPlayerPosition().y + y)
+                && !this.playerPath
+                        .checkObstacle(new Point(this.getPlayerPosition().x + x, this.getPlayerPosition().y + y))) {
+            this.playerPath.savePath(this.getPlayerPosition());
+            this.levelManager.chooseLevel().getGrid().getChildren().remove(this.charFrame);
+            this.levelManager
+                    .chooseLevel().getGrid().add(
+                            new ImageView(new Image(this.levelManager.chooseLevel().getTilePath(), Utilities.W / 22,
+                                    Utilities.H / 22, false, false)),
                             this.getPlayerPosition().x, this.getPlayerPosition().y);
             this.position.translate(x, y);
-            LevelManagerImpl.get().chooseLevel().getGrid().add(PlayerGraphicImpl.get().getCharFrames(),
-                    this.getPlayerPosition().x, this.getPlayerPosition().y);
+            this.levelManager.chooseLevel().getGrid().add(this.charFrame, this.getPlayerPosition().x,
+                    this.getPlayerPosition().y);
             this.updateObstacleLayer();
-            PlayerPathImpl.get().checkPath();
+            this.playerPath.checkPath(this.getPlayerPosition());
         }
     }
 
     // Fixes a layer issue with a step tile effect when the player is behind an
     // obstacle.
     private void updateObstacleLayer() {
-        for (final Map.Entry<Point, ImageView> obstacle : ObstacleImpl.get().getObstaclePositions().entrySet()) {
+        for (final Map.Entry<Point, ImageView> obstacle : this.obstacle.getObstaclePositions().entrySet()) {
             if ((((Integer) this.getPlayerPosition().x).equals((int) obstacle.getKey().getX())
                     && ((Integer) this.getPlayerPosition().y)
                             .equals((int) obstacle.getKey().getY() - Utilities.PLAYER_MOVEMENT_DELTA))
@@ -88,11 +104,16 @@ public final class PlayerImpl implements Player {
                             .equals((int) obstacle.getKey().getX() + Utilities.PLAYER_MOVEMENT_DELTA)
                             && ((Integer) this.getPlayerPosition().y)
                                     .equals((int) obstacle.getKey().getY() - Utilities.PLAYER_MOVEMENT_DELTA))) {
-                LevelManagerImpl.get().chooseLevel().getGrid().getChildren().remove(obstacle.getValue());
-                LevelManagerImpl.get().chooseLevel().getGrid().add(obstacle.getValue(), (int) obstacle.getKey().getX(),
+                this.levelManager.chooseLevel().getGrid().getChildren().remove(obstacle.getValue());
+                this.levelManager.chooseLevel().getGrid().add(obstacle.getValue(), (int) obstacle.getKey().getX(),
                         (int) obstacle.getKey().getY());
             }
         }
+    }
+
+    @Override
+    public void setCharFrame(final ImageView charFrame) {
+        this.charFrame = charFrame;
     }
 
     /**

@@ -254,10 +254,10 @@ public final class Tests {
         PlayerImpl.get().setPlayerPosition(3, 5);
         assertTrue("Player position not set or get correctly",
                 PlayerImpl.get().getPlayerPosition().equals(new Point(3, 5)));
-        // Test obstacles' collision and map bounds' collision
-        PlayerImpl.get().setPlayerPosition(4, 9);
-        assertTrue("Obstacle's collision not detected", PlayerPathImpl.get().checkObstacle(1, 1));
-        assertTrue("Map bound's collision not detected", PlayerPathImpl.get().checkBound(0, -1));
+        // Test obstacles' collision
+        assertTrue("Obstacle's collision not detected", PlayerPathImpl.get().checkObstacle(new Point(5, 10)));
+        // Test map bounds' collision
+        assertTrue("Map bound's collision not detected", PlayerPathImpl.get().checkBound(4, 8));
 
         // Test Score Timer
         ScoreImpl.get().stopTimer();

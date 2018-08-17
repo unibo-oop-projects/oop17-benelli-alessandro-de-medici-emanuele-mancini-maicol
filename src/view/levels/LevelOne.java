@@ -1,9 +1,12 @@
 package view.levels;
 
+import controller.Score;
 import controller.ScoreImpl;
 import model.level.LevelImpl;
+import model.obstacle.Obstacle;
 import model.obstacle.ObstacleImpl;
 import utilities.Utilities;
+import view.PlayerGraphic;
 import view.PlayerGraphicImpl;
 import view.animations.FishAnimation;
 import view.animations.OneDirectionAnimation;
@@ -16,13 +19,20 @@ import view.animations.OneDirectionAnimation;
 public final class LevelOne extends LevelImpl {
 
     private static final LevelOne SINGLETON = new LevelOne();
+    private final PlayerGraphic playerGraphic;
+    private final Score score;
+    private final Obstacle obstacle;
     private final String obstacleBarrelPath;
 
     /**
      * Constructor.
      */
-    public LevelOne() {
+    private LevelOne() {
         super();
+
+        this.playerGraphic = PlayerGraphicImpl.get();
+        this.score = ScoreImpl.get();
+        this.obstacle = ObstacleImpl.get();
 
         final OneDirectionAnimation movingShip = new OneDirectionAnimation("/images/ship.png", 3.5, 3.5,
                 Utilities.W / 2 - Utilities.W / 7, +Utilities.H / 12, 0, 20000000);
@@ -39,14 +49,14 @@ public final class LevelOne extends LevelImpl {
         this.setBackground("/levelOne/levelOne.png");
         this.setTilePath("/images/touchTile.png");
 
-        PlayerGraphicImpl.get().playerSetup(this.getCharStartCol(), this.getCharStartRow(), this.getGrid());
+        this.playerGraphic.playerSetup(this.getCharStartCol(), this.getCharStartRow(), this.getGrid());
 
-        ObstacleImpl.get().addObstacleToGrid(this.obstacleBarrelPath, 21, 14.61, 11, 14, this.getGrid());
-        ObstacleImpl.get().addObstacleToGrid(this.obstacleBarrelPath, 21, 14.61, 12, 14, this.getGrid());
-        ObstacleImpl.get().addObstacleToGrid(this.obstacleBarrelPath, 21, 14.61, 10, 12, this.getGrid());
-        ObstacleImpl.get().addObstacleToGrid(this.obstacleBarrelPath, 21, 14.61, 11, 12, this.getGrid());
-        ObstacleImpl.get().addObstacleToGrid(this.obstacleBarrelPath, 21, 14.61, 8, 10, this.getGrid());
-        ObstacleImpl.get().addObstacleToGrid(this.obstacleBarrelPath, 21, 14.61, 9, 10, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleBarrelPath, 21, 14.61, 11, 14, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleBarrelPath, 21, 14.61, 12, 14, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleBarrelPath, 21, 14.61, 10, 12, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleBarrelPath, 21, 14.61, 11, 12, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleBarrelPath, 21, 14.61, 8, 10, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleBarrelPath, 21, 14.61, 9, 10, this.getGrid());
 
         this.setPlayableMap();
 
@@ -55,23 +65,23 @@ public final class LevelOne extends LevelImpl {
         movingFish.addImageToPane(this.getRoot());
         movingWaterFlowers.addImageToPane(this.getRoot());
         this.getRoot().getChildren().add(this.getGrid());
-        ScoreImpl.get().addScoreToPane(this.getRoot());
+        this.score.addScoreToPane(this.getRoot());
 
         this.inputEvent();
     }
 
     @Override
     public void resetCurrentLevel() {
-        PlayerGraphicImpl.get().playerSetup(this.getCharStartCol(), this.getCharStartRow(), this.getGrid());
+        this.playerGraphic.playerSetup(this.getCharStartCol(), this.getCharStartRow(), this.getGrid());
 
-        ObstacleImpl.get().addObstacleToGrid(this.obstacleBarrelPath, 21, 14.61, 11, 14, this.getGrid());
-        ObstacleImpl.get().addObstacleToGrid(this.obstacleBarrelPath, 21, 14.61, 12, 14, this.getGrid());
-        ObstacleImpl.get().addObstacleToGrid(this.obstacleBarrelPath, 21, 14.61, 10, 12, this.getGrid());
-        ObstacleImpl.get().addObstacleToGrid(this.obstacleBarrelPath, 21, 14.61, 11, 12, this.getGrid());
-        ObstacleImpl.get().addObstacleToGrid(this.obstacleBarrelPath, 21, 14.61, 8, 10, this.getGrid());
-        ObstacleImpl.get().addObstacleToGrid(this.obstacleBarrelPath, 21, 14.61, 9, 10, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleBarrelPath, 21, 14.61, 11, 14, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleBarrelPath, 21, 14.61, 12, 14, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleBarrelPath, 21, 14.61, 10, 12, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleBarrelPath, 21, 14.61, 11, 12, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleBarrelPath, 21, 14.61, 8, 10, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleBarrelPath, 21, 14.61, 9, 10, this.getGrid());
 
-        ScoreImpl.get().addScoreToPane(this.getRoot());
+        this.score.addScoreToPane(this.getRoot());
 
         this.getRoot().getChildren().add(this.getGrid());
     }

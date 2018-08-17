@@ -1,11 +1,14 @@
 package view.levels;
 
+import controller.Score;
 import controller.ScoreImpl;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import model.level.LevelImpl;
+import model.obstacle.Obstacle;
 import model.obstacle.ObstacleImpl;
 import utilities.Utilities;
+import view.PlayerGraphic;
 import view.PlayerGraphicImpl;
 import view.animations.CatAnimation;
 import view.animations.MovingUpAnimation;
@@ -18,6 +21,9 @@ import view.animations.MovingUpAnimation;
 public final class LevelFour extends LevelImpl {
 
     private static final LevelFour SINGLETON = new LevelFour();
+    private final PlayerGraphic playerGraphic;
+    private final Score score;
+    private final Obstacle obstacle;
     private final String obstacleOrangeBlueBallsPath;
     private final String obstacleRedYellowBallsPath;
     private final String obstacleWhiteBlackBallsPath;
@@ -25,8 +31,12 @@ public final class LevelFour extends LevelImpl {
     /**
      * Constructor.
      */
-    public LevelFour() {
+    private LevelFour() {
         super();
+
+        this.playerGraphic = PlayerGraphicImpl.get();
+        this.score = ScoreImpl.get();
+        this.obstacle = ObstacleImpl.get();
 
         final MovingUpAnimation smoke1 = new MovingUpAnimation(35, 35, (Utilities.W / 21) * 6.25, Utilities.H / 4, 2500,
                 0, "/images/smoke.png");
@@ -52,16 +62,16 @@ public final class LevelFour extends LevelImpl {
         this.setBackground("/levelFour/levelFour.png");
         this.setTilePath("/images/touchTile4.png");
 
-        PlayerGraphicImpl.get().playerSetup(this.getCharStartCol(), this.getCharStartRow(), this.getGrid());
+        this.playerGraphic.playerSetup(this.getCharStartCol(), this.getCharStartRow(), this.getGrid());
 
-        ObstacleImpl.get().addObstacleToGrid(this.obstacleOrangeBlueBallsPath, 21, 21, 7, 14, this.getGrid());
-        ObstacleImpl.get().addObstacleToGrid(this.obstacleRedYellowBallsPath, 21, 21, 14, 14, this.getGrid());
-        ObstacleImpl.get().addObstacleToGrid(this.obstacleWhiteBlackBallsPath, 21, 21, 9, 13, this.getGrid());
-        ObstacleImpl.get().addObstacleToGrid(this.obstacleRedYellowBallsPath, 21, 21, 12, 13, this.getGrid());
-        ObstacleImpl.get().addObstacleToGrid(this.obstacleOrangeBlueBallsPath, 21, 21, 6, 12, this.getGrid());
-        ObstacleImpl.get().addObstacleToGrid(this.obstacleRedYellowBallsPath, 21, 21, 15, 12, this.getGrid());
-        ObstacleImpl.get().addObstacleToGrid(this.obstacleWhiteBlackBallsPath, 21, 21, 11, 11, this.getGrid());
-        ObstacleImpl.get().addObstacleToGrid(this.obstacleOrangeBlueBallsPath, 21, 21, 15, 11, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleOrangeBlueBallsPath, 21, 21, 7, 14, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleRedYellowBallsPath, 21, 21, 14, 14, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleWhiteBlackBallsPath, 21, 21, 9, 13, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleRedYellowBallsPath, 21, 21, 12, 13, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleOrangeBlueBallsPath, 21, 21, 6, 12, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleRedYellowBallsPath, 21, 21, 15, 12, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleWhiteBlackBallsPath, 21, 21, 11, 11, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleOrangeBlueBallsPath, 21, 21, 15, 11, this.getGrid());
 
         this.setPlayableMap();
 
@@ -71,25 +81,25 @@ public final class LevelFour extends LevelImpl {
         smoke2.addImageToPane(this.getRoot());
         cat.addImageToPane(this.getRoot());
         this.getRoot().getChildren().add(this.getGrid());
-        ScoreImpl.get().addScoreToPane(this.getRoot());
+        this.score.addScoreToPane(this.getRoot());
 
         this.inputEvent();
     }
 
     @Override
     public void resetCurrentLevel() {
-        PlayerGraphicImpl.get().playerSetup(this.getCharStartCol(), this.getCharStartRow(), this.getGrid());
+        this.playerGraphic.playerSetup(this.getCharStartCol(), this.getCharStartRow(), this.getGrid());
 
-        ObstacleImpl.get().addObstacleToGrid(this.obstacleOrangeBlueBallsPath, 21, 21, 7, 14, this.getGrid());
-        ObstacleImpl.get().addObstacleToGrid(this.obstacleRedYellowBallsPath, 21, 21, 14, 14, this.getGrid());
-        ObstacleImpl.get().addObstacleToGrid(this.obstacleWhiteBlackBallsPath, 21, 21, 9, 13, this.getGrid());
-        ObstacleImpl.get().addObstacleToGrid(this.obstacleRedYellowBallsPath, 21, 21, 12, 13, this.getGrid());
-        ObstacleImpl.get().addObstacleToGrid(this.obstacleOrangeBlueBallsPath, 21, 21, 6, 12, this.getGrid());
-        ObstacleImpl.get().addObstacleToGrid(this.obstacleRedYellowBallsPath, 21, 21, 15, 12, this.getGrid());
-        ObstacleImpl.get().addObstacleToGrid(this.obstacleWhiteBlackBallsPath, 21, 21, 11, 11, this.getGrid());
-        ObstacleImpl.get().addObstacleToGrid(this.obstacleOrangeBlueBallsPath, 21, 21, 15, 11, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleOrangeBlueBallsPath, 21, 21, 7, 14, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleRedYellowBallsPath, 21, 21, 14, 14, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleWhiteBlackBallsPath, 21, 21, 9, 13, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleRedYellowBallsPath, 21, 21, 12, 13, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleOrangeBlueBallsPath, 21, 21, 6, 12, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleRedYellowBallsPath, 21, 21, 15, 12, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleWhiteBlackBallsPath, 21, 21, 11, 11, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleOrangeBlueBallsPath, 21, 21, 15, 11, this.getGrid());
 
-        ScoreImpl.get().addScoreToPane(this.getRoot());
+        this.score.addScoreToPane(this.getRoot());
 
         this.getRoot().getChildren().add(this.getGrid());
     }

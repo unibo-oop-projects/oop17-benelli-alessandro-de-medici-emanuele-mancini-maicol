@@ -2,7 +2,7 @@ package utilities;
 
 import java.util.AbstractList;
 
-public class ConcreteIterator implements MyIterator {
+public final class ConcreteIterator implements MyIterator {
 
     private final AbstractList<?> arrayList;
     private int index = -1;

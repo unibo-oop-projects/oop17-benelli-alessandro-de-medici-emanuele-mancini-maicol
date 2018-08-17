@@ -1,9 +1,13 @@
 package view.generic;
 
+import controller.LevelManager;
 import controller.LevelManagerImpl;
 import controller.SceneManager;
+import controller.Score;
 import controller.ScoreImpl;
+import controller.SoundManager;
 import controller.SoundManagerImpl;
+import controller.player.PlayerInput;
 import controller.player.PlayerInputImpl;
 import javafx.animation.FadeTransition;
 import javafx.event.ActionEvent;
@@ -28,13 +32,21 @@ import view.menu.StartMenu;
 // CHECKSTYLE: MagicNumber OFF
 public final class GameOver {
     private static final GameOver SINGLETON = new GameOver();
+    private final SoundManager soundManager;
+    private final LevelManager levelManager;
+    private final Score score;
+    private final PlayerInput playerInput;
     private final Scene gameOverScene;
     private final FadeTransition buttonContainerFadeIn;
 
     /**
      * Constructor that creates all elements that appear on screen in Game Over.
      */
-    public GameOver() {
+    private GameOver() {
+        this.soundManager = SoundManagerImpl.get();
+        this.levelManager = LevelManagerImpl.get();
+        this.score = ScoreImpl.get();
+        this.playerInput = PlayerInputImpl.get();
         final StackPane root = new StackPane();
         this.gameOverScene = new Scene(root);
         final ImageView backgroundImg = new ImageView(new Image("/images/gameOver.png"));
@@ -73,10 +85,10 @@ public final class GameOver {
         menuBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(final ActionEvent e) {
-                LevelManagerImpl.get().resetLevelNumber();
-                SoundManagerImpl.get().stopMusic();
-                LevelManagerImpl.get().resetLevel();
-                PlayerInputImpl.get().setRepeat(false);
+                levelManager.resetLevelNumber();
+                soundManager.stopMusic();
+                levelManager.resetLevel();
+                playerInput.setRepeat(false);
                 StartMenu.get().soundRestart();
                 SceneManager.get().sceneSetter(StartMenu.get().getScene());
             }
@@ -85,26 +97,26 @@ public final class GameOver {
         menuBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
             @Override
             public void handle(final MouseEvent e) {
-                SoundManagerImpl.get().startEffect("/songs/buttonSound.mp3");
+                soundManager.startEffect("/songs/buttonSound.mp3");
             }
         });
 
         restartBtn.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(final ActionEvent e) {
-                SoundManagerImpl.get().stopMusic();
-                LevelManagerImpl.get().resetLevel();
-                PlayerInputImpl.get().setRepeat(false);
-                LevelManagerImpl.get().chooseLevel().playMusic();
-                ScoreImpl.get().startScore();
-                SceneManager.get().sceneSetter(LevelManagerImpl.get().chooseLevel().getGameScene());
+                soundManager.stopMusic();
+                levelManager.resetLevel();
+                playerInput.setRepeat(false);
+                levelManager.chooseLevel().playMusic();
+                score.startScore();
+                SceneManager.get().sceneSetter(levelManager.chooseLevel().getGameScene());
             }
         });
 
         restartBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
             @Override
             public void handle(final MouseEvent e) {
-                SoundManagerImpl.get().startEffect("/songs/buttonSound.mp3");
+                soundManager.startEffect("/songs/buttonSound.mp3");
             }
         });
     }
@@ -120,7 +132,7 @@ public final class GameOver {
      * Restarts Game Over's music.
      */
     public void soundStart() {
-        SoundManagerImpl.get().startMusic("/songs/gameOverSound.mp3", false);
+        this.soundManager.startMusic("/songs/gameOverSound.mp3", false);
     }
 
     /**

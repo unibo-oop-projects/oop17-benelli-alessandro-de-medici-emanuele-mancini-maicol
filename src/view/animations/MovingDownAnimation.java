@@ -1,6 +1,7 @@
 package view.animations;
 
 import java.util.Random;
+import controller.LevelManager;
 import controller.LevelManagerImpl;
 import javafx.animation.Animation;
 import javafx.animation.Animation.Status;
@@ -19,6 +20,7 @@ import utilities.Utilities;
 // CHECKSTYLE: MagicNumber OFF
 public final class MovingDownAnimation extends GeneralAnimationImpl {
 
+    private final LevelManager levelManager;
     private final int levelNumberStart;
     private int levelNumberNext;
     private double startMovingDownX;
@@ -48,7 +50,8 @@ public final class MovingDownAnimation extends GeneralAnimationImpl {
     public MovingDownAnimation(final double wTile, final double hTile, final double startX, final double startY,
             final int duration, final double rotateAngle, final String path) {
         super(path);
-        this.levelNumberStart = LevelManagerImpl.get().getLevelNumber();
+        this.levelManager = LevelManagerImpl.get();
+        this.levelNumberStart = this.levelManager.getLevelNumber();
         this.r = new Random();
         this.setImageDimension(wTile, hTile);
         this.setDirectionImage(Directions.RIGHT);
@@ -61,7 +64,7 @@ public final class MovingDownAnimation extends GeneralAnimationImpl {
 
             @Override
             public void handle(final long now) {
-                levelNumberNext = LevelManagerImpl.get().getLevelNumber();
+                levelNumberNext = levelManager.getLevelNumber();
 
                 if (levelNumberStart == levelNumberNext) {
                     if (getDirectionImage() == Directions.RIGHT) {
@@ -109,8 +112,8 @@ public final class MovingDownAnimation extends GeneralAnimationImpl {
     public MovingDownAnimation(final double wTile, final double hTile, final int duration, final double rotateAngle,
             final String path) {
         super(path);
-
-        this.levelNumberStart = LevelManagerImpl.get().getLevelNumber();
+        this.levelManager = LevelManagerImpl.get();
+        this.levelNumberStart = this.levelManager.getLevelNumber();
         this.r = new Random();
         this.setImageDimension(wTile, hTile);
         this.getImage().setRotate(rotateAngle);
@@ -134,7 +137,7 @@ public final class MovingDownAnimation extends GeneralAnimationImpl {
         movingDownTimer = new AnimationTimer() {
             @Override
             public void handle(final long now) {
-                levelNumberNext = LevelManagerImpl.get().getLevelNumber();
+                levelNumberNext = levelManager.getLevelNumber();
 
                 if (levelNumberStart == levelNumberNext) {
                     if (getDirectionImage() == Directions.RIGHT) {

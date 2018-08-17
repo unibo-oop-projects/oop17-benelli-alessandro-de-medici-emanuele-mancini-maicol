@@ -4,12 +4,13 @@ import java.awt.Point;
 import java.util.AbstractList;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
+
+import controller.GameStatus;
 import controller.GameStatusImpl;
+import controller.LevelManager;
 import controller.LevelManagerImpl;
-import javafx.scene.image.ImageView;
+import model.obstacle.Obstacle;
 import model.obstacle.ObstacleImpl;
-import model.player.PlayerImpl;
 import utilities.Aggregate;
 import utilities.ConcreteAggregate;
 import utilities.MyIterator;
@@ -21,70 +22,68 @@ import utilities.MyIterator;
 public final class PlayerPathImpl implements PlayerPath {
 
     private static final PlayerPathImpl SINGLETON = new PlayerPathImpl();
-    private final Aggregate aggregate = new ConcreteAggregate();
+    private final LevelManager levelManager;
+    private final Obstacle obstacle;
+    private GameStatus gameStatus;
+    private final Aggregate aggregate;
     private final List<Point> playerPositions;
 
     /**
      * Constructor.
      */
-    public PlayerPathImpl() {
+    private PlayerPathImpl() {
+        this.levelManager = LevelManagerImpl.get();
+        this.obstacle = ObstacleImpl.get();
+        this.aggregate = new ConcreteAggregate();
         this.playerPositions = new ArrayList<Point>();
     }
 
     @Override
-    public void savePath() {
-        this.playerPositions.add(PlayerImpl.get().getPlayerPosition());
+    public void savePath(final Point position) {
+        this.playerPositions.add(position);
     }
 
     @Override
-    public void checkPath() {
+    public void checkPath(final Point position) {
+        this.gameStatus = GameStatusImpl.get();
         final MyIterator iterator = this.aggregate.createIterator((AbstractList<?>) this.playerPositions);
 
-        if (iterator.isEqual(PlayerImpl.get().getPlayerPosition())) {
-            GameStatusImpl.get().gameOver();
+        if (iterator.isEqual(position)) {
+            this.gameStatus.gameOver();
         }
 
-        if (PlayerImpl.get().getPlayerPosition().equals(LevelManagerImpl.get().chooseLevel().getEndPosition())) {
+        if (position.equals(this.levelManager.chooseLevel().getEndPosition())) {
             this.checkVictory();
         }
     }
 
     // Checks if the player has touched all playable tiles of the current level.
     private void checkVictory() {
-        if (this.playerPositions.containsAll(LevelManagerImpl.get().chooseLevel().getPlayableMap())) {
-            GameStatusImpl.get().success();
+        this.gameStatus = GameStatusImpl.get();
+
+        if (this.playerPositions.containsAll(this.levelManager.chooseLevel().getPlayableMap())) {
+            this.gameStatus.success();
         } else {
-            GameStatusImpl.get().gameOver();
+            this.gameStatus.gameOver();
         }
     }
 
     @Override
-    public boolean checkObstacle(final int x, final int y) {
-        final Point point = new Point(PlayerImpl.get().getPlayerPosition().x + x,
-                PlayerImpl.get().getPlayerPosition().y + y);
-
-        for (final Map.Entry<Point, ImageView> obstacle : ObstacleImpl.get().getObstaclePositions().entrySet()) {
-            if ((obstacle.getKey()).equals(point)) {
-                return true;
-            }
-        }
-        return false;
+    public boolean checkObstacle(final Point position) {
+        return this.obstacle.getObstaclePositions().entrySet().stream()
+                .anyMatch(obstacle -> obstacle.getKey().equals(position));
     }
 
     @Override
     public boolean checkBound(final int x, final int y) {
-        return (PlayerImpl.get().getPlayerPosition().x + x < LevelManagerImpl.get().chooseLevel().getMapBoundMinX()
-                || PlayerImpl.get().getPlayerPosition().x + x > LevelManagerImpl.get().chooseLevel().getMapBoundMaxX()
-                || PlayerImpl.get().getPlayerPosition().y + y < LevelManagerImpl.get().chooseLevel().getMapBoundMinY()
-                || PlayerImpl.get().getPlayerPosition().y + y > LevelManagerImpl.get().chooseLevel().getMapBoundMaxY())
-                && !(PlayerImpl.get().getPlayerPosition().x + x == LevelManagerImpl.get().chooseLevel()
-                        .getCharStartCol()
-                        && PlayerImpl.get().getPlayerPosition().y + y <= LevelManagerImpl.get().chooseLevel()
-                                .getCharStartRow()
-                        && PlayerImpl.get().getPlayerPosition().x + x == LevelManagerImpl.get().chooseLevel()
-                                .getCharFinishCol()
-                        && PlayerImpl.get().getPlayerPosition().y + y >= LevelManagerImpl.get().chooseLevel()
-                                .getCharFinishRow()) ? true : false;
+        return (x < this.levelManager.chooseLevel().getMapBoundMinX()
+                || x > this.levelManager.chooseLevel().getMapBoundMaxX()
+                || y < this.levelManager.chooseLevel().getMapBoundMinY()
+                || y > this.levelManager.chooseLevel().getMapBoundMaxY())
+                && !(x == this.levelManager.chooseLevel().getCharStartCol()
+                        && y <= this.levelManager.chooseLevel().getCharStartRow()
+                        && x == this.levelManager.chooseLevel().getCharFinishCol()
+                        && y >= this.levelManager.chooseLevel().getCharFinishRow()) ? true : false;
     }
 
     @Override

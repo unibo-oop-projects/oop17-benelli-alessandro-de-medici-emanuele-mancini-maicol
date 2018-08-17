@@ -2,6 +2,7 @@ package model.player;
 
 import java.awt.Point;
 
+import javafx.scene.image.ImageView;
 import utilities.Directions;
 
 /**
@@ -34,4 +35,12 @@ public interface Player {
      *            coordinate of player's position
      */
     void setPlayerPosition(int x, int y);
+
+    /**
+     * Setter of charFrame.
+     * 
+     * @param charFrame
+     *            player's animation's image
+     */
+    void setCharFrame(ImageView charFrame);
 }

@@ -13,7 +13,7 @@ public interface GameStatus {
     void gameOver();
 
     /**
-     * Pauses the game and shows PauseMenu scene when player presses ESC button.
+     * Pauses the game and shows PauseMenu scene when player presses the ESC button.
      */
     void gamePause();
 

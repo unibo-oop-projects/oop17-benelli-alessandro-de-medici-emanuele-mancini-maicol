@@ -21,7 +21,7 @@ public final class ObstacleImpl implements Obstacle {
     /**
      * Constructor.
      */
-    public ObstacleImpl() {
+    private ObstacleImpl() {
         this.obstaclePositions = new HashMap<Point, ImageView>();
     }
 

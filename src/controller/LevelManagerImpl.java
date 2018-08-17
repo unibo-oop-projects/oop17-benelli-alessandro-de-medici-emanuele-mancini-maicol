@@ -22,7 +22,7 @@ public final class LevelManagerImpl implements LevelManager {
     /**
      * Constructor.
      */
-    public LevelManagerImpl() {
+    private LevelManagerImpl() {
         this.levelNumber = Utilities.FIRST_LEVEL;
     }
 

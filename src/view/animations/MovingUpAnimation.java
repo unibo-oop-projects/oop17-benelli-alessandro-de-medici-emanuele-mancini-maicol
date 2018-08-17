@@ -1,5 +1,6 @@
 package view.animations;
 
+import controller.LevelManager;
 import controller.LevelManagerImpl;
 import javafx.animation.Animation;
 import javafx.animation.Animation.Status;
@@ -17,6 +18,7 @@ import utilities.Directions;
 // CHECKSTYLE: MagicNumber OFF
 public final class MovingUpAnimation extends GeneralAnimationImpl {
 
+    private final LevelManager levelManager;
     private final int levelNumberStart;
     private final FadeTransition movingUpFadeOut;
     private final AnimationTimer movingUpTimer;
@@ -42,8 +44,8 @@ public final class MovingUpAnimation extends GeneralAnimationImpl {
     public MovingUpAnimation(final double wTile, final double hTile, final double startX, final double startY,
             final int duration, final double rotateAngle, final String path) {
         super(path);
-
-        this.levelNumberStart = LevelManagerImpl.get().getLevelNumber();
+        this.levelManager = LevelManagerImpl.get();
+        this.levelNumberStart = this.levelManager.getLevelNumber();
         this.setImageDimension(wTile, hTile);
         this.setDirectionImage(Directions.RIGHT);
 
@@ -55,7 +57,7 @@ public final class MovingUpAnimation extends GeneralAnimationImpl {
 
             @Override
             public void handle(final long now) {
-                final int levelNumberNext = LevelManagerImpl.get().getLevelNumber();
+                final int levelNumberNext = levelManager.getLevelNumber();
 
                 if (levelNumberStart == levelNumberNext) {
                     if (getDirectionImage() == Directions.RIGHT) {
@@ -66,7 +68,6 @@ public final class MovingUpAnimation extends GeneralAnimationImpl {
                         if (getX() >= (int) (startX + 1)) {
                             setDirectionImage(Directions.LEFT);
                         }
-
                     } else if (getDirectionImage() == Directions.LEFT) {
                         setY(getY() - 0.1);
                         setX(getX() - 0.025);

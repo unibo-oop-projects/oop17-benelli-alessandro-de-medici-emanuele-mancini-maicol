@@ -11,7 +11,6 @@ import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-
 import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
@@ -49,7 +48,7 @@ public final class ScoreImpl implements Score {
     /**
      * Constructor.
      */
-    public ScoreImpl() {
+    private ScoreImpl() {
         this.textScore = new Text();
         this.textLeaderboard = new Text();
         this.decimalFormat = new DecimalFormat("#0.00");
