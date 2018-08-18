@@ -1,7 +1,7 @@
 package controller.player;
 
 import java.awt.Point;
-import java.util.List;
+import java.util.Set;
 
 /**
  * PlayerPathImpl interface.
@@ -52,9 +52,9 @@ public interface PlayerPath {
     void clearPath();
 
     /**
-     * Getter of player path.
+     * Getter of player's path.
      * 
      * @return playerPositions
      */
-    List<Point> getPlayerPath();
+    Set<Point> getPlayerPath();
 }

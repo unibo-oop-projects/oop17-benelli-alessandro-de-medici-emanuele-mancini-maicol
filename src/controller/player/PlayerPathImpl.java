@@ -1,19 +1,14 @@
 package controller.player;
 
 import java.awt.Point;
-import java.util.AbstractList;
-import java.util.ArrayList;
-import java.util.List;
-
+import java.util.HashSet;
+import java.util.Set;
 import controller.GameStatus;
 import controller.GameStatusImpl;
 import controller.LevelManager;
 import controller.LevelManagerImpl;
 import model.obstacle.Obstacle;
 import model.obstacle.ObstacleImpl;
-import utilities.Aggregate;
-import utilities.ConcreteAggregate;
-import utilities.MyIterator;
 
 /**
  * Class that manages player's path and collisions with obstacles.
@@ -25,8 +20,7 @@ public final class PlayerPathImpl implements PlayerPath {
     private final LevelManager levelManager;
     private final Obstacle obstacle;
     private GameStatus gameStatus;
-    private final Aggregate aggregate;
-    private final List<Point> playerPositions;
+    private final Set<Point> playerPositions;
 
     /**
      * Constructor.
@@ -34,8 +28,7 @@ public final class PlayerPathImpl implements PlayerPath {
     private PlayerPathImpl() {
         this.levelManager = LevelManagerImpl.get();
         this.obstacle = ObstacleImpl.get();
-        this.aggregate = new ConcreteAggregate();
-        this.playerPositions = new ArrayList<Point>();
+        this.playerPositions = new HashSet<Point>();
     }
 
     @Override
@@ -46,9 +39,8 @@ public final class PlayerPathImpl implements PlayerPath {
     @Override
     public void checkPath(final Point position) {
         this.gameStatus = GameStatusImpl.get();
-        final MyIterator iterator = this.aggregate.createIterator((AbstractList<?>) this.playerPositions);
 
-        if (iterator.isEqual(position)) {
+        if (this.playerPositions.contains(position)) {
             this.gameStatus.gameOver();
         }
 
@@ -92,7 +84,7 @@ public final class PlayerPathImpl implements PlayerPath {
     }
 
     @Override
-    public List<Point> getPlayerPath() {
+    public Set<Point> getPlayerPath() {
         return this.playerPositions;
     }
 

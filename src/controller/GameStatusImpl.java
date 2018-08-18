@@ -54,7 +54,7 @@ public final class GameStatusImpl implements GameStatus {
     private void levelComplete() {
         this.playerPath.clearPath();
         this.obstacle.clearObstaclePositions();
-        LevelComplete.get().setBackgroundImgPath(LevelManagerImpl.get().chooseLevel().getBackgroundPath());
+        LevelComplete.get().setBackgroundImgPath(this.levelManager.chooseLevel().getBackgroundPath());
         this.levelManager.chooseLevel().resetGrid();
         this.score.stopTimer();
         this.levelManager.nextLevel();

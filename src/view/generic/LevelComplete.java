@@ -157,7 +157,7 @@ public final class LevelComplete {
      * Restarts Level Complete's music.
      */
     public void soundStart() {
-        SoundManagerImpl.get().startMusic("/songs/levelComplete.mp3", false);
+        this.soundManager.startMusic("/songs/levelComplete.mp3", false);
     }
 
     /**
