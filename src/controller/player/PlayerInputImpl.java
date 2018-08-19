@@ -25,7 +25,7 @@ public final class PlayerInputImpl implements PlayerInput {
     private final PlayerGraphic playerGraphic;
     private final SoundManager soundManager;
     private final LevelManager levelManager;
-    private final boolean isUnix = new ControllerImpl().isUnix();
+    private final boolean isUnix;
     private boolean repeat;
 
     /**
@@ -36,6 +36,7 @@ public final class PlayerInputImpl implements PlayerInput {
         this.playerGraphic = PlayerGraphicImpl.get();
         this.soundManager = SoundManagerImpl.get();
         this.levelManager = LevelManagerImpl.get();
+        this.isUnix = new ControllerImpl().isUnix();
     }
 
     @Override
