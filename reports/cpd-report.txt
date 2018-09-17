@@ -1,0 +1,618 @@
+Found a 22 line (458 tokens) duplication in the following files: 
+Starting at line 68 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/levels/LevelFive.java
+Starting at line 103 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/levels/LevelFive.java
+
+        this.playerGraphic.playerSetup(this.getCharStartCol(), this.getCharStartRow(), this.getGrid());
+
+        this.obstacle.addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 4, 14, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 5, 14, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 9, 14, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 11, 14, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 16, 14, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 8, 12, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 10, 12, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 10, 11, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 13, 12, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 14, 12, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 13, 11, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 14, 11, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 5, 11, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 6, 11, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 5, 10, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 6, 10, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 16, 11, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 13, 9, this.getGrid());
+
+        this.setPlayableMap();
+=====================================================================
+Found a 26 line (231 tokens) duplication in the following files: 
+Starting at line 64 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/generic/GameComplete.java
+Starting at line 58 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/generic/GameOver.java
+
+                .add(this.getClass().getResource("styleGameComplete.css").toExternalForm());
+        restartBtn.setId("restartBtn");
+        menuBtn.setId("menuBtn");
+
+        backgroundImg.fitWidthProperty().bind(root.widthProperty());
+        backgroundImg.fitHeightProperty().bind(root.heightProperty());
+
+        restartBtn.setPrefWidth(Utilities.W / 3);
+        restartBtn.setPrefHeight(Utilities.H / 28);
+        restartBtn.setStyle(String.format("-fx-font-size: %dpx;", (int) (Utilities.H / 28)));
+        menuBtn.setPrefWidth(Utilities.W / 3);
+        menuBtn.setPrefHeight(Utilities.H / 28);
+        menuBtn.setStyle(String.format("-fx-font-size: %dpx;", (int) (Utilities.H / 28)));
+
+        buttonContainer.getChildren().addAll(menuBtn, restartBtn);
+
+        buttonContainer.setAlignment(Pos.BOTTOM_CENTER);
+        buttonContainer.setPadding(new Insets(0, Utilities.H / 84, Utilities.H / 84, Utilities.H / 84));
+        buttonContainer.setSpacing(Utilities.H / 3);
+
+        this.buttonContainerFadeIn.setFromValue(0.0);
+        this.buttonContainerFadeIn.setToValue(1.0);
+        this.buttonContainerFadeIn.play();
+
+        root.getChildren().add(backgroundImg);
+        root.getChildren().add(buttonContainer);
+=====================================================================
+Found a 48 line (224 tokens) duplication in the following files: 
+Starting at line 99 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/generic/GameComplete.java
+Starting at line 88 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/generic/GameOver.java
+
+                levelManager.resetLevelNumber();
+                soundManager.stopMusic();
+                levelManager.resetLevel();
+                playerInput.setRepeat(false);
+                StartMenu.get().soundRestart();
+                SceneManager.get().sceneSetter(StartMenu.get().getScene());
+            }
+        });
+
+        menuBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
+            @Override
+            public void handle(final MouseEvent e) {
+                soundManager.startEffect("/songs/buttonSound.mp3");
+            }
+        });
+
+        restartBtn.setOnAction(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(final ActionEvent e) {
+                soundManager.stopMusic();
+                levelManager.resetLevel();
+                playerInput.setRepeat(false);
+                levelManager.chooseLevel().playMusic();
+                score.startScore();
+                SceneManager.get().sceneSetter(levelManager.chooseLevel().getGameScene());
+            }
+        });
+
+        restartBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
+            @Override
+            public void handle(final MouseEvent e) {
+                soundManager.startEffect("/songs/buttonSound.mp3");
+            }
+        });
+    }
+
+    /**
+     * Restarts Game Complete's buttons' fade.
+     */
+    public void fadeStart() {
+        this.buttonContainerFadeIn.play();
+    }
+
+    /**
+     * Restarts Game Complete's music.
+     */
+    public void soundStart() {
+        this.soundManager.startMusic("/songs/levelComplete.mp3", false);
+=====================================================================
+Found a 12 line (218 tokens) duplication in the following files: 
+Starting at line 64 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/levels/LevelFour.java
+Starting at line 90 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/levels/LevelFour.java
+
+        this.playerGraphic.playerSetup(this.getCharStartCol(), this.getCharStartRow(), this.getGrid());
+
+        this.obstacle.addObstacleToGrid(this.obstacleOrangeBlueBallsPath, 21, 21, 7, 14, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleRedYellowBallsPath, 21, 21, 14, 14, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleWhiteBlackBallsPath, 21, 21, 9, 13, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleRedYellowBallsPath, 21, 21, 12, 13, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleOrangeBlueBallsPath, 21, 21, 6, 12, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleRedYellowBallsPath, 21, 21, 15, 12, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleWhiteBlackBallsPath, 21, 21, 11, 11, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleOrangeBlueBallsPath, 21, 21, 15, 11, this.getGrid());
+
+        this.setPlayableMap();
+=====================================================================
+Found a 10 line (170 tokens) duplication in the following files: 
+Starting at line 52 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/levels/LevelOne.java
+Starting at line 75 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/levels/LevelOne.java
+
+        this.playerGraphic.playerSetup(this.getCharStartCol(), this.getCharStartRow(), this.getGrid());
+
+        this.obstacle.addObstacleToGrid(this.obstacleBarrelPath, 21, 14.61, 11, 14, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleBarrelPath, 21, 14.61, 12, 14, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleBarrelPath, 21, 14.61, 10, 12, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleBarrelPath, 21, 14.61, 11, 12, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleBarrelPath, 21, 14.61, 8, 10, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleBarrelPath, 21, 14.61, 9, 10, this.getGrid());
+
+        this.setPlayableMap();
+=====================================================================
+Found a 10 line (170 tokens) duplication in the following files: 
+Starting at line 73 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/levels/LevelThree.java
+Starting at line 114 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/levels/LevelThree.java
+
+        this.playerGraphic.playerSetup(this.getCharStartCol(), this.getCharStartRow(), this.getGrid());
+
+        this.obstacle.addObstacleToGrid(this.obstacleBushPath, 21, 21, 7, 11, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleBranchPath, 21, 21, 13, 11, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleBranchPath, 21, 21, 10, 9, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleBushPath, 21, 21, 13, 9, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleBranchPath, 21, 21, 14, 9, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleBinPath, 21, 11.5, 9, 8, this.getGrid());
+
+        this.setPlayableMap();
+=====================================================================
+Found a 10 line (170 tokens) duplication in the following files: 
+Starting at line 60 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/levels/LevelTwo.java
+Starting at line 85 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/levels/LevelTwo.java
+
+        this.playerGraphic.playerSetup(this.getCharStartCol(), this.getCharStartRow(), this.getGrid());
+
+        this.obstacle.addObstacleToGrid(this.obstacleFlowersPath, 21, 21, 6, 8, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleFlowersPath, 21, 21, 7, 10, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleBushPath, 21, 21, 9, 10, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleBranchPath, 21, 21, 9, 11, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleBushPath, 21, 21, 12, 9, this.getGrid());
+        this.obstacle.addObstacleToGrid(this.obstacleBranchPath, 21, 21, 12, 10, this.getGrid());
+
+        this.setPlayableMap();
+=====================================================================
+Found a 21 line (118 tokens) duplication in the following files: 
+Starting at line 93 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/generic/GameComplete.java
+Starting at line 100 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/generic/LevelComplete.java
+
+        ScoreImpl.get().addLeaderboardToPane(root);
+
+        menuBtn.setOnAction(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(final ActionEvent e) {
+                score.resetTimer();
+                levelManager.resetLevelNumber();
+                soundManager.stopMusic();
+                levelManager.resetLevel();
+                playerInput.setRepeat(false);
+                StartMenu.get().soundRestart();
+                SceneManager.get().sceneSetter(StartMenu.get().getScene());
+            }
+        });
+
+        menuBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
+            @Override
+            public void handle(final MouseEvent e) {
+                soundManager.startEffect("/songs/buttonSound.mp3");
+            }
+        });
+=====================================================================
+Found a 9 line (115 tokens) duplication in the following files: 
+Starting at line 55 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/generic/GameComplete.java
+Starting at line 59 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/generic/LevelComplete.java
+
+        final Button restartBtn = new Button("Restart");
+        final Button menuBtn = new Button("Back to menu");
+        final HBox buttonContainer = new HBox();
+        this.buttonContainerFadeIn = new FadeTransition(Duration.millis(1500), buttonContainer);
+        final FireworksAnimation firework1 = new FireworksAnimation(5, 5, -Utilities.W / 4, -Utilities.H / 3, 1200);
+        final FireworksAnimation firework2 = new FireworksAnimation(7, 7, -Utilities.W / 4, Utilities.H / 5, 1500);
+        final FireworksAnimation firework3 = new FireworksAnimation(10, 10, Utilities.W / 4, -Utilities.H / 6, 1700);
+
+        this.gameCompleteScene.getStylesheets()
+=====================================================================
+Found a 25 line (101 tokens) duplication in the following files: 
+Starting at line 175 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/controller/ScoreImpl.java
+Starting at line 54 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/utilities/UserPreferencesImpl.java
+
+            throw new IOException("Unable to save score");
+        }
+    }
+
+    // Checks if the file exists.
+    private void checkFile() throws IOException {
+        if (!FILE.exists()) {
+            final File parent = new File(HOME + SEPARATOR + APP_DIRECTORY);
+            if (!parent.exists()) {
+                final boolean ret = parent.mkdir();
+                if (ret) {
+                    this.createFile();
+                }
+            } else {
+                this.createFile();
+            }
+        }
+    }
+
+    // Creates the file.
+    private void createFile() throws IOException {
+        try {
+            FILE.createNewFile();
+        } catch (IOException e) {
+            throw new IOException("An error occurred during the creation of the score's file");
+=====================================================================
+Found a 16 line (92 tokens) duplication in the following files: 
+Starting at line 98 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/generic/GameComplete.java
+Starting at line 105 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/generic/LevelComplete.java
+Starting at line 121 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/generic/PauseMenu.java
+
+                score.resetTimer();
+                levelManager.resetLevelNumber();
+                soundManager.stopMusic();
+                levelManager.resetLevel();
+                playerInput.setRepeat(false);
+                StartMenu.get().soundRestart();
+                SceneManager.get().sceneSetter(StartMenu.get().getScene());
+            }
+        });
+
+        menuBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
+            @Override
+            public void handle(final MouseEvent e) {
+                soundManager.startEffect("/songs/buttonSound.mp3");
+            }
+        });
+=====================================================================
+Found a 13 line (89 tokens) duplication in the following files: 
+Starting at line 63 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/animations/MovingDownAnimation.java
+Starting at line 137 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/animations/MovingDownAnimation.java
+
+        this.movingDownTimer = new AnimationTimer() {
+
+            @Override
+            public void handle(final long now) {
+                levelNumberNext = levelManager.getLevelNumber();
+
+                if (levelNumberStart == levelNumberNext) {
+                    if (getDirectionImage() == Directions.RIGHT) {
+                        setY(getY() + 0.2);
+                        setX(getX() + 0.1);
+                        getImage().setTranslateY(getY());
+                        getImage().setTranslateX(getX());
+                        if (getX() >= (int) (startX + 3)) {
+=====================================================================
+Found a 15 line (87 tokens) duplication in the following files: 
+Starting at line 88 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/generic/GameOver.java
+Starting at line 106 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/generic/LevelComplete.java
+Starting at line 122 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/generic/PauseMenu.java
+
+                levelManager.resetLevelNumber();
+                soundManager.stopMusic();
+                levelManager.resetLevel();
+                playerInput.setRepeat(false);
+                StartMenu.get().soundRestart();
+                SceneManager.get().sceneSetter(StartMenu.get().getScene());
+            }
+        });
+
+        menuBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
+            @Override
+            public void handle(final MouseEvent e) {
+                soundManager.startEffect("/songs/buttonSound.mp3");
+            }
+        });
+=====================================================================
+Found a 12 line (85 tokens) duplication in the following files: 
+Starting at line 81 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/levels/LevelFour.java
+Starting at line 66 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/levels/LevelOne.java
+Starting at line 76 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/levels/LevelTwo.java
+
+        cat.addImageToPane(this.getRoot());
+        this.getRoot().getChildren().add(this.getGrid());
+        this.score.addScoreToPane(this.getRoot());
+
+        this.inputEvent();
+    }
+
+    @Override
+    public void resetCurrentLevel() {
+        this.playerGraphic.playerSetup(this.getCharStartCol(), this.getCharStartRow(), this.getGrid());
+
+        this.obstacle.addObstacleToGrid(this.obstacleOrangeBlueBallsPath, 21, 21, 7, 14, this.getGrid());
+=====================================================================
+Found a 12 line (79 tokens) duplication in the following files: 
+Starting at line 94 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/levels/LevelFive.java
+Starting at line 81 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/levels/LevelFour.java
+Starting at line 66 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/levels/LevelOne.java
+Starting at line 76 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/levels/LevelTwo.java
+
+        this.getRoot().getChildren().add(this.getBackground());
+        this.getRoot().getChildren().add(this.getGrid());
+        this.score.addScoreToPane(this.getRoot());
+
+        this.inputEvent();
+    }
+
+    @Override
+    public void resetCurrentLevel() {
+        this.playerGraphic.playerSetup(this.getCharStartCol(), this.getCharStartRow(), this.getGrid());
+
+        this.obstacle.addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 4, 14, this.getGrid());
+=====================================================================
+Found a 11 line (78 tokens) duplication in the following files: 
+Starting at line 78 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/generic/GameComplete.java
+Starting at line 72 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/generic/GameOver.java
+Starting at line 85 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/generic/LevelComplete.java
+
+        buttonContainer.getChildren().addAll(menuBtn, restartBtn);
+
+        buttonContainer.setAlignment(Pos.BOTTOM_CENTER);
+        buttonContainer.setPadding(new Insets(0, Utilities.H / 84, Utilities.H / 84, Utilities.H / 84));
+        buttonContainer.setSpacing(Utilities.H / 3);
+
+        this.buttonContainerFadeIn.setFromValue(0.0);
+        this.buttonContainerFadeIn.setToValue(1.0);
+        this.buttonContainerFadeIn.play();
+
+        root.getChildren().add(backgroundImg);
+=====================================================================
+Found a 6 line (73 tokens) duplication in the following files: 
+Starting at line 73 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/generic/GameComplete.java
+Starting at line 67 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/generic/GameOver.java
+Starting at line 80 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/generic/LevelComplete.java
+
+        restartBtn.setStyle(String.format("-fx-font-size: %dpx;", (int) (Utilities.H / 28)));
+        menuBtn.setPrefWidth(Utilities.W / 3);
+        menuBtn.setPrefHeight(Utilities.H / 28);
+        menuBtn.setStyle(String.format("-fx-font-size: %dpx;", (int) (Utilities.H / 28)));
+
+        buttonContainer.getChildren().addAll(menuBtn, restartBtn);
+=====================================================================
+Found a 11 line (73 tokens) duplication in the following files: 
+Starting at line 115 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/generic/GameComplete.java
+Starting at line 104 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/generic/GameOver.java
+Starting at line 122 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/generic/LevelComplete.java
+
+        restartBtn.setOnAction(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(final ActionEvent e) {
+                soundManager.stopMusic();
+                levelManager.resetLevel();
+                playerInput.setRepeat(false);
+                levelManager.chooseLevel().playMusic();
+                score.startScore();
+                SceneManager.get().sceneSetter(levelManager.chooseLevel().getGameScene());
+            }
+        });
+=====================================================================
+Found a 18 line (73 tokens) duplication in the following files: 
+Starting at line 128 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/generic/LevelComplete.java
+Starting at line 78 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/generic/Tutorial.java
+
+                levelManager.chooseLevel().playMusic();
+                score.startScore();
+                SceneManager.get().sceneSetter(levelManager.chooseLevel().getGameScene());
+            }
+        });
+
+        continueBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
+            @Override
+            public void handle(final MouseEvent e) {
+                soundManager.startEffect("/songs/buttonSound.mp3");
+            }
+        });
+    }
+
+    /**
+     * Restarts Level Complete's buttons' fade.
+     */
+    public void fadeStart() {
+=====================================================================
+Found a 8 line (72 tokens) duplication in the following files: 
+Starting at line 176 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/animations/MovingDownAnimation.java
+Starting at line 100 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/animations/MovingUpAnimation.java
+
+        this.movingDownFadeOut.statusProperty().addListener(new ChangeListener<Status>() {
+            @Override
+            public void changed(final ObservableValue<? extends Status> observableValue, final Status oldValue,
+                    final Status newValue) {
+                if (newValue == Status.STOPPED) {
+                    setY(startY);
+                    getImage().setTranslateY(getY());
+                    getImage().setTranslateX(getX());
+=====================================================================
+Found a 9 line (71 tokens) duplication in the following files: 
+Starting at line 75 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/animations/MovingDownAnimation.java
+Starting at line 148 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/animations/MovingDownAnimation.java
+
+                        if (getX() >= (int) (startX + 3)) {
+                            setDirectionImage(Directions.LEFT);
+                        }
+                    } else if (getDirectionImage() == Directions.LEFT) {
+                        setY(getY() + 0.2);
+                        setX(getX() - 0.1);
+                        getImage().setTranslateY(getY());
+                        getImage().setTranslateX(getX());
+                        if (getX() <= (int) (startX - 3)) {
+=====================================================================
+Found a 23 line (66 tokens) duplication in the following files: 
+Starting at line 148 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/generic/PauseMenu.java
+Starting at line 91 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/menu/SettingsMenu.java
+
+        gameBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
+            @Override
+            public void handle(final MouseEvent e) {
+                soundManager.startEffect("/songs/buttonSound.mp3");
+            }
+        });
+    }
+
+    /**
+     * Updates the value of the volume. It allows the player to set his/her
+     * preferred volume.
+     */
+    public void updateVolumeSlider() {
+        this.volumeSlider.setValue(this.soundManager.getMusicVolume());
+    }
+
+    /**
+     * Getter of the Pause Menu's scene.
+     * 
+     * @return pauseScene
+     */
+    public Scene getScene() {
+        return this.pauseScene;
+=====================================================================
+Found a 4 line (64 tokens) duplication in the following files: 
+Starting at line 92 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/model/player/PlayerImpl.java
+Starting at line 99 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/model/player/PlayerImpl.java
+
+            if ((((Integer) this.getPlayerPosition().x).equals((int) obstacle.getKey().getX())
+                    && ((Integer) this.getPlayerPosition().y)
+                            .equals((int) obstacle.getKey().getY() - Utilities.PLAYER_MOVEMENT_DELTA))
+                    || (((Integer) this.getPlayerPosition().x).equals((int) obstacle.getKey().getX())
+=====================================================================
+Found a 10 line (64 tokens) duplication in the following files: 
+Starting at line 102 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/generic/PauseMenu.java
+Starting at line 71 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/menu/SettingsMenu.java
+
+        this.volumeSlider.setTranslateY(-Utilities.H / 13.2);
+
+        this.volumeSlider.valueProperty().addListener(new ChangeListener<Number>() {
+            @Override
+            public void changed(final ObservableValue<? extends Number> ov, final Number oldVal, final Number newVal) {
+                soundManager.updateMusicVolume(newVal.doubleValue());
+            }
+        });
+
+        root.getChildren().add(backgroundPauseMenu);
+=====================================================================
+Found a 11 line (61 tokens) duplication in the following files: 
+Starting at line 95 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/levels/LevelFive.java
+Starting at line 82 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/levels/LevelFour.java
+Starting at line 67 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/levels/LevelOne.java
+Starting at line 106 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/levels/LevelThree.java
+Starting at line 77 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/levels/LevelTwo.java
+
+        this.getRoot().getChildren().add(this.getGrid());
+        this.score.addScoreToPane(this.getRoot());
+
+        this.inputEvent();
+    }
+
+    @Override
+    public void resetCurrentLevel() {
+        this.playerGraphic.playerSetup(this.getCharStartCol(), this.getCharStartRow(), this.getGrid());
+
+        this.obstacle.addObstacleToGrid(this.obstacleTwisterTilePath, 21, 21, 4, 14, this.getGrid());
+=====================================================================
+Found a 3 line (58 tokens) duplication in the following files: 
+Starting at line 92 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/model/player/PlayerImpl.java
+Starting at line 95 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/model/player/PlayerImpl.java
+
+            if ((((Integer) this.getPlayerPosition().x).equals((int) obstacle.getKey().getX())
+                    && ((Integer) this.getPlayerPosition().y)
+                            .equals((int) obstacle.getKey().getY() - Utilities.PLAYER_MOVEMENT_DELTA))
+=====================================================================
+Found a 6 line (56 tokens) duplication in the following files: 
+Starting at line 50 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/animations/MovingDownAnimation.java
+Starting at line 44 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/animations/MovingUpAnimation.java
+
+    public MovingDownAnimation(final double wTile, final double hTile, final double startX, final double startY,
+            final int duration, final double rotateAngle, final String path) {
+        super(path);
+        this.levelManager = LevelManagerImpl.get();
+        this.levelNumberStart = this.levelManager.getLevelNumber();
+        this.r = new Random();
+=====================================================================
+Found a 8 line (56 tokens) duplication in the following files: 
+Starting at line 50 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/animations/MovingDownAnimation.java
+Starting at line 112 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/animations/MovingDownAnimation.java
+
+    public MovingDownAnimation(final double wTile, final double hTile, final double startX, final double startY,
+            final int duration, final double rotateAngle, final String path) {
+        super(path);
+        this.levelManager = LevelManagerImpl.get();
+        this.levelNumberStart = this.levelManager.getLevelNumber();
+        this.r = new Random();
+        this.setImageDimension(wTile, hTile);
+        this.setDirectionImage(Directions.RIGHT);
+=====================================================================
+Found a 8 line (56 tokens) duplication in the following files: 
+Starting at line 59 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/menu/SettingsMenu.java
+Starting at line 81 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/menu/StartMenu.java
+
+        buttonContainer.getChildren().add(returnBtn);
+        buttonContainer.setAlignment(Pos.BOTTOM_CENTER);
+        buttonContainer.setPadding(new Insets(0, 0, Utilities.H / 5, 0));
+        buttonContainer.setSpacing(Utilities.H / 50);
+
+        buttonContainerFadeIn.setFromValue(0.0);
+        buttonContainerFadeIn.setToValue(1.0);
+        buttonContainerFadeIn.play();
+=====================================================================
+Found a 7 line (52 tokens) duplication in the following files: 
+Starting at line 174 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/animations/MovingDownAnimation.java
+Starting at line 194 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/animations/MovingDownAnimation.java
+
+        this.getImage().setRotate(rotateAngle);
+
+        this.movingDownFadeOut.statusProperty().addListener(new ChangeListener<Status>() {
+            @Override
+            public void changed(final ObservableValue<? extends Status> observableValue, final Status oldValue,
+                    final Status newValue) {
+                if (newValue == Status.STOPPED) {
+=====================================================================
+Found a 19 line (52 tokens) duplication in the following files: 
+Starting at line 127 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/generic/GameComplete.java
+Starting at line 116 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/generic/GameOver.java
+Starting at line 134 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/generic/LevelComplete.java
+
+        restartBtn.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent>() {
+            @Override
+            public void handle(final MouseEvent e) {
+                soundManager.startEffect("/songs/buttonSound.mp3");
+            }
+        });
+    }
+
+    /**
+     * Restarts Game Complete's buttons' fade.
+     */
+    public void fadeStart() {
+        this.buttonContainerFadeIn.play();
+    }
+
+    /**
+     * Restarts Game Complete's music.
+     */
+    public void soundStart() {
+=====================================================================
+Found a 10 line (52 tokens) duplication in the following files: 
+Starting at line 93 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/generic/PauseMenu.java
+Starting at line 62 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/menu/SettingsMenu.java
+
+        buttonContainer.setSpacing(Utilities.H / 40);
+
+        buttonContainerFadeIn.setFromValue(0.0);
+        buttonContainerFadeIn.setToValue(1.0);
+        buttonContainerFadeIn.play();
+
+        this.volumeSlider.setMin(0);
+        this.volumeSlider.setMax(1);
+        this.volumeSlider.setMaxWidth(Utilities.W / 5);
+        this.volumeSlider.setTranslateY(-Utilities.H / 13.2);
+=====================================================================
+Found a 9 line (50 tokens) duplication in the following files: 
+Starting at line 30 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/levels/LevelOne.java
+Starting at line 32 of /home/danysk/git/oop17-benelli-alessandro-de-medici-emanuele-mancini-maicol/src/view/levels/LevelTwo.java
+
+    private LevelOne() {
+        super();
+
+        this.playerGraphic = PlayerGraphicImpl.get();
+        this.score = ScoreImpl.get();
+        this.obstacle = ObstacleImpl.get();
+
+        final OneDirectionAnimation movingShip = new OneDirectionAnimation("/images/ship.png", 3.5, 3.5,
+                Utilities.W / 2 - Utilities.W / 7, +Utilities.H / 12, 0, 20000000);
