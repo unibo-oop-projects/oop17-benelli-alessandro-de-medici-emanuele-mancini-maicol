@@ -17,7 +17,6 @@ import utilities.Utilities;
  * Class that manages player's movement.
  *
  */
-// CHECKSTYLE: MagicNumber OFF
 public final class PlayerImpl implements Player {
 
     private static final PlayerImpl SINGLETON = new PlayerImpl();

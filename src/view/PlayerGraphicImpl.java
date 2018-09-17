@@ -17,7 +17,7 @@ import view.animations.SpriteAnimation;
  * Class that manages player's graphic position and movement.
  *
  */
-// CHECKSTYLE: MagicNumber OFF
+
 public final class PlayerGraphicImpl implements PlayerGraphic {
 
     private static final PlayerGraphicImpl SINGLETON = new PlayerGraphicImpl();

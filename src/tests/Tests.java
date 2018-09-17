@@ -21,7 +21,6 @@ import utilities.Utilities;
  * Class that runs all JUnit tests.
  *
  */
-// CHECKSTYLE: MagicNumber OFF
 public final class Tests {
 
     /**

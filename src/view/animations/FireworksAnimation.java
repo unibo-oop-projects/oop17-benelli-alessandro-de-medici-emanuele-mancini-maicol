@@ -13,7 +13,7 @@ import javafx.util.Duration;
  * Class that manages fireworks' animation.
  *
  */
-// CHECKSTYLE: MagicNumber OFF
+
 public final class FireworksAnimation extends GeneralAnimationImpl {
 
     private double color;

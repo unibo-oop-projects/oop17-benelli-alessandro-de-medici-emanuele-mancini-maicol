@@ -15,7 +15,7 @@ import utilities.Directions;
  * Class that manages moving up animations.
  *
  */
-// CHECKSTYLE: MagicNumber OFF
+
 public final class MovingUpAnimation extends GeneralAnimationImpl {
 
     private final LevelManager levelManager;

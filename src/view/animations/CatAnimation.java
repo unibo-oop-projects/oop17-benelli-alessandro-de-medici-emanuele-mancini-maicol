@@ -7,7 +7,7 @@ import javafx.util.Duration;
  * Class that manages cat's animation.
  *
  */
-// CHECKSTYLE: MagicNumber OFF
+
 public final class CatAnimation extends GeneralAnimationImpl {
 
     /**

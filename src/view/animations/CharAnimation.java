@@ -7,7 +7,7 @@ import javafx.util.Duration;
  * Class that manages character's animation.
  *
  */
-// CHECKSTYLE: MagicNumber OFF
+
 public final class CharAnimation extends GeneralAnimationImpl {
 
     /**

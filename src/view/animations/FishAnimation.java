@@ -11,7 +11,7 @@ import utilities.Directions;
  * Class that manages fish's animation.
  *
  */
-// CHECKSTYLE: MagicNumber OFF
+
 public final class FishAnimation extends GeneralAnimationImpl {
 
     private int idx;

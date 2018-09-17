@@ -26,7 +26,7 @@ import utilities.Utilities;
  * Class that manages score.
  *
  */
-// CHECKSTYLE: MagicNumber OFF
+
 public final class ScoreImpl implements Score {
 
     private static final ScoreImpl SINGLETON = new ScoreImpl();
